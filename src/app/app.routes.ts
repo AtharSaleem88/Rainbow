@@ -3,8 +3,8 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: 'categories',
-    loadComponent: () => import('./features/categories/categories.component').then(m => m.CategoriesComponent),
-    title: 'Shop by Category — Rainbow'
+    redirectTo: '',
+    pathMatch: 'full'
   },
   {
     path: 'partner-with-us',

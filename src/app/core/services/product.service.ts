@@ -25,6 +25,60 @@ const homepageCategoryImages: Record<string, string> = {
   'frozen-food': 'assets/images/home/frozen-food.png'
 };
 
+// Map the store's departments onto the legacy demo catalog without breaking old links.
+const departmentSources: Record<string, string[]> = {
+  'baby-products': ['baby-care'], bakery: ['bakery-biscuits', 'dairy-eggs'], beverages: ['beverages'],
+  confectionery: ['sweet-tooth', 'snacks-bakery'], cosmetics: ['personal-care'],
+  dairy: ['dairy-eggs'], 'detergents-toiletries': ['cleaning-essentials'],
+  'fresh-produce': ['ultra-fresh', 'organic-veggies', 'chicken-meat-fish'], frozen: ['frozen-food'],
+  groceries: ['grocery', 'masala-oil-more', 'sauces-spreads', 'breakfast-instant-food', 'tea-coffee-milk-drinks'],
+  'health-beauty': ['pharma-wellness'], 'home-essentials': ['home-office']
+};
+
+const departments: Array<[string, string, string?, string?]> = [
+  ['Baby Products', 'baby-products', 'assets/images/home/baby-care-products.png'],
+  ['Bakery', 'bakery', 'assets/images/home/bakery-biscuits.png'],
+  ['Beverages', 'beverages', 'assets/images/home/beverage-products.png'],
+  ['Commercial Bakery', 'commercial-bakery', 'assets/images/home/bakery-biscuits.png'],
+  ['Confectionery', 'confectionery', 'assets/images/home/sweet-tooth.png'],
+  ['Cosmetics', 'cosmetics', 'assets/images/home/cosmetics-products.png'],
+  ['Dairy', 'dairy', 'assets/images/home/dairy-bread-eggs.png'],
+  ['Detergents & Toiletries', 'detergents-toiletries', 'assets/images/home/cleaning-essentials.png'],
+  ['Electronics & Appliances', 'electronics-appliances', undefined, 'fa-tv'],
+  ['Fashion Accessories', 'fashion-accessories', undefined, 'fa-glasses'],
+  ['Fresh Produce', 'fresh-produce', 'assets/images/home/fruits-vegetables.png'],
+  ['Frozen', 'frozen', 'assets/images/home/frozen-food.png'],
+  ['Garments', 'garments', undefined, 'fa-tshirt'],
+  ['Groceries', 'groceries', 'assets/images/home/atta-rice-dal.png'],
+  ['Health & Beauty', 'health-beauty', 'assets/images/home/pharmacy-products.png'],
+  ['Home Decor', 'home-decor', undefined, 'fa-home'],
+  ['Home Essentials', 'home-essentials', 'assets/images/home/home-office.png'],
+  ['Home Textile', 'home-textile', undefined, 'fa-bed'],
+  ['Household', 'household', undefined, 'fa-home'],
+  ['Outsource', 'outsource', undefined, 'fa-box'],
+  ['Pet Care', 'pet-care', undefined, 'fa-paw'],
+  ['Shoes', 'shoes', undefined, 'fa-shoe-prints'],
+  ['Sports & Seasonal', 'sports-seasonal', undefined, 'fa-futbol'],
+  ['Stationery', 'stationery', undefined, 'fa-pencil']
+];
+
+const demoDepartmentSections: Record<string, string[]> = {
+  'baby-products': ['Diapers & Wipes', 'Baby Food', 'Baby Bath & Care'],
+  bakery: ['Breads', 'Cakes', 'Biscuits & Pastries'], beverages: ['Soft Drinks', 'Juices', 'Water'],
+  'commercial-bakery': ['Baking Ingredients', 'Bakery Supplies'], confectionery: ['Chocolates', 'Sweets', 'Snacks'],
+  cosmetics: ['Makeup', 'Facial Care', 'Fragrance'], dairy: ['Milk', 'Yoghurt & Labneh', 'Cheese', 'Eggs'],
+  'detergents-toiletries': ['Laundry', 'Cleaning Supplies', 'Toiletries'],
+  'electronics-appliances': ['Electronics', 'Small Appliances'], 'fashion-accessories': ['Bags', 'Accessories'],
+  'fresh-produce': ['Fruits', 'Vegetables', 'Leafy Greens', 'Organic Vegetables'],
+  frozen: ['Frozen Chicken', 'Frozen Snacks', 'Frozen Veg', 'Paratha & Bread'],
+  garments: ['Men', 'Women', 'Children'], groceries: ['Rice & Grains', 'Pulses', 'Masala & Spices', 'Cooking Oil', 'Spreads'],
+  'health-beauty': ['Health Care', 'Personal Care'], 'home-decor': ['Decorations', 'Home Fragrance'],
+  'home-essentials': ['Kitchen Essentials', 'Home Storage'], 'home-textile': ['Bedding', 'Towels'],
+  household: ['Household Supplies', 'Kitchen Supplies'], outsource: ['Other Products'],
+  'pet-care': ['Pet Food', 'Pet Accessories'], shoes: ['Men’s Shoes', 'Women’s Shoes', 'Children’s Shoes'],
+  'sports-seasonal': ['Sports', 'Seasonal'], stationery: ['Writing', 'Office Supplies']
+};
+
 @Injectable({
   providedIn: 'root'
 })
@@ -120,6 +174,12 @@ export class ProductService {
       reviewCount: 22,
       image: 'assets/images/ultra_fresh/Palak.jpg',
       description: 'Crisp green iron-rich spinach bunch.',
+      variants: [
+        { id: '250g', label: '250 g', price: 45 },
+        { id: 'half-kg', label: '1/2 kg', price: 90 },
+        { id: '750g', label: '750 g', price: 135 },
+        { id: '1kg', label: '1 kg', price: 180 }
+      ],
       inStock: false
     },
     {
@@ -234,9 +294,11 @@ export class ProductService {
       image: 'assets/images/ultra_fresh/fresh-organic-guava.png',
       galleryImages: ['assets/images/ultra_fresh/fresh-organic-guava.png'],
       description: 'Hand-harvested fresh guavas packed with vitamin C and natural sweetness. Grown without harmful synthetic pesticides.',
-      additionalInfo: { 'Weight': '1 kg / 1/2 kg', 'Origin': 'Local Farms', 'Storage': 'Keep in cool dry place' },
+      additionalInfo: { 'Weight': '250 g / 500 g / 750 g / 1 kg', 'Origin': 'Local Farms', 'Storage': 'Keep in cool dry place' },
       variants: [
+        { id: '250g', label: '250 g', price: 45, oldPrice: 55 },
         { id: 'half-kg', label: '1/2 kg', price: 95, oldPrice: 115 },
+        { id: '750g', label: '750 g', price: 135, oldPrice: 165 },
         { id: '1kg', label: '1 kg', price: 180, oldPrice: 220 }
       ],
       badge: 'SALE',
@@ -304,9 +366,11 @@ export class ProductService {
       reviewCount: 29,
       image: 'assets/images/ultra_fresh/Palak.jpg',
       description: 'Washed and ready-to-cook leafy spinach packed with essential minerals and vitamins.',
-      additionalInfo: { 'Weight': '1 kg / 1/2 kg', 'Organic': 'Yes' },
+      additionalInfo: { 'Weight': '250 g / 500 g / 750 g / 1 kg', 'Organic': 'Yes' },
       variants: [
+        { id: '250g', label: '250 g', price: 28, oldPrice: 38 },
         { id: 'half-kg', label: '1/2 kg', price: 60, oldPrice: 80 },
+        { id: '750g', label: '750 g', price: 83, oldPrice: 113 },
         { id: '1kg', label: '1 kg', price: 110, oldPrice: 150 }
       ],
       inStock: false
@@ -326,9 +390,11 @@ export class ProductService {
       reviewCount: 19,
       image: 'assets/images/ultra_fresh/mashroom.jpg',
       description: 'Carefully harvested button mushrooms ideal for soups, stir-fries, and gourmet pasta dishes.',
-      additionalInfo: { 'Weight': '1 kg / 1/2 kg' },
+      additionalInfo: { 'Weight': '250 g / 500 g / 750 g / 1 kg' },
       variants: [
+        { id: '250g', label: '250 g', price: 98, oldPrice: 118 },
         { id: 'half-kg', label: '1/2 kg', price: 210, oldPrice: 250 },
+        { id: '750g', label: '750 g', price: 293, oldPrice: 353 },
         { id: '1kg', label: '1 kg', price: 390, oldPrice: 470 }
       ],
       inStock: true
@@ -348,9 +414,11 @@ export class ProductService {
       reviewCount: 41,
       image: 'assets/images/ultra_fresh/carrot.webp',
       description: 'Crisp and juicy sweet carrots packed with beta-carotene.',
-      additionalInfo: { 'Weight': '1 kg / 1/2 kg' },
+      additionalInfo: { 'Weight': '250 g / 500 g / 750 g / 1 kg' },
       variants: [
+        { id: '250g', label: '250 g', price: 23, oldPrice: 28 },
         { id: 'half-kg', label: '1/2 kg', price: 48, oldPrice: 60 },
+        { id: '750g', label: '750 g', price: 68, oldPrice: 83 },
         { id: '1kg', label: '1 kg', price: 90, oldPrice: 110 }
       ],
       inStock: true
@@ -370,9 +438,11 @@ export class ProductService {
       reviewCount: 15,
       image: 'assets/images/ultra_fresh/Curly-Kale.webp',
       description: 'Fresh curly kale leaves perfect for healthy smoothies, salads, and kale chips.',
-      additionalInfo: { 'Weight': '1 kg / 1/2 kg' },
+      additionalInfo: { 'Weight': '250 g / 500 g / 750 g / 1 kg' },
       variants: [
+        { id: '250g', label: '250 g', price: 40, oldPrice: 48 },
         { id: 'half-kg', label: '1/2 kg', price: 85, oldPrice: 100 },
+        { id: '750g', label: '750 g', price: 120, oldPrice: 143 },
         { id: '1kg', label: '1 kg', price: 160, oldPrice: 190 }
       ],
       inStock: true
@@ -392,9 +462,11 @@ export class ProductService {
       reviewCount: 12,
       image: 'assets/images/ultra_fresh/shaljum.webp',
       description: 'Tender white turnips sourced directly from local agricultural yields.',
-      additionalInfo: { 'Weight': '1 kg / 1/2 kg' },
+      additionalInfo: { 'Weight': '250 g / 500 g / 750 g / 1 kg' },
       variants: [
+        { id: '250g', label: '250 g', price: 19, oldPrice: 24 },
         { id: 'half-kg', label: '1/2 kg', price: 40, oldPrice: 50 },
+        { id: '750g', label: '750 g', price: 56, oldPrice: 71 },
         { id: '1kg', label: '1 kg', price: 75, oldPrice: 95 }
       ],
       inStock: false
@@ -455,7 +527,9 @@ export class ProductService {
       image: 'assets/images/Classic_ecom/daal channa.webp',
       additionalInfo: { 'Weight': '1 kg / 1/2 kg' },
       variants: [
+        { id: '250g', label: '250 g', price: 65, oldPrice: 73 },
         { id: 'half-kg', label: '1/2 kg', price: 135, oldPrice: 150 },
+        { id: '750g', label: '750 g', price: 195, oldPrice: 218 },
         { id: '1kg', label: '1 kg', price: 260, oldPrice: 290 }
       ],
       inStock: true,
@@ -1115,7 +1189,9 @@ export class ProductService {
       description: 'Naturally nutritious and unpolished Masoor Daal (Split Red Lentils). Rich in dietary fiber, high-quality plant protein, and cooks quickly into a smooth, comforting Pakistani daal.',
       additionalInfo: { 'Weight': '1 kg / 1/2 kg', 'Type': 'Red Split Lentils', 'Origin': 'Punjab, Pakistan', 'Storage': 'Store in a cool dry place' },
       variants: [
+        { id: '250g', label: '250 g', price: 70, oldPrice: 78 },
         { id: 'half-kg', label: '1/2 kg', price: 145, oldPrice: 165 },
+        { id: '750g', label: '750 g', price: 210, oldPrice: 233 },
         { id: '1kg', label: '1 kg', price: 280, oldPrice: 310 }
       ],
       tags: ['High Protein', 'Unpolished', 'Quick Cooking'],
@@ -1140,7 +1216,9 @@ export class ProductService {
       description: 'Extra-large, uniform Grade-A Kabuli Chana (White Chickpeas). Naturally sun-dried, cleaned, and sorted. Excellent for hearty Lahori Murgh Chana, traditional Chana Masala, and zesty salads.',
       additionalInfo: { 'Weight': '1 kg / 1/2 kg', 'Grade': 'Grade-A Bold', 'Origin': 'Punjab, Pakistan', 'Storage': 'Store in a cool dry place' },
       variants: [
+        { id: '250g', label: '250 g', price: 90, oldPrice: 100 },
         { id: 'half-kg', label: '1/2 kg', price: 185, oldPrice: 210 },
+        { id: '750g', label: '750 g', price: 270, oldPrice: 300 },
         { id: '1kg', label: '1 kg', price: 360, oldPrice: 400 }
       ],
       tags: ['Grade-A Bold', 'High Fiber', 'Pantry Essential'],
@@ -1164,7 +1242,9 @@ export class ProductService {
       description: 'Selected premium Red Kidney Beans (Lobia / Rajma) packed with natural minerals, iron, and slow-burning carbohydrates. Holds shape wonderfully during slow-cooking in rich spiced gravies.',
       additionalInfo: { 'Weight': '1 kg / 1/2 kg', 'Type': 'Red Kidney Beans', 'Origin': 'Local Harvest', 'Storage': 'Keep in airtight container' },
       variants: [
+        { id: '250g', label: '250 g', price: 80, oldPrice: 90 },
         { id: 'half-kg', label: '1/2 kg', price: 165, oldPrice: 185 },
+        { id: '750g', label: '750 g', price: 240, oldPrice: 270 },
         { id: '1kg', label: '1 kg', price: 320, oldPrice: 360 }
       ],
       tags: ['High Iron', 'Rich Protein', 'Premium Select'],
@@ -1172,12 +1252,28 @@ export class ProductService {
     }
   ]);
 
+  // Sales data is not available in this demo; review counts identify featured products.
+  private readonly demoTopSellingIds = new Set([...this.products()]
+    .filter(product => product.inStock && product.reviewCount > 0)
+    .sort((a, b) => b.reviewCount - a.reviewCount)
+    .slice(0, 12).map(product => product.id));
+
+  isTopSelling(product: Product): boolean { return product.inStock && this.demoTopSellingIds.has(product.id); }
+
   getCategories(): Category[] {
-    return this.categories();
+    return departments.map(([name, slug, image, icon], index) => ({ id: index + 1, name, slug, image, icon, itemCount: this.getProducts({ category: slug }).length }));
   }
 
   getGrocerySections() { return GROCERY_SECTIONS; }
   getPersonalCareSections() { return PERSONAL_CARE_SECTIONS; }
+
+  getDepartmentSections(slug: string): { name: string; image?: string; icon?: string }[] {
+    const department = departments.find(item => item[1] === slug);
+    if (!department) return [];
+    const products = this.getProducts({ category: slug });
+    const names = [...new Set([...(demoDepartmentSections[slug] ?? []), ...products.map(p => p.subCategory).filter((name): name is string => !!name)])];
+    return names.map(name => ({ name, image: products.find(p => p.subCategory === name)?.image ?? department[2], icon: department[3] ?? 'fa-tags' }));
+  }
 
   getProducts(filter?: ProductFilter): Product[] {
     let result = this.products();
@@ -1185,7 +1281,14 @@ export class ProductService {
     if (!filter) return result;
 
     let grocerySectionApplied = false;
-    if (filter.category === 'grocery') {
+    if (filter.category && Object.prototype.hasOwnProperty.call(departmentSources, filter.category)) {
+      const sources = departmentSources[filter.category];
+      result = result.filter(product => sources.includes(product.categorySlug));
+      if (filter.category === 'bakery') result = result.filter(product => product.categorySlug !== 'dairy-eggs' || product.subCategory === 'Breads');
+      if (filter.category === 'dairy') result = result.filter(product => product.subCategory !== 'Breads');
+    } else if (filter.category && departments.some(department => department[1] === filter.category)) {
+      result = result.filter(product => product.categorySlug === filter.category);
+    } else if (filter.category === 'grocery') {
       const section = GROCERY_SECTIONS.find(item => item.name === filter.subCategory);
       if (section) {
         result = result.filter(product => product.categorySlug === section.categorySlug && (!section.productSubCategories || section.productSubCategories.includes(product.subCategory ?? '')));
@@ -1199,7 +1302,7 @@ export class ProductService {
       const isPulses = cat.toLowerCase() === 'pulses';
       result = result.filter(p => p.categorySlug === cat || p.category === cat || (isPulses && p.subCategory?.toLowerCase() === 'pulses'));
     }
-    if (filter.category === 'personal-care' && filter.subCategory) {
+    if ((filter.category === 'personal-care' || filter.category === 'cosmetics') && filter.subCategory) {
       const section = PERSONAL_CARE_SECTIONS.find(item => item.name === filter.subCategory);
       if (section) {
         result = result.filter(product => section.productSubCategories.includes(product.subCategory ?? ''));

@@ -22,6 +22,8 @@ export interface SpotlightCategory {
   image: string;
   category: string;
   theme: string;
+  queryParams?: Params;
+  sponsored?: boolean;
 }
 
 export interface BrandItem {

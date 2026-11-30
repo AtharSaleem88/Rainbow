@@ -34,7 +34,7 @@
 
   @media (min-width: 992px) {
     display: grid;
-    grid-template-columns: minmax(195px, 1fr) minmax(195px, 1fr) max-content minmax(205px, 1fr);
+    grid-template-columns: minmax(195px, 260px) max-content minmax(205px, 1fr);
     gap: 18px;
   }
 
@@ -91,7 +91,7 @@
 @media (min-width: 992px) {
   .rh-subsub-field { width: 100%; min-width: 0; }
   .rh-subsub-dropdown { width: auto; min-width: 0; flex: 1 1 auto; }
-  .rh-price-filter { justify-self: center; }
+  .rh-price-filter { justify-self: start; }
   .rh-sort-filter { justify-self: end; }
 }
 
@@ -322,7 +322,7 @@
 }
 
 .rh-filter-input {
-  width: 58px;
+  width: 92px;
   height: 36px;
   padding: 2px 6px;
   text-align: center;
@@ -357,6 +357,13 @@
 .rh-subsub-row {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #edf1f6;
+  font: 600 .75rem/1.4 'Poppins', sans-serif;
+  color: #59647a;
 }
 
 .rh-subsub-field {
@@ -390,8 +397,10 @@
 .rh-subsub-chips-container {
   display: flex;
   align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-wrap: wrap;
   gap: 6px;
-  white-space: nowrap;
 
   @media (max-width: 767px) {
     gap: 4px;
@@ -399,6 +408,7 @@
 }
 
 .rh-subsub-chip {
+  min-height: 32px;
   padding: 4px 12px;
   border-radius: 999px;
   border: 1px solid #dce2ee;
@@ -416,6 +426,8 @@
     color: var(--rh-primary);
     background: #f8faff;
   }
+
+  &:focus-visible { outline: 2px solid var(--rh-primary); outline-offset: 2px; }
 
   &.active {
     background: var(--rh-primary);
@@ -809,4 +821,65 @@
   &:active {
     transform: translateY(0);
   }
+}
+
+// Keep the category images visible while the remaining controls live in the filter dialog.
+.rh-shop-header-filters.rh-filter-button-only {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.rh-filter-button-only .rh-filter-controls-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0;
+}
+
+.rh-filter-button-only .rh-mobile-filter-trigger {
+  min-height: 40px;
+  padding: 0 15px;
+}
+
+@media (min-width: 768px) {
+  .rh-mobile-filter-backdrop {
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+  }
+
+  .rh-mobile-filter-sheet {
+    width: min(520px, 100%);
+    max-height: min(85vh, 720px);
+    border-radius: 18px;
+  }
+}
+
+.rh-filter-drawer-backdrop {
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0;
+}
+
+.rh-filter-drawer-backdrop .rh-mobile-filter-sheet {
+  width: min(420px, 100vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+  box-shadow: -18px 0 48px rgba(35, 35, 92, .18);
+  animation: rhFilterDrawerIn 320ms cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.rh-filter-drawer-backdrop .rh-sheet-handle-bar { display: none; }
+.rh-filter-drawer-backdrop .rh-sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+
+@keyframes rhFilterDrawerIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-filter-drawer-backdrop, .rh-filter-drawer-backdrop .rh-mobile-filter-sheet { animation: none; }
 }

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, signal } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, Output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
@@ -11,17 +11,54 @@ interface ChatMessage { from: 'assistant' | 'customer'; text: string; link?: str
   templateUrl: './chat-assistant.component.html',
   styleUrls: ['./chat-assistant.component.scss']
 })
-export class ChatAssistantComponent {
+export class ChatAssistantComponent implements OnDestroy {
   @Input() customerName = '';
   @Output() viewOrders = new EventEmitter<void>();
+  @Output() messagesChanged = new EventEmitter<void>();
   readonly messages = signal<ChatMessage[]>([]);
   draft = '';
+  attachment: File | null = null;
+  listening = false;
+  inputStatus = '';
+  private recognition: any;
+
+  selectAttachment(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.attachment = input.files?.[0] ?? null;
+    this.inputStatus = this.attachment ? 'Attachment selected. The demo assistant cannot read files yet.' : '';
+    input.value = '';
+  }
+
+  removeAttachment(): void { this.attachment = null; this.inputStatus = ''; }
+
+  toggleVoice(): void {
+    if (this.listening) { this.recognition?.stop(); return; }
+    const browser = window as any;
+    const SpeechRecognition = browser.SpeechRecognition ?? browser.webkitSpeechRecognition;
+    if (!SpeechRecognition) { this.inputStatus = 'Voice input is not available in this browser. Please type your message.'; return; }
+    const recognition = new SpeechRecognition();
+    this.recognition = recognition;
+    recognition.lang = 'en-PK';
+    recognition.interimResults = false;
+    recognition.onresult = (event: any) => {
+      const text = event.results?.[0]?.[0]?.transcript?.trim();
+      if (text) this.draft = [this.draft.trim(), text].filter(Boolean).join(' ');
+      this.inputStatus = text ? 'Voice added to your message.' : 'No speech detected. Please try again.';
+    };
+    recognition.onerror = (event: any) => { this.inputStatus = event.error === 'not-allowed' ? 'Microphone access was denied. Please allow it in your browser settings.' : 'Voice input could not start. Please try again or type your message.'; };
+    recognition.onend = () => { this.listening = false; this.recognition = null; };
+    try { recognition.start(); this.listening = true; this.inputStatus = 'Listening…'; }
+    catch { this.recognition = null; this.inputStatus = 'Voice input could not start. Please try again.'; }
+  }
+
+  ngOnDestroy(): void { this.recognition?.abort(); }
 
   get firstName(): string { return this.customerName.trim().split(/\s+/)[0] || 'there'; }
 
   send(value: string): void {
     const message = value.trim();
-    if (!message) return;
+    if (!message && !this.attachment) return;
+    const attachmentName = this.attachment?.name;
     const text = message.toLowerCase();
     let response: ChatMessage;
     if (/track|status|where.*order/.test(text)) {
@@ -35,8 +72,12 @@ export class ChatAssistantComponent {
     } else {
       response = { from: 'assistant', text: 'For other questions, please contact our team:', showContactDetails: true };
     }
-    this.messages.update(items => [...items, { from: 'customer', text: message }, response]);
+    if (attachmentName) response = { from: 'assistant', text: 'File attachments cannot be read by this demo assistant yet. Please describe what you need help with or contact our team.', showContactDetails: true };
+    this.messages.update(items => [...items, { from: 'customer', text: [message, attachmentName ? `Attachment: ${attachmentName}` : ''].filter(Boolean).join('\n') }, response]);
     this.draft = '';
+    this.attachment = null;
+    this.inputStatus = '';
+    this.messagesChanged.emit();
   }
 
 }

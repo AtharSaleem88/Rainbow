@@ -39,7 +39,7 @@ export class BrandShowcaseComponent {
 
     this.router.navigate(['/shop'], {
       queryParams: {
-        category: matchingProducts[0]?.categorySlug ?? departments[normalizedBrand] ?? 'grocery',
+        category: matchingProducts[0]?.categorySlug ?? departments[normalizedBrand] ?? null,
         brand: matchingProducts[0]?.brand ?? brand.name
       }
     });

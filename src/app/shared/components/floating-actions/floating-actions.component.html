@@ -1,28 +1,16 @@
-<div class="rh-floating-actions" [class.rh-footer-visible]="footerVisible()" [class.rh-help-open]="helpOpen()" aria-label="Quick action controls">
-  <div class="rh-help-control">
-    <button #helpButton type="button" class="rh-floating-btn rh-help-btn" (click)="helpOpen.set(!helpOpen())"
-      [attr.aria-expanded]="helpOpen()" aria-controls="rh-help-options" aria-label="Help options" title="Help options">
-      <i class="fal" [ngClass]="helpOpen() ? 'fa-times' : 'fa-comment-alt'" aria-hidden="true"></i>
-    </button>
-    <div *ngIf="helpOpen()" id="rh-help-options" class="rh-help-menu" role="group" aria-label="Contact options">
-      <a routerLink="/account" [queryParams]="{ tab: 'assistant' }" (click)="helpOpen.set(false)">
-        <i class="fal fa-comment-alt" aria-hidden="true"></i><span>Ask AI</span><i class="fal fa-arrow-right" aria-hidden="true"></i>
-      </a>
-      <a href="https://api.whatsapp.com/send/?phone=923107779651&amp;text=Hello%20Rainbow%20Cash%20%26%20Carry&amp;type=phone_number&amp;app_absent=0"
-        target="_blank" rel="noopener noreferrer" (click)="helpOpen.set(false)">
-        <i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span><i class="fal fa-external-link" aria-hidden="true"></i>
-      </a>
-    </div>
-  </div>
-  <!-- Top Scroller Button -->
-  <button
-    type="button"
-    class="rh-floating-btn rh-scroll-top-btn"
-    [class.visible]="showScrollTop()"
-    (click)="scrollToTop()"
-    aria-label="Scroll to top of page"
-    title="Back to top">
+<div class="rh-floating-actions" aria-label="Quick action controls">
+  <button type="button" class="rh-floating-btn rh-scroll-top-btn" [class.visible]="showScrollTop()" (click)="scrollToTop()" aria-label="Scroll to top of page" data-label="Back to top">
     <i class="fal fa-arrow-up" aria-hidden="true"></i>
   </button>
-
+  <a class="rh-floating-btn rh-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=923107779651&amp;text=Hello%20Rainbow%20Cash%20%26%20Carry&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp" data-label="WhatsApp">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+  </a>
+  <button #helpButton type="button" class="rh-floating-btn rh-help-btn" (click)="openAssistant()" aria-label="Open Rainbow Assistant" aria-haspopup="dialog" data-label="Ask AI">
+    <img src="assets/images/logo/rainbow-cloud-hd.png" alt="" aria-hidden="true">
+  </button>
 </div>
+
+<dialog #assistantDialog class="rh-assistant-dialog" aria-label="Rainbow Assistant" (click)="$event.target === assistantDialog && closeAssistant()" (close)="onAssistantClosed()">
+  <button type="button" class="rh-assistant-close" aria-label="Close Rainbow Assistant" (click)="closeAssistant()">&times;</button>
+  <app-chat-assistant [customerName]="authService.isLoggedIn() ? authService.userProfile().name : ''" (viewOrders)="viewOrders()" (messagesChanged)="scrollToLatestReply()"></app-chat-assistant>
+</dialog>

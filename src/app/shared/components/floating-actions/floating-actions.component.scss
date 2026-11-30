@@ -15,8 +15,6 @@
   }
 }
 
-.rh-floating-actions.rh-footer-visible { opacity: 0; visibility: hidden; pointer-events: none; }
-
 .rh-floating-btn {
   display: flex;
   align-items: center;
@@ -75,8 +73,6 @@
   }
 }
 
-.rh-help-control { position: relative; }
-
 .rh-help-btn {
   background: rgba(232, 245, 252, 0.86);
   color: var(--rh-primary, #2E3192);
@@ -90,38 +86,64 @@
   }
 }
 
-.rh-help-menu {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 10px);
-  width: 190px;
-  padding: 6px;
-  border: 1px solid #dce8f2;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 10px 30px rgba(23, 35, 74, .16);
+.rh-whatsapp-btn {
+  color: #168d4c;
+  background: rgba(232, 245, 252, .96);
+  border: 1px solid rgba(46, 49, 146, .14);
+  box-shadow: 0 3px 12px rgba(23, 31, 83, .1);
+  &:hover { color: #08713a; background: #d8effb; }
+  i { font-size: 1.45rem; }
 }
-
-.rh-help-menu a {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 42px;
-  padding: 8px 10px;
-  border-radius: 9px;
-  color: #17234a;
-  font: 500 12px/1.3 var(--font-family-base, 'Poppins', sans-serif);
-  text-decoration: none;
+.rh-floating-btn.rh-help-btn,
+.rh-floating-btn.rh-whatsapp-btn,
+.rh-floating-btn.rh-scroll-top-btn {
+  position: relative;
+  color: #fff;
+  background: #2e3192;
+  border: 2px solid #b7e5f6;
+  box-shadow: 0 4px 12px rgba(30, 37, 94, .16);
+  &:hover, &:focus-visible { color: #2e3192; background: #e8f5fc; border-color: #baddef; }
+  &:focus-visible { outline: 2px solid #2e3192; outline-offset: 3px; }
+  &::after {
+    content: attr(data-label); position: absolute; right: calc(100% + 9px); top: 50%;
+    transform: translateY(-50%); padding: 6px 10px; border-radius: 8px;
+    color: #fff; background: #252b62; font: 500 11px/1.3 'Poppins', sans-serif;
+    white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none;
+    box-shadow: 0 3px 10px rgba(23, 31, 83, .15); transition: opacity .18s ease, visibility .18s ease;
+  }
+  &:hover::after, &:focus-visible::after { opacity: 1; visibility: visible; }
 }
-.rh-help-menu a:hover, .rh-help-menu a:focus-visible { background: #edf7fc; color: #30358d; }
-.rh-help-menu a:focus-visible { outline: 2px solid #30358d; outline-offset: -2px; }
-.rh-help-menu a > i:first-child { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 50%; background: #eaf6fc; color: #30358d; font-size: 14px; }
-.rh-help-menu a span { flex: 1; }
-.rh-help-menu a > i:last-child { color: #8491aa; font-size: 11px; }
+.rh-floating-btn.rh-whatsapp-btn {
+  background: #168f4c;
+  border-color: #b7e5c5;
+  &:hover, &:focus-visible { background: #e7f8ed; color: #168f4c; border-color: #a5dcb6; }
+}
+.rh-floating-btn.rh-help-btn {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  &:hover, &:focus-visible { background: transparent; border-color: transparent; box-shadow: none; }
+}
+.rh-help-btn img { display: block; width: 40px; height: 40px; padding: 0; object-fit: contain; }
+.rh-assistant-dialog {
+  position: fixed; inset: auto var(--assistant-right, 80px) var(--assistant-bottom, 24px) auto; margin: 0;
+  width: min(400px, calc(100vw - var(--assistant-right, 80px) - 12px)); max-width: none;
+  max-height: min(520px, calc(100dvh - var(--assistant-bottom, 24px) - 12px));
+  padding: 0; border: 0; border-radius: 18px; background: #fff; overflow-y: auto; scrollbar-width: none;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, .25);
+}
+.rh-assistant-dialog::-webkit-scrollbar { display: none; }
+.rh-assistant-dialog::backdrop { background: rgba(16, 25, 48, .12); }
+.rh-assistant-close { position: absolute; z-index: 2; top: 14px; right: 16px; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: #f0f5fa; color: #30358d; font-size: 23px; cursor: pointer; }
+.rh-assistant-close:focus-visible { outline: 2px solid #30358d; outline-offset: 2px; }
+.rh-assistant-dialog ::ng-deep .assistant-page { min-height: 0; border: 0; border-radius: 20px; box-shadow: none; }
+.rh-assistant-dialog ::ng-deep .assistant-header { padding-right: 60px; }
+.rh-assistant-dialog ::ng-deep .assistant-content { padding: 20px 18px; }
+.rh-assistant-dialog ::ng-deep .assistant-mark { width: 70px; height: 52px; margin-bottom: 8px; }
+.rh-assistant-dialog ::ng-deep .assistant-compose { margin-top: 16px; }
 
 @media (max-width: 767px) {
   .rh-floating-btn.rh-behind-product-action { visibility: hidden; pointer-events: none; }
-  .rh-floating-actions.rh-help-open { bottom: 140px; }
-  .rh-help-open .rh-help-menu { top: calc(100% + 8px); bottom: auto; }
-  .rh-help-open .rh-scroll-top-btn { visibility: hidden; pointer-events: none; }
+  .rh-whatsapp-btn i { font-size: 1.3rem; }
+  .rh-help-btn img { width: 36px; height: 36px; }
 }

@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, ElementRef, HostListener, ViewChild } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ElementRef, HostListener, ViewChild, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Category, Product } from '../../../../core/models/product.model';
@@ -11,13 +11,15 @@ import { GROCERY_SECTIONS } from '../../../../core/models/grocery-categories';
   templateUrl: './shop-filters.component.html',
   styleUrls: ['./shop-filters.component.scss']
 })
-export class ShopFiltersComponent {
+export class ShopFiltersComponent implements OnDestroy {
   @ViewChild('brandFilter') brandFilter!: ElementRef<HTMLElement>;
   @ViewChild('sortFilter') sortFilter!: ElementRef<HTMLElement>;
-  @ViewChild('subSubFilter') subSubFilter?: ElementRef<HTMLElement>;
+  @ViewChild('filterTrigger') filterTrigger?: ElementRef<HTMLButtonElement>;
+  @ViewChild('filterClose') filterClose?: ElementRef<HTMLButtonElement>;
+  @ViewChild('filterDialog') filterDialog?: ElementRef<HTMLElement>;
 
   readonly brandOptions = [
-    { value: '', label: 'All brands' },
+    { value: '', label: 'All Brands' },
     { value: 'Rainbow Farm', label: 'Rainbow Farm' },
     { value: 'Rainbow Organic', label: 'Rainbow Organic' },
     { value: 'Rainbow Select', label: 'Rainbow Select' },
@@ -49,7 +51,6 @@ export class ShopFiltersComponent {
   ];
   brandMenuOpen = false;
   sortMenuOpen = false;
-  subSubMenuOpen = false;
   mobileFilterModalOpen = false;
 
   tempMinPrice = 0;
@@ -61,6 +62,8 @@ export class ShopFiltersComponent {
   tempBrand = '';
 
   @Input() monthlyMode = false;
+  @Input() buttonOnly = false;
+  @Input() availableBrands: string[] = [];
   @Input() brandLocked = false;
   @Input() allPricesMax = 0;
   @Input() categories: Category[] = [];
@@ -104,26 +107,19 @@ export class ShopFiltersComponent {
     if (this.selectedSort && this.selectedSort !== 'featured') count++;
     if (this.minPrice > 0 || this.maxPrice !== this.defaultMaxPrice) count++;
     if (this.selectedSubSubCategory) count++;
-    if (this.monthlyMode) { if (this.selectedCategory) count++; if (this.selectedSubCategory) count++; if (this.selectedBrand && !this.brandLocked) count++; }
+    if (this.monthlyMode) { if (this.selectedCategory) count++; if (this.selectedSubCategory) count++; }
+    if (this.selectedBrand && !this.brandLocked) count++;
     return count;
   }
 
   toggleBrandMenu(): void {
     this.brandMenuOpen = !this.brandMenuOpen;
     this.sortMenuOpen = false;
-    this.subSubMenuOpen = false;
   }
 
   toggleSortMenu(): void {
     this.sortMenuOpen = !this.sortMenuOpen;
     this.brandMenuOpen = false;
-    this.subSubMenuOpen = false;
-  }
-
-  toggleSubSubMenu(): void {
-    this.subSubMenuOpen = !this.subSubMenuOpen;
-    this.brandMenuOpen = false;
-    this.sortMenuOpen = false;
   }
 
   selectBrand(value: string): void {
@@ -150,6 +146,7 @@ export class ShopFiltersComponent {
     if (typeof document !== 'undefined') {
       document.body.classList.add('rh-filter-modal-open');
     }
+    setTimeout(() => this.filterClose?.nativeElement.focus());
   }
 
   closeMobileFilterModal(): void {
@@ -157,7 +154,10 @@ export class ShopFiltersComponent {
     if (typeof document !== 'undefined') {
       document.body.classList.remove('rh-filter-modal-open');
     }
+    this.filterTrigger?.nativeElement.focus();
   }
+
+  ngOnDestroy(): void { if (typeof document !== 'undefined') document.body.classList.remove('rh-filter-modal-open'); }
 
   setQuickPrice(min: number, max: number): void {
     this.tempMinPrice = min;
@@ -169,8 +169,8 @@ export class ShopFiltersComponent {
       const categoryChanged = this.tempCategory !== this.selectedCategory;
       if (categoryChanged) this.categoryChanged.emit(this.tempCategory);
       if (categoryChanged || this.tempSubCategory !== this.selectedSubCategory) this.subCategoryChanged.emit(this.tempSubCategory);
-      if (this.tempBrand !== this.selectedBrand) this.brandChanged.emit(this.tempBrand);
     }
+    if (!this.brandLocked && this.tempBrand !== this.selectedBrand) this.brandChanged.emit(this.tempBrand);
     if (this.tempMinPrice !== this.minPrice) {
       this.minPriceChanged.emit(this.tempMinPrice);
     }
@@ -204,9 +204,6 @@ export class ShopFiltersComponent {
     if (this.sortMenuOpen && !this.sortFilter.nativeElement.contains(event.target as Node)) {
       this.sortMenuOpen = false;
     }
-    if (this.subSubMenuOpen && !this.subSubFilter?.nativeElement.contains(event.target as Node)) {
-      this.subSubMenuOpen = false;
-    }
   }
 
   @HostListener('document:keydown.escape')
@@ -223,10 +220,16 @@ export class ShopFiltersComponent {
       this.sortMenuOpen = false;
       this.sortFilter.nativeElement.querySelector('button')?.focus();
     }
-    if (this.subSubMenuOpen) {
-      this.subSubMenuOpen = false;
-      this.subSubFilter?.nativeElement.querySelector('button')?.focus();
-    }
+  }
+
+  @HostListener('document:keydown.tab', ['$event'])
+  keepFocusInFilter(event: KeyboardEvent): void {
+    if (!this.mobileFilterModalOpen || !this.filterDialog) return;
+    const controls = Array.from(this.filterDialog.nativeElement.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), select:not(:disabled), a[href]'));
+    if (!controls.length) return;
+    const first = controls[0], last = controls[controls.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   }
 
   onMinPriceChange(event: Event): void {
@@ -241,7 +244,5 @@ export class ShopFiltersComponent {
 
   selectSubSubCategory(name: string): void {
     this.subSubCategoryChanged.emit(name);
-    this.subSubMenuOpen = false;
-    this.subSubFilter?.nativeElement.querySelector('button')?.focus();
   }
 }

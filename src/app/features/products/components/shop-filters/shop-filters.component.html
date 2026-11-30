@@ -1,7 +1,7 @@
-<div class="rh-shop-header-filters" [class.rh-monthly-mobile-trigger]="monthlyMode">
+<div class="rh-shop-header-filters" [class.rh-monthly-mobile-trigger]="monthlyMode" [class.rh-filter-button-only]="buttonOnly">
   <div class="rh-filter-controls-row">
     <!-- Brand Dropdown (Always visible on mobile & desktop) -->
-    <div class="rh-filter-field rh-brand-filter" #brandFilter [class.d-none]="monthlyMode">
+    <div class="rh-filter-field rh-brand-filter" #brandFilter [class.d-none]="monthlyMode || buttonOnly">
       <span class="rh-filter-label">Brand</span>
       <div class="rh-filter-dropdown">
         <button
@@ -9,7 +9,7 @@
           type="button"
           class="rh-filter-select rh-filter-dropdown-trigger"
           [attr.aria-expanded]="brandMenuOpen"
-          [attr.aria-label]="'Filter by brand, ' + (selectedBrand || 'All brands')"
+          [attr.aria-label]="'Filter by brand, ' + (selectedBrand || 'All Brands')"
           aria-controls="rh-shop-brand-options"
           aria-haspopup="true"
           (click)="toggleBrandMenu()">
@@ -34,7 +34,9 @@
     <!-- Mobile Filter Trigger Button (Visible only on mobile screens < 768px) -->
     <button
       type="button"
-      class="rh-mobile-filter-trigger d-inline-flex d-md-none"
+      #filterTrigger
+      class="rh-mobile-filter-trigger d-inline-flex"
+      [class.d-md-none]="!buttonOnly"
       (click)="openMobileFilterModal()"
       aria-label="Open filter and sort options">
       <i class="fal fa-sliders-h" aria-hidden="true"></i>
@@ -45,7 +47,7 @@
     </button>
 
     <!-- Price Filter (Desktop only: d-none d-md-inline-flex) -->
-    <div class="rh-filter-field rh-desktop-filter rh-price-filter d-none d-md-inline-flex">
+    <div *ngIf="!buttonOnly" class="rh-filter-field rh-desktop-filter rh-price-filter d-none d-md-inline-flex">
       <span class="rh-filter-label">Price</span>
       <div class="rh-price-range-group">
         <input
@@ -69,7 +71,7 @@
     </div>
 
     <!-- Sort By Dropdown (Desktop only: d-none d-md-inline-flex) -->
-    <div class="rh-filter-field rh-desktop-filter rh-sort-filter d-none d-md-inline-flex" #sortFilter>
+    <div *ngIf="!buttonOnly" class="rh-filter-field rh-desktop-filter rh-sort-filter d-none d-md-inline-flex" #sortFilter>
       <span class="rh-filter-label">Sort By</span>
       <div class="rh-filter-dropdown rh-sort-dropdown">
         <button
@@ -99,51 +101,17 @@
       </div>
     </div>
 
-    <!-- Optional department-specific sub-subcategory dropdown -->
-    <div class="rh-filter-field rh-subsub-field" *ngIf="subSubCategories?.length" #subSubFilter>
-      <span class="rh-filter-label">Sub-category</span>
-      <div class="rh-filter-dropdown rh-subsub-dropdown">
-        <button
-          id="rh-shop-subsubcategory-select"
-          type="button"
-          class="rh-filter-select rh-filter-dropdown-trigger"
-          [attr.aria-expanded]="subSubMenuOpen"
-          [attr.aria-label]="'Filter by sub-category, ' + (selectedSubSubCategory || 'All')"
-          aria-controls="rh-shop-subsubcategory-options"
-          aria-haspopup="true"
-          (click)="toggleSubSubMenu()">
-          <span>{{ selectedSubSubCategory || 'All' }}</span>
-          <i class="fal fa-chevron-down" aria-hidden="true"></i>
-        </button>
-        <div *ngIf="subSubMenuOpen" id="rh-shop-subsubcategory-options" class="rh-filter-dropdown-menu" role="group" aria-label="Choose a sub-category">
-          <button
-            type="button"
-            class="rh-filter-dropdown-option"
-            [class.is-selected]="!selectedSubSubCategory"
-            [attr.aria-pressed]="!selectedSubSubCategory"
-            (click)="selectSubSubCategory('')">
-            <span>All</span>
-            <i *ngIf="!selectedSubSubCategory" class="fal fa-check" aria-hidden="true"></i>
-          </button>
-          <button
-            *ngFor="let subSubCat of subSubCategories"
-            type="button"
-            class="rh-filter-dropdown-option"
-            [class.is-selected]="selectedSubSubCategory === subSubCat"
-            [attr.aria-pressed]="selectedSubSubCategory === subSubCat"
-            (click)="selectSubSubCategory(subSubCat)">
-            <span>{{ subSubCat }}</span>
-            <i *ngIf="selectedSubSubCategory === subSubCat" class="fal fa-check" aria-hidden="true"></i>
-          </button>
-        </div>
-      </div>
+  </div>
+  <div *ngIf="subSubCategories?.length && !monthlyMode && !buttonOnly" class="rh-subsub-row" role="group" aria-label="Filter by sub-category">
+    <div class="rh-subsub-chips-container">
+      <button *ngFor="let subSubCat of subSubCategories" type="button" class="rh-subsub-chip" [class.active]="selectedSubSubCategory === subSubCat" [attr.aria-pressed]="selectedSubSubCategory === subSubCat" (click)="selectSubSubCategory(selectedSubSubCategory === subSubCat ? '' : subSubCat)">{{ subSubCat }}</button>
     </div>
   </div>
 </div>
 
 <!-- Mobile Filter Bottom Sheet Modal -->
-<div *ngIf="mobileFilterModalOpen" class="rh-mobile-filter-backdrop" (click)="closeMobileFilterModal()">
-  <div class="rh-mobile-filter-sheet" role="dialog" aria-modal="true" aria-labelledby="rh-mobile-filter-title" (click)="$event.stopPropagation()">
+<div *ngIf="mobileFilterModalOpen" class="rh-mobile-filter-backdrop" [class.rh-filter-drawer-backdrop]="buttonOnly" (click)="closeMobileFilterModal()">
+  <div #filterDialog class="rh-mobile-filter-sheet" role="dialog" aria-modal="true" aria-labelledby="rh-mobile-filter-title" (click)="$event.stopPropagation()">
     <!-- Sheet Drag Handle -->
     <div class="rh-sheet-handle-bar">
       <span class="rh-sheet-handle"></span>
@@ -163,6 +131,7 @@
           Clear All
         </button>
         <button
+          #filterClose
           type="button"
           class="rh-sheet-close-btn"
           (click)="closeMobileFilterModal()"
@@ -174,8 +143,8 @@
 
     <!-- Sheet Body -->
     <div class="rh-sheet-body">
-      <section *ngIf="monthlyMode && !brandLocked" class="rh-sheet-section rh-deals-sheet-fields">
-        <label>Brand<select [(ngModel)]="tempBrand"><option value="">All brands</option><option *ngFor="let brand of mobileDealBrands" [value]="brand">{{ brand }}</option></select></label>
+      <section *ngIf="(monthlyMode || buttonOnly) && !brandLocked" class="rh-sheet-section rh-deals-sheet-fields">
+        <label>Brand<select [(ngModel)]="tempBrand"><option value="">All Brands</option><option *ngFor="let brand of (monthlyMode ? mobileDealBrands : availableBrands)" [value]="brand">{{ brand }}</option></select></label>
       </section>
       <!-- 1. Sort By Section -->
       <section class="rh-sheet-section">

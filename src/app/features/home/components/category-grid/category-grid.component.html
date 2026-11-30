@@ -4,18 +4,11 @@
       <div class="gray_line" aria-hidden="true"></div>
       <h2 id="home-category-title"><span class="rh-category-heading-blue">SHOP</span> <span class="rh-category-heading-by">BY</span> <span class="rh-category-heading-blue">CATEGORY</span></h2>
       <div class="gray_line" aria-hidden="true"></div>
-      <a routerLink="/categories" class="rh-category-view-all">VIEW ALL <i class="fal fa-arrow-right" aria-hidden="true"></i></a>
     </div>
-    <div
-      class="rh-category-carousel"
-      aria-label="Browse shop categories"
-      (mouseenter)="pauseCategoryAutoSlide()"
-      (mouseleave)="resumeCategoryAutoSlide()"
-      (focusin)="pauseCategoryAutoSlide()"
-      (focusout)="resumeCategoryAutoSlide()"
-      (touchstart)="pauseCategoryAutoSlide()">
+    <div class="rh-category-carousel" aria-label="Browse shop categories">
       <div
         class="rh-category-grid py-2"
+        [class.rh-category-grid-expanded]="expanded()"
         id="home-category-grid"
         #categoryGrid
         role="group"
@@ -24,10 +17,8 @@
         (scroll)="onCategoryScroll($event)"
         (keydown)="onCategoryGridKeydown($event)">
         <a
-          *ngFor="let cat of categories; let i = index; trackBy: trackCategory"
+          *ngFor="let cat of (expanded() ? categories : categories.slice(0, 18)); let i = index; trackBy: trackCategory"
           class="rh-category-item py-2 p-md-2 h-100"
-          [style.--mobile-row]="categoryRow(i)"
-          [style.--mobile-column]="categoryColumn(i)"
           [routerLink]="['/shop']"
           [queryParams]="{ category: cat.slug }"
           [attr.aria-label]="'Shop ' + cat.name">
@@ -38,10 +29,7 @@
           <span class="rh-category-name px-1">{{ cat.name }}</span>
         </a>
       </div>
-      <div *ngIf="categoryHasOverflow()" class="rh-category-dots" role="group" aria-label="Category pages">
-        <button *ngFor="let page of categoryPages()" type="button" [class.active]="activeCategoryPageIndex() === page" [attr.aria-label]="'Show category page ' + (page + 1)" [attr.aria-current]="activeCategoryPageIndex() === page ? 'true' : null" aria-controls="home-category-grid" (click)="scrollToCategoryPage(page)"></button>
-      </div>
     </div>
-    <a routerLink="/categories" class="rh-category-view-all-bottom">VIEW ALL <i class="fal fa-arrow-right" aria-hidden="true"></i></a>
+    <button *ngIf="categories.length > 18" type="button" class="rh-category-view-all-bottom" [attr.aria-expanded]="expanded()" aria-controls="home-category-grid" (click)="expanded.set(!expanded())">{{ expanded() ? 'SHOW LESS' : 'VIEW ALL' }} <i class="fal" [ngClass]="expanded() ? 'fa-chevron-up' : 'fa-chevron-down'" aria-hidden="true"></i></button>
   </div>
 </section>

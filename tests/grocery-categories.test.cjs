@@ -23,19 +23,20 @@ function setup() {
   return new exports.ProductService();
 }
 
-test('Grocery is available as a department with illustrated sections', () => {
+test('Groceries is available alongside the requested departments', () => {
   const service = setup();
-  assert.equal(service.getCategories()[1].slug, 'grocery');
-  assert.equal(service.getCategories().find(category => category.slug === 'grocery').name, 'Grocery');
+  assert.equal(service.getCategories().length, 24);
+  assert.equal(service.getCategories()[0].name, 'Baby Products');
+  assert.equal(service.getCategories().find(category => category.slug === 'groceries').name, 'Groceries');
   const sections = service.getGrocerySections();
   assert.ok(sections.length >= 12);
   assert.equal(new Set(sections.map(section => section.name)).size, sections.length);
   for (const section of sections) assert.ok(fs.existsSync(path.join(__dirname, '..', section.image)), section.image);
 });
 
-test('Personal Care appears first with a full set of illustrated subcategories', () => {
+test('Cosmetics retains personal care product filtering', () => {
   const service = setup();
-  assert.equal(service.getCategories()[0].slug, 'personal-care');
+  assert.ok(service.getCategories().some(category => category.slug === 'cosmetics'));
   const sections = service.getPersonalCareSections();
   assert.equal(sections.length, 16);
   assert.equal(new Set(sections.map(section => section.name)).size, sections.length);
@@ -43,6 +44,7 @@ test('Personal Care appears first with a full set of illustrated subcategories',
   const facial = service.getProducts({ category: 'personal-care', subCategory: 'Facial Care' });
   assert.ok(facial.length);
   assert.ok(facial.every(product => ['Face Cleansers', 'Face Creams', 'Serums & Treatments'].includes(product.subCategory)));
+  assert.equal(service.getProducts({ category: 'cosmetics', subCategory: 'Facial Care' }).length, facial.length);
   assert.equal(service.getProducts({ category: 'personal-care', subCategory: 'Makeup' }).length, 0);
 });
 
@@ -63,4 +65,21 @@ test('grocery section selections return only matching products and retain normal
   assert.ok(dairy.length);
   assert.ok(dairy.every(product => product.categorySlug === 'dairy-eggs' && product.price <= 200));
   assert.ok(service.getProducts({ category: 'frozen-food' }).every(product => product.categorySlug === 'frozen-food'));
+});
+
+test('demo top-selling badges identify a limited set of in-stock popular products', () => {
+  const service = setup();
+  const products = service.getProducts();
+  const featured = products.filter(product => service.isTopSelling(product));
+  assert.equal(featured.length, 12);
+  assert.ok(featured.every(product => product.inStock && product.reviewCount > 0));
+  assert.ok(products.some(product => !service.isTopSelling(product)));
+  assert.equal(service.isTopSelling({ ...featured[0], inStock: false }), false);
+});
+
+test('sponsored brand links have products in the demo catalog', () => {
+  const service = setup();
+  for (const brand of ['Coca-Cola', 'Garnier', 'Shan', 'Guard']) {
+    assert.ok(service.getProducts({ brand }).length > 0, `${brand} should have products`);
+  }
 });

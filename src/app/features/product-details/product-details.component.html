@@ -6,7 +6,7 @@
       <button type="button" class="rh-details-back" (click)="navigationHistory.back()" aria-label="Go to previous page"><i class="fal fa-arrow-left" aria-hidden="true"></i></button>
       <a routerLink="/">Home</a>
       <i class="fal fa-angle-right"></i>
-      <a routerLink="/categories">Shop</a>
+      <a routerLink="/shop">Shop</a>
       <i class="fal fa-angle-right"></i>
       <a [routerLink]="['/shop']" [queryParams]="{category: p.categorySlug}">{{ p.category }}</a>
       <i class="fal fa-angle-right"></i>
@@ -21,7 +21,6 @@
       <!-- Left: Image Gallery & Badges -->
       <div class="rh-details-gallery">
         <div class="rh-gallery-featured">
-          <span class="rh-gallery-tag" *ngIf="p.badge">{{ p.badge }}</span>
           <img [src]="selectedImage()" [alt]="p.title">
         </div>
 
@@ -46,13 +45,6 @@
           <span class="rh-details-stock-badge is-out-of-stock" *ngIf="!p.inStock"> Out of stock</span>
           <span class="rh-details-stock-badge is-in-stock" *ngIf="p.inStock"><i class="fal fa-check-circle"></i> In stock</span>
         </div>
-        <!-- Vertical Feature Badges/Tags -->
-        <div class="rh-details-tags">
-          <span *ngFor="let tag of displayTags" class="rh-details-tag-item">
-            <i class="fal fa-check-circle"></i> {{ tag }}
-          </span>
-        </div>
-
         <!-- Pricing -->
         <div class="rh-details-price-box">
           <strong class="rh-price-current">Rs. {{ currentPrice | number:'1.0-0' }}</strong>

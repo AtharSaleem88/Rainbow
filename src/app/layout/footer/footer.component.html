@@ -14,16 +14,12 @@
 				<h4 class="rh-footer-col-title">Information</h4>
 				<ul>
 					<li><a routerLink="/about">About Rainbow</a></li>
-					<li><a routerLink="/shop">All Departments</a></li>
-					<li><a routerLink="/about" fragment="our-story">Our Story</a></li>
-					<li><a routerLink="/partner-with-us">Advertise With Us</a></li>
 				</ul>
 			</div>
 			<div class="rh-footer-col">
 				<h4 class="rh-footer-col-title">Customer Care</h4>
 				<ul>
 					<li><a routerLink="/contact">Help Centre</a></li>
-					<li><a routerLink="/terms-and-conditions" fragment="delivery">Delivery Information</a></li>
 					<li><a routerLink="/terms-and-conditions" fragment="returns">Returns &amp; Refunds</a></li>
 					<li><a routerLink="/terms-and-conditions">Terms of Service</a></li>
 				</ul>
@@ -33,17 +29,7 @@
 				<ul>
 					<li><a routerLink="/account">My Account</a></li>
 					<li><a href="#" (click)="$event.preventDefault(); cartService.openCartDrawer()">Shopping Cart</a></li>
-					<li><a routerLink="/account" [queryParams]="{ tab: 'wishlist' }">Wishlist</a></li>
 					<li><a routerLink="/account">Order History</a></li>
-				</ul>
-			</div>
-			<div class="rh-footer-col">
-				<h4 class="rh-footer-col-title">Departments</h4>
-				<ul>
-					<li><a [routerLink]="['/shop']" [queryParams]="{category:'dairy-eggs'}">Dairy &amp; Eggs</a></li>
-					<li><a [routerLink]="['/shop']" [queryParams]="{category:'ultra-fresh'}">Fresh Produce</a></li>
-					<li><a [routerLink]="['/shop']" [queryParams]="{category:'frozen-food'}">Frozen Food</a></li>
-					<li><a [routerLink]="['/shop']" [queryParams]="{category:'grocery'}">Pantry Staples</a></li>
 				</ul>
 			</div>
 			<div class="rh-footer-col rh-footer-shop-card">

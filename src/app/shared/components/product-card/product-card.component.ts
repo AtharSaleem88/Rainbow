@@ -6,6 +6,7 @@ import { CartService } from '../../../core/services/cart.service';
 import { AlternateModalService } from '../../../core/services/alternate-modal.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { WishlistService } from '../../../core/services/wishlist.service';
+import { ProductService } from '../../../core/services/product.service';
 
 @Component({
   selector: 'app-product-card',
@@ -29,6 +30,8 @@ export class ProductCardComponent implements OnChanges {
   private toastService = inject(ToastService);
   private host: ElementRef<HTMLElement> = inject(ElementRef);
   private wishlist = inject(WishlistService);
+  private productService = inject(ProductService);
+  get topSelling(): boolean { return this.showTopSellingBadge || this.productService.isTopSelling(this.product); }
   favorite(): boolean { return this.wishlist.has(this.product.id); }
   selectedVariantId = signal<string | null>(null);
   variantOptionsOpen = signal(false);
@@ -155,11 +158,6 @@ export class ProductCardComponent implements OnChanges {
   addToCart(event: Event) {
     event.stopPropagation();
     event.preventDefault();
-    if (typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches && (this.product.variants?.length ?? 0) > 1) {
-      this.addAfterVariantSelection = true;
-      this.openVariantDialog();
-      return;
-    }
     this.cartService.addToCart(this.product, 1, this.selectedVariant);
     this.toastService.show(`${this.product.title} added to your cart.`);
   }
@@ -167,11 +165,6 @@ export class ProductCardComponent implements OnChanges {
   changeQuantity(event: Event, change: -1 | 1) {
     event.stopPropagation();
     event.preventDefault();
-    if (change > 0 && typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches && (this.product.variants?.length ?? 0) > 1) {
-      this.addAfterVariantSelection = true;
-      this.openVariantDialog();
-      return;
-    }
     this.cartService.updateQuantity(this.product.id, this.cartQuantity + change, this.selectedVariant?.id);
     this.toastService.show('Cart quantity updated.');
   }

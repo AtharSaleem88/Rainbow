@@ -57,12 +57,23 @@ export class ShopComponent implements OnInit {
     return this.priceDropsOnly() ? p.oldPrice !== undefined && p.oldPrice > p.price : p.oldPrice !== undefined && p.discountPercent !== undefined;
   }
   get allDealProducts(): Product[] { return this.productService.getProducts().filter(p => this.isDealProduct(p)); }
+  get filterBrands(): string[] { return [...new Set([...this.productService.getProducts({ category: this.selectedCategory(), subCategory: this.selectedSubCategory() }).map(product => product.brand), this.selectedBrand()].filter(Boolean))].sort(); }
   get dealBrands(): string[] { return [...new Set(this.productService.getProducts({ category: this.selectedCategory(), subCategory: this.selectedSubCategory() }).filter(p => this.isDealProduct(p)).map(p => p.brand))].sort(); }
   get dealSubCategories(): string[] { if (this.selectedCategory() === 'grocery') return this.productService.getGrocerySections().map(section => section.name); if (this.selectedCategory() === 'personal-care') return this.productService.getPersonalCareSections().map(section => section.name); return [...new Set(this.productService.getProducts({ category: this.selectedCategory() }).filter(p => this.isDealProduct(p)).map(p => p.subCategory).filter((v): v is string => !!v))].sort(); }
 
   selectedQuickViewProduct = signal<Product | null>(null);
 
-  readonly subSubCategories = ['Organic', 'Imported', 'Local Farm', 'Pre-Cut & Cleaned'];
+  readonly subSubCategories = computed(() => {
+    const category = this.selectedCategory();
+    const subcategory = this.selectedSubCategory();
+    if (!['fresh-produce', 'ultra-fresh', 'organic-veggies'].includes(category) || (subcategory && !['Vegetables', 'Fresh Vegetables', 'Organic Vegetables'].includes(subcategory))) return [];
+    return [
+      { name: 'Organic', image: 'assets/images/ultra_fresh/Curly-Kale.webp' },
+      { name: 'Imported', image: 'assets/images/ultra_fresh/carrot.webp' },
+      { name: 'Local Farm', image: 'assets/images/ultra_fresh/Palak.jpg' },
+      { name: 'Pre-Cut & Cleaned', image: 'assets/images/ultra_fresh/shaljum.webp' }
+    ];
+  });
 
   readonly subCategories = computed<string[]>(() => {
     if (this.selectedCategory() === 'personal-care') return this.productService.getPersonalCareSections().map(section => section.name);
@@ -74,6 +85,7 @@ export class ShopComponent implements OnInit {
   readonly subCategoryItems = computed<SubCategoryItem[]>(() => {
     if (this.selectedCategory() === 'personal-care') return this.productService.getPersonalCareSections().map(({ name, image, imagePosition }) => ({ name, image, imagePosition }));
     if (this.selectedCategory() === 'grocery') return this.productService.getGrocerySections().map(({ name, image }) => ({ name, image }));
+    if (this.categories.some(category => category.slug === this.selectedCategory())) return this.productService.getDepartmentSections(this.selectedCategory());
     const defaultList: SubCategoryItem[] = [
       { name: 'Fresh Vegetables', image: 'assets/images/ultra_fresh/Palak.jpg' },
       { name: 'Fresh Fruits', image: 'assets/images/ultra_fresh/gwa.jpg' },
@@ -85,7 +97,7 @@ export class ShopComponent implements OnInit {
     ];
 
     const rawSubCats = this.subCategories();
-    if (!rawSubCats.length) return defaultList;
+    if (!rawSubCats.length) return this.selectedCategory() ? [] : defaultList;
 
     const allProducts = this.productService.getProducts();
     return rawSubCats.map(subCat => {
@@ -171,12 +183,10 @@ export class ShopComponent implements OnInit {
     // Apply sub-subcategory query filter if selected
     if (this.selectedSubSubCategory()) {
       const subsub = this.selectedSubSubCategory().toLowerCase();
-      products = products.filter(p =>
-        p.title.toLowerCase().includes(subsub) ||
-        p.subtitle?.toLowerCase().includes(subsub) ||
-        p.description?.toLowerCase().includes(subsub) ||
-        (subsub === 'organic' && p.brand.toLowerCase().includes('organic'))
-      );
+      const terms: Record<string, string[]> = { 'local farm': ['local farm', 'farm fresh', 'fresh farm'], 'pre-cut & cleaned': ['pre-cut', 'pre cut', 'cleaned'] };
+      products = products.filter(p => (terms[subsub] ?? [subsub]).some(term =>
+        `${p.title} ${p.subtitle ?? ''} ${p.description ?? ''} ${p.brand} ${(p.tags ?? []).join(' ')}`.toLowerCase().includes(term)
+      ));
     }
 
     this.filteredProducts.set(products);
@@ -219,6 +229,9 @@ export class ShopComponent implements OnInit {
   }
 
   onSubSubCategoryChange(subSubCat: string) {
+    if (subSubCat && !this.selectedSubCategory()) {
+      this.selectedSubCategory.set(this.selectedCategory() === 'organic-veggies' ? 'Organic Vegetables' : 'Vegetables');
+    }
     this.selectedSubSubCategory.set(subSubCat);
     this.applyFilters();
   }

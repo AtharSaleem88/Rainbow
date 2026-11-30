@@ -50,11 +50,31 @@ export class AccountComponent implements OnInit, OnDestroy {
   private routeSubscription?: Subscription;
 
   @ViewChild('accountMainContent') accountMainContent?: ElementRef<HTMLElement>;
+  @ViewChild('accountSidebar') accountSidebar?: ElementRef<HTMLElement>;
+  @ViewChild('accountDrawer') accountDrawer?: ElementRef<HTMLDialogElement>;
 
   activeTab = signal<'orders' | 'wishlist' | 'wallet' | 'loyalty' | 'addresses' | 'cards' | 'settings' | 'returns' | 'assistant'>('orders');
   readonly accountMenuOpen = signal(false);
   toggleAccountMenu(): void {
-    this.accountMenuOpen.update(open => !open);
+    const drawer = this.accountDrawer?.nativeElement;
+    if (!drawer) return;
+    if (drawer.open) { this.closeAccountMenu(); return; }
+    drawer.showModal();
+    this.accountMenuOpen.set(true);
+  }
+  closeAccountMenu(): void { if (this.accountDrawer?.nativeElement.open) this.accountDrawer.nativeElement.close(); }
+  onAccountDrawerClosed(): void {
+    this.accountMenuOpen.set(false);
+    this.accountSidebar?.nativeElement.querySelector<HTMLButtonElement>('.rainbow-account-menu-trigger')?.focus();
+  }
+  @HostListener('window:resize')
+  closeAccountDrawerOnDesktop(): void {
+    if (window.innerWidth >= 768 && this.accountDrawer?.nativeElement.open) this.closeAccountMenu();
+  }
+  @HostListener('document:keydown.escape')
+  closeAccountMenuOnEscape(): void {
+    if (!this.accountMenuOpen()) return;
+    this.closeAccountMenu();
   }
   readonly activeSectionLabel = computed(() => ({
     orders: 'Orders & Returns', returns: 'Orders & Returns', wishlist: 'Wishlist & Buy Again',
@@ -284,7 +304,7 @@ export class AccountComponent implements OnInit, OnDestroy {
   }
 
   setActiveTab(tab: 'orders' | 'wishlist' | 'wallet' | 'loyalty' | 'addresses' | 'cards' | 'settings' | 'returns' | 'assistant') {
-    this.accountMenuOpen.set(false);
+    this.closeAccountMenu();
     if (tab === 'returns') {
       this.activeTab.set('orders');
       this.orderView.set('returns');

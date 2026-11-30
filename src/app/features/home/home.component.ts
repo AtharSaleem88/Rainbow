@@ -6,7 +6,7 @@ import { HeroSlide, SpotlightCategory, BrandItem, CampaignBanner } from './model
 import {
   HeroSliderComponent,
   CategoryGridComponent,
-  CategorySpotlightsComponent,
+  // CategorySpotlightsComponent, // Restore when the spotlight section is enabled.
   MonthlyDealsComponent,
   ProductCollectionRailComponent,
   PromoBannersComponent,
@@ -23,7 +23,7 @@ import { FloatingActionsComponent } from '../../shared/components/floating-actio
     CommonModule,
     HeroSliderComponent,
     CategoryGridComponent,
-    CategorySpotlightsComponent,
+    // CategorySpotlightsComponent,
     MonthlyDealsComponent,
     ProductCollectionRailComponent,
     PromoBannersComponent,
@@ -43,8 +43,14 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
   readonly categories = this.productService.getCategories();
   readonly allProducts = this.productService.getProducts();
-  // The demo catalog has no sales figures; use review counts as a popularity proxy.
-  readonly topSellingProducts = [...this.allProducts].filter(p => p.inStock).sort ( (a, b) => b.reviewCount - a.reviewCount).slice(0, 12);
+  readonly brands: BrandItem[] = [
+    { name: 'Coca-Cola', logo: 'assets/images/brand-cards/coca-cola.png' },
+    { name: 'Nivea', logo: 'assets/images/brand-cards/nivea.jpg' },
+    { name: 'CeraVe', logo: 'assets/images/brand-cards/cerave.jpg' },
+    { name: 'Axe', logo: 'assets/images/brand-cards/axe.jpg' },
+    { name: 'Nescafé', logo: 'assets/images/brand-cards/nescafe.jpg' },
+    { name: 'Nido', logo: 'assets/images/brand-cards/nido.jpg' }
+  ];
 
   readonly farmProducts = this.allProducts.filter(p => ['ultra-fresh', 'organic-veggies'].includes(p.categorySlug));
   readonly priceDropProducts = this.allProducts.filter(p => p.oldPrice && p.oldPrice > p.price);
@@ -117,24 +123,10 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   ];
 
   readonly spotlightCategories: SpotlightCategory[] = [
-    { title: 'Bakery', description: 'Freshly baked favourites for every day.', image: 'assets/images/home/bakery-biscuits.png', category: 'bakery-biscuits', theme: 'baby' },
-    { title: 'Cosmetics', description: 'Beauty and personal care favourites.', image: 'assets/images/home/cosmetics-products.png', category: 'personal-care', theme: 'beauty' },
-    { title: 'Beverages', description: 'Refreshing drinks for every moment.', image: 'assets/images/home/beverage-products.png', category: 'beverages', theme: 'beverages' },
-    { title: 'Pharmacy', description: 'Everyday wellness essentials.', image: 'assets/images/home/pharmacy-products.png', category: 'pharma-wellness', theme: 'pharmacy' }
-  ];
-
-  readonly brands: BrandItem[] = [
-    { name: 'Nestlé', logo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Nestle_textlogo_red.svg/330px-Nestle_textlogo_red.svg.png' },
-    { name: 'Pepsi', logo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Pepsi_2023.svg/250px-Pepsi_2023.svg.png' },
-    { name: 'Coca-Cola', logo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Coca-Cola_logo.svg/330px-Coca-Cola_logo.svg.png' },
-    { name: 'Nivea', logo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/NIVEA_logo_2021.svg/500px-NIVEA_logo_2021.svg.png' },
-    { name: 'Dove', logo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Dove_dove.svg/330px-Dove_dove.svg.png' },
-    { name: 'L’Oréal', logo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/L%27Or%C3%A9al_logo.svg/330px-L%27Or%C3%A9al_logo.svg.png' },
-    { name: 'Pampers', logo: 'assets/images/pampers-logo.png' },
-    { name: 'Unilever', logo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Unilever_text_logo.svg/330px-Unilever_text_logo.svg.png' },
-    { name: 'Garnier', logo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Garnier_wordmark.svg/330px-Garnier_wordmark.svg.png' },
-    { name: 'Lipton', logo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Lipton_logo_%282014-2026%29.svg/250px-Lipton_logo_%282014-2026%29.svg.png' },
-    { name: 'Knorr', logo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Knorr_Logo_2020.svg/330px-Knorr_Logo_2020.svg.png' }
+    { title: 'Bakery', description: 'Freshly baked favourites for every day.', image: 'assets/images/home/bakery-biscuits.png', category: 'bakery', theme: 'baby' },
+    { title: 'Cosmetics', description: 'Beauty and personal care favourites.', image: 'assets/images/home/cosmetics-products.png', category: 'cosmetics', theme: 'beauty', sponsored: true },
+    { title: 'Beverages', description: 'Refreshing drinks for every moment.', image: 'assets/images/home/beverage-products.png', category: 'beverages', theme: 'beverages', sponsored: true },
+    { title: 'Pharmacy', description: 'Everyday wellness essentials.', image: 'assets/images/home/pharmacy-products.png', category: 'health-beauty', theme: 'pharmacy', sponsored: true }
   ];
 
   readonly campaignBanners: CampaignBanner[] = [

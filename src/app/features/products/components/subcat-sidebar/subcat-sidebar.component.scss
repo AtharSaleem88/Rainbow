@@ -2,7 +2,7 @@
   display: block;
 }
 
-.rh-subcat-sprite { width: 88%; height: 88%; border-radius: 50%; background-size: 400% 400%; background-repeat: no-repeat; mix-blend-mode: multiply; }
+.rh-subcat-sprite { width: 88%; height: 88%; border-radius: 10px; background-size: 400% 400%; background-repeat: no-repeat; mix-blend-mode: multiply; }
 
 .rh-shop-subcat-sidebar {
   position: sticky;
@@ -70,7 +70,8 @@
     width: 68px;
     height: 68px;
     place-items: center;
-    border-radius: 50%;
+    border: 1px solid rgba(45, 44, 146, .12);
+    border-radius: 12px;
     background: #e7f7fd;
     margin-bottom: 4px;
     transition: all 180ms ease;
@@ -80,7 +81,7 @@
     @media (max-width: 575px) {
       width: 54px;
       height: 54px;
-      border-radius: 50%;
+      border-radius: 12px;
       margin-bottom: 3px;
     }
 
@@ -91,7 +92,7 @@
       object-fit: contain;
       object-position: center;
       background: transparent;
-      border-radius: 50%;
+      border-radius: 10px;
       mix-blend-mode: multiply;
       pointer-events: none;
       transition: transform 320ms cubic-bezier(0.18, 0.85, 0.2, 1);

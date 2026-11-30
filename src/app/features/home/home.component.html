@@ -19,8 +19,12 @@
 <!-- Monthly Deals -->
 <app-monthly-deals [dealData]="monthlyDeal" [products]="allProducts"></app-monthly-deals>
 
-<!-- Category Spotlights -->
+<!-- Category Spotlights (temporarily hidden)
 <app-category-spotlights [spotlights]="spotlightCategories"></app-category-spotlights>
+-->
+
+<!-- Shop by Brand -->
+<app-brand-showcase [brands]="brands" [products]="allProducts"></app-brand-showcase>
 
 <!-- Fresh From Farm Collection -->
 <app-product-collection-rail
@@ -48,12 +52,6 @@
 
 <!-- Promotional Category Banners -->
 <app-promo-banners></app-promo-banners>
-
-<!-- Top Selling Products -->
-<app-product-collection-rail title="Top Selling Products" titleLead="TOP SELLING" titleAccent="PRODUCTS" [products]="topSellingProducts" sectionLabel="Top Selling Products" [showTopSellingBadge]="true" seeAllLink="/shop"></app-product-collection-rail>
-
-<!-- Brands You Trust Infinite Ticker & Brand Store Modal -->
-<app-brand-showcase [brands]="brands" [products]="allProducts"></app-brand-showcase>
 
 <!-- Frozen Food Section -->
 <app-product-collection-rail

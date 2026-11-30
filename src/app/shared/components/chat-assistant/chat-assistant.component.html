@@ -18,7 +18,17 @@
     <form class="assistant-compose" (ngSubmit)="send(draft)">
       <label for="assistant-question" class="assistant-visually-hidden">Ask Rainbow Assistant</label>
       <textarea id="assistant-question" name="message" [(ngModel)]="draft" rows="2" placeholder="Ask me about your order or shopping..."></textarea>
-      <div class="assistant-compose-footer"><span class="assistant-compose-brand"><img src="assets/images/logo/rainbow-mark.svg" alt=""> Rainbow Assistant</span><button type="submit" [disabled]="!draft.trim()" aria-label="Send message"><i class="fal fa-arrow-right" aria-hidden="true"></i></button></div>
+      <div *ngIf="attachment" class="assistant-attachment"><i class="fal fa-paperclip" aria-hidden="true"></i><span>{{ attachment.name }}</span><button type="button" (click)="removeAttachment()" aria-label="Remove attachment">&times;</button></div>
+      <p *ngIf="inputStatus" class="assistant-input-status" aria-live="polite">{{ inputStatus }}</p>
+      <div class="assistant-compose-footer">
+        <span class="assistant-compose-brand"><img src="assets/images/logo/rainbow-mark.svg" alt=""> Rainbow Assistant</span>
+        <div class="assistant-compose-actions">
+          <input #fileInput type="file" class="assistant-visually-hidden" accept="image/*,.pdf,.txt" (change)="selectAttachment($event)">
+          <button type="button" class="assistant-tool" aria-label="Attach a file" title="Attach a file" (click)="fileInput.click()"><i class="fal fa-paperclip" aria-hidden="true"></i></button>
+          <button type="button" class="assistant-tool" [class.is-listening]="listening" [attr.aria-pressed]="listening" [attr.aria-label]="listening ? 'Stop voice input' : 'Use voice input'" title="Voice input" (click)="toggleVoice()"><i class="fal fa-microphone" aria-hidden="true"></i></button>
+          <button type="submit" [disabled]="!draft.trim() && !attachment" aria-label="Send message"><i class="fal fa-arrow-right" aria-hidden="true"></i></button>
+        </div>
+      </div>
     </form>
     <div class="assistant-suggestions" aria-label="Suggested questions">
       <button type="button" (click)="send('Track my order')"><span class="assistant-suggestion-icon"><i class="fal fa-box" aria-hidden="true"></i></span><strong>Track my order</strong></button>

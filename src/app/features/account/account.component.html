@@ -4,14 +4,13 @@
   <div class="container rainbow-account-container">
     <div class="rainbow-account-layout">
       <!-- Account Sidebar Nav -->
-      <aside class="rainbow-account-sidebar">
-        <button type="button" class="rainbow-account-menu-trigger" (click)="toggleAccountMenu()" [attr.aria-expanded]="accountMenuOpen()" aria-controls="account-section-menu">
+      <aside #accountSidebar class="rainbow-account-sidebar">
+        <button type="button" class="rainbow-account-menu-trigger" (click)="toggleAccountMenu()" [attr.aria-expanded]="accountMenuOpen()" aria-controls="account-section-menu" aria-haspopup="dialog">
           <span class="rainbow-account-menu-icon"><i class="fal fa-user" aria-hidden="true"></i></span>
           <span class="rainbow-account-menu-label"><small>MY ACCOUNT</small><strong>{{ activeSectionLabel() }}</strong></span>
           <span class="rainbow-account-menu-action"> <i class="fal" [ngClass]="accountMenuOpen() ? 'fa-chevron-up' : 'fa-chevron-down'" aria-hidden="true"></i></span>
         </button>
-        <!-- Menu Tabs -->
-        <nav id="account-section-menu" class="rainbow-account-nav" [class.is-menu-open]="accountMenuOpen()" aria-label="Account sections">
+        <ng-template #accountMenu>
           <button type="button" [class.is-active]="activeTab() === 'orders'" (click)="setActiveTab('orders')">
             <i class="fal fa-box" aria-hidden="true"></i>
             <span>Orders &amp; Returns</span>
@@ -52,7 +51,19 @@
             <i class="fal fa-sign-out-alt" aria-hidden="true"></i>
             <span>Log out</span>
           </button>
+        </ng-template>
+        <nav class="rainbow-account-nav rainbow-account-desktop-nav" aria-label="Account sections">
+          <ng-container [ngTemplateOutlet]="accountMenu"></ng-container>
         </nav>
+        <dialog #accountDrawer id="account-section-menu" class="rainbow-account-drawer" aria-labelledby="account-drawer-title" (click)="$event.target === accountDrawer && closeAccountMenu()" (close)="onAccountDrawerClosed()">
+          <header class="rainbow-account-drawer-header">
+            <div><h2 id="account-drawer-title">My Account</h2><p>{{ activeSectionLabel() }}</p></div>
+            <button type="button" class="rainbow-account-drawer-close" (click)="closeAccountMenu()" aria-label="Close account menu"><i class="fal fa-times" aria-hidden="true"></i></button>
+          </header>
+          <nav class="rainbow-account-nav rainbow-account-drawer-nav" aria-label="Account sections">
+            <ng-container [ngTemplateOutlet]="accountMenu"></ng-container>
+          </nav>
+        </dialog>
       </aside>
 
       <!-- Main Content Area -->

@@ -3,7 +3,7 @@
   <div class="container maxw_1460">
     <div class="rh-brands-heading-row">
       <div class="gray_line" aria-hidden="true"></div>
-      <h2 class="rh-brands-title"><span class="rh-brands-title-dark">BRANDS YOU</span> <span class="rh-brands-title-blue">TRUST</span></h2>
+      <h2 class="rh-brands-title"><span class="rh-brands-title-dark">SHOP BY</span> <span class="rh-brands-title-blue">BRAND</span></h2>
       <div class="gray_line" aria-hidden="true"></div>
     </div>
   </div>
@@ -19,11 +19,15 @@
           (click)="openBrand(brand)"
           [attr.aria-label]="'Explore ' + brand.name + ' products'">
           <img [src]="brand.logo" [alt]="brand.name" loading="lazy">
+          <span class="rh-brand-sponsored">Sponsored</span>
+          <span class="rh-brand-shop">Shop Now <i class="fal fa-arrow-right" aria-hidden="true"></i></span>
         </button>
       </div>
       <div class="rh-brands-set rh-brands-duplicate" aria-hidden="true">
         <button *ngFor="let brand of brands" type="button" class="rh-brand-item" tabindex="-1" (click)="openBrand(brand)">
           <img [src]="brand.logo" alt="" loading="lazy">
+          <span class="rh-brand-sponsored">Sponsored</span>
+          <span class="rh-brand-shop">Shop Now <i class="fal fa-arrow-right" aria-hidden="true"></i></span>
         </button>
       </div>
     </div>
