@@ -145,6 +145,10 @@
           </div>
         </ng-template>
         <ng-template #accountOrderTotals let-order="order">
+          <div class="account-order-methods" aria-label="Payment and delivery details">
+            <div><span>Payment method</span><strong>{{ order.paymentMethod || 'Not available' }}</strong></div>
+            <div><span>Delivery method</span><strong>{{ order.deliveryMethod || 'Not available' }}</strong><small *ngIf="order.deliveryWindow">{{ order.deliveryWindow }}</small></div>
+          </div>
           <div class="account-order-totals" aria-label="Order total details">
             <div><span>Subtotal</span><span>Rs. {{ getReceiptSubtotal(order) | number:'1.0-0' }}</span></div>
             <div><span>Delivery charge</span><span [class.account-order-free]="order.deliveryCharge === 0">{{ order.deliveryCharge == null ? 'Not available' : order.deliveryCharge === 0 ? 'Free' : 'Rs. ' + (order.deliveryCharge | number:'1.0-2') }}</span></div>
@@ -162,11 +166,11 @@
           <!-- 1. ACTIVE ORDER TAB VIEW (Matches Image Exactly) -->
           <div *ngIf="orderView() === 'active'" class="rainbow-exact-active-orders-view">
             <!-- Live Order Tracking Card -->
-            <article class="rainbow-live-tracking-card" *ngIf="liveActiveOrder() as active">
+            <article class="rainbow-live-tracking-card" *ngFor="let active of activeOrders()">
               <header class="tracking-card-header">
                 <div class="tracking-header-left">
                   <h3 class="tracking-title">Live Order Tracking #{{ active.id }}</h3>
-                  <span class="tracking-eta-badge">Arriving in 25 mins</span>
+                  <span class="tracking-eta-badge" *ngIf="!active.placedLocally">Arriving in 25 mins</span>
                 </div>
                 <div class="tracking-header-right">
                   <button type="button" class="btn-call-rider" (click)="callRider(active)">
@@ -178,7 +182,7 @@
 
               <div class="tracking-stepper" aria-label="Order progress">
                 <div class="stepper-line">
-                  <div class="stepper-line-fill" [style.width]="'66%'"></div>
+                  <div class="stepper-line-fill" [style.width]="active.status === 'Processing' ? '0%' : '66%'"></div>
                 </div>
 
                 <!-- Step 1: Confirmed -->
@@ -190,15 +194,15 @@
                 </div>
 
                 <!-- Step 2: Packing -->
-                <div class="stepper-step is-completed">
+                <div class="stepper-step" [class.is-completed]="active.status !== 'Processing'">
                   <div class="stepper-circle">
-                    <i class="fal fa-check"></i>
+                    <i *ngIf="active.status !== 'Processing'" class="fal fa-check"></i><span *ngIf="active.status === 'Processing'">2</span>
                   </div>
                   <span class="stepper-label">Packing</span>
                 </div>
 
                 <!-- Step 3: Out for Delivery (Active) -->
-                <div class="stepper-step is-active">
+                <div class="stepper-step" [class.is-active]="active.status !== 'Processing'">
                   <div class="stepper-circle">
                     <span>3</span>
                   </div>
@@ -213,6 +217,7 @@
                   <span class="stepper-label">Delivered</span>
                 </div>
               </div>
+              <div *ngIf="active.deliveryConfirmationCode" class="account-delivery-code"><span>Delivery confirmation code</span><strong>{{ active.deliveryConfirmationCode }}</strong><small>Share this code with your rider when your order arrives.</small></div>
               <div class="active-order-details">
                 <div class="active-order-details-heading"><strong>Order details</strong><span>{{ active.date }} · {{ active.items.length }} {{ active.items.length === 1 ? 'item' : 'items' }}</span></div>
                 <ng-container [ngTemplateOutlet]="accountOrderItems" [ngTemplateOutletContext]="{ order: active }"></ng-container>
@@ -892,6 +897,7 @@
         </div>
         <div class="rainbow-receipt-details">
           <div><span>Order date</span><strong>{{ receiptOrder.date }}</strong></div>
+          <div><span>Delivery method</span><strong>{{ receiptOrder.deliveryMethod || 'Not available' }}</strong><p *ngIf="receiptOrder.deliveryWindow">{{ receiptOrder.deliveryWindow }}</p></div>
           <div>
             <span>Payment method</span>
             <strong>{{ receiptOrder.paymentMethod }}</strong>

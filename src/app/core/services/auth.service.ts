@@ -52,6 +52,10 @@ export interface UserOrder {
   deliveryCharge?: number;
   status: 'Delivered' | 'In Transit' | 'Processing' | 'Cancelled';
   paymentMethod: string;
+  deliveryMethod?: string;
+  deliveryWindow?: string;
+  deliveryConfirmationCode?: string;
+  placedLocally?: boolean;
   items: Array<{
     title: string;
     image: string;
@@ -208,8 +212,11 @@ export class AuthService {
 
   // Orders History
   readonly orders = signal<UserOrder[]>([
+    ...this.loadPlacedOrders(),
     {
       id: 'RH-98412',
+      deliveryConfirmationCode: '482610',
+      deliveryMethod: 'Instant Express Delivery via foodpanda',
       date: this.formatOrderDate(0),
       itemsCount: 3,
       totalAmount: 1830,
@@ -267,6 +274,22 @@ export class AuthService {
       ]
     }
   ]);
+
+  private loadPlacedOrders(phone = normalizePhone(this.userProfile().phone)): UserOrder[] {
+    if (!this.isLoggedIn() || !phone) return [];
+    try {
+      const saved: unknown = JSON.parse(localStorage.getItem(`rainbow-orders-v1:${phone}`) ?? '[]');
+      return Array.isArray(saved) ? saved.filter((order): order is UserOrder => typeof order?.id === 'string' && Array.isArray(order.items)).map(order => ({ ...order, placedLocally: true })) : [];
+    } catch { return []; }
+  }
+
+  addPlacedOrder(order: UserOrder): void {
+    const phone = normalizePhone(this.userProfile().phone);
+    if (!this.isLoggedIn() || !phone) return;
+    const placed = { ...order, placedLocally: true };
+    this.orders.update(orders => [placed, ...orders.filter(existing => existing.id !== order.id)]);
+    try { localStorage.setItem(`rainbow-orders-v1:${phone}`, JSON.stringify(this.orders().filter(item => item.placedLocally))); } catch { /* The current session retains the order. */ }
+  }
 
   // Returns Requests
   readonly returns = signal<ReturnRequest[]>([
@@ -340,6 +363,7 @@ export class AuthService {
     this.isLoggedIn.set(true);
     this.saveLoginState(true);
     this.userProfile.update(profile => ({ ...profile, phone: normalized, isPhoneVerified: false }));
+    this.orders.update(orders => [...this.loadPlacedOrders(normalized), ...orders.filter(order => !order.placedLocally)]);
     this.walletBalance.set(this.readWalletBalance(normalized));
     try { localStorage.setItem(this.authPhoneStorageKey, normalized); } catch { /* Session state remains available in memory. */ }
     return true;
@@ -348,6 +372,7 @@ export class AuthService {
   logout() {
     this.saveWalletBalance();
     this.isLoggedIn.set(false);
+    this.orders.update(orders => orders.filter(order => !order.placedLocally));
     this.saveLoginState(false);
   }
 

@@ -619,7 +619,7 @@
 /* Delivery Method Cards Grid */
 .rainbow-delivery-cards-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -668,6 +668,11 @@
   &.scheduled-icon {
     background: #edf7eb;
     color: #2e7d32;
+  }
+
+  &.regular-icon {
+    background: #eaf6fc;
+    color: #2e3192;
   }
 }
 
@@ -725,13 +730,23 @@
 }
 
 .rainbow-delivery-cards-grid { gap: 9px; }
-.rainbow-delivery-method-card { align-items: center; gap: 10px; padding: 11px 12px; border-width: 1px; border-radius: 12px; }
-.rainbow-delivery-method-icon { width: 34px; height: 34px; font-size: .95rem; }
-.rainbow-delivery-method-content strong { font-size: .83rem; font-weight: 550; }
-.rainbow-delivery-method-heading { gap: 4px; }
+.rainbow-delivery-methods { margin-bottom: 16px; }
+.rainbow-delivery-method-card { min-height: 58px; align-items: center; gap: 8px; padding: 8px 10px; border-width: 1px; border-radius: 12px; }
+.rainbow-delivery-method-icon { width: 30px; height: 30px; font-size: .85rem; }
+.rainbow-delivery-method-content strong { font-size: .75rem; font-weight: 550; }
+.rainbow-delivery-method-heading { gap: 3px; }
 .rainbow-delivery-method-heading strong { min-height: 0; }
 .rainbow-delivery-pill-badge { font-size: .7rem; font-weight: 500; }
+.rainbow-scheduled-slot { display: inline-flex; flex-direction: column; gap: 1px; }
+.rainbow-scheduled-slot span { white-space: nowrap; }
+.rainbow-foodpanda-label { color: #d70f64; font-size: .67rem; font-weight: 600; }
+.rainbow-delivery-code { display: flex; flex-direction: column; gap: 3px; margin: 12px 0; padding: 10px 12px; border: 1px solid #d6e6f3; border-radius: 9px; background: #f1f8fc; color: #17234a; }
+.rainbow-delivery-code span { font-size: .72rem; font-weight: 600; }
+.rainbow-delivery-code strong { color: #2e3192; font-size: 1.2rem; letter-spacing: .18em; }
+.rainbow-delivery-code small { color: #63738d; font-size: .68rem; line-height: 1.4; }
 .rainbow-delivery-method-radio { font-size: 1rem; margin-top: 0; }
+.rainbow-branch-readonly { background: #f2f5f9; }
+.rainbow-branch-readonly input { cursor: default; color: #58657b; }
 
 @media (max-width: 991px) {
   .rainbow-delivery-cards-grid {

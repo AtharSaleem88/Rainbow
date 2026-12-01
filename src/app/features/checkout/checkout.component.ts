@@ -173,6 +173,7 @@ export class CheckoutComponent implements OnInit, OnDestroy {
   cardDetails = { holder: '', number: '', expiry: '', cvv: '' };
   readonly isOrderPlaced = signal<boolean>(false);
   readonly generatedOrderNumber = signal<string>('RH-' + Math.floor(100000 + Math.random() * 900000));
+  readonly deliveryConfirmationCode = signal<string>('');
   
   // Checkout Items Snapshot
   readonly checkoutItems = signal<Array<any>>([]);
@@ -383,6 +384,29 @@ export class CheckoutComponent implements OnInit, OnDestroy {
       this.paymentError.set('Unable to apply your balances. Please review your payment options and try again.');
       return;
     }
+    if (this.fulfillmentMode() === 'delivery') {
+      const numbers = new Uint32Array(1);
+      const random = typeof crypto !== 'undefined' && crypto.getRandomValues ? crypto.getRandomValues(numbers)[0] : Math.floor(Math.random() * 1000000);
+      const code = String(random % 1000000).padStart(6, '0');
+      this.deliveryConfirmationCode.set(code);
+    }
+    this.authService.addPlacedOrder({
+      id: this.generatedOrderNumber(),
+      date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+      itemsCount: this.checkoutItems().length,
+      totalAmount: this.discountedTotal() + payment.tipAmount,
+      deliveryCharge: 0,
+      status: 'Processing',
+      paymentMethod: [
+        payment.walletApplied > 0 ? 'Rainbow Wallet' : '',
+        payment.pointsUsed > 0 ? 'Loyalty Points' : '',
+        payment.payable > 0 ? ({ cod: 'Cash on Delivery', jazzcash: 'JazzCash', easypaisa: 'Easypaisa', card: 'Credit / Debit Card' } as Record<string, string>)[this.selectedPaymentMethod] || this.selectedPaymentMethod : ''
+      ].filter(Boolean).join(' + '),
+      deliveryMethod: this.fulfillmentMode() === 'pickup' ? 'Pickup' : this.cartService.deliveryType() === 'instant' ? 'Instant Express Delivery via foodpanda' : this.cartService.deliveryType() === 'regular' ? 'Regular Delivery' : 'Scheduled Delivery',
+      deliveryWindow: this.fulfillmentMode() === 'pickup' ? undefined : this.cartService.deliveryType() === 'instant' ? 'In 40 minutes' : this.cartService.deliveryType() === 'regular' ? 'In 2–3 hours' : `${this.cartService.selectedDeliveryDate()}, ${this.cartService.selectedDeliveryTimeSlot()}`,
+      deliveryConfirmationCode: this.deliveryConfirmationCode() || undefined,
+      items: this.checkoutItems().map(item => ({ title: item.product.title, image: item.product.image, quantity: item.quantity, price: item.variant?.price ?? item.product.price, weightOrUnit: item.variant?.label, categorySlug: item.product.categorySlug }))
+    });
     this.receiptState.set('pending');
     this.completedPromoDiscount.set(this.promoAmount());
     this.completedPayment.set(payment);

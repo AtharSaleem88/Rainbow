@@ -14,7 +14,6 @@ import {
   CampaignSliderComponent,
   StorePolicyComponent
 } from './components';
-import { FloatingActionsComponent } from '../../shared/components/floating-actions/floating-actions.component';
 
 @Component({
   selector: 'app-home',
@@ -29,8 +28,7 @@ import { FloatingActionsComponent } from '../../shared/components/floating-actio
     PromoBannersComponent,
     BrandShowcaseComponent,
     CampaignSliderComponent,
-    StorePolicyComponent,
-    FloatingActionsComponent
+    StorePolicyComponent
   ],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']

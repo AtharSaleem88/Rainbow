@@ -65,3 +65,23 @@ test('wallet balances are isolated by normalized phone and survive reload', () =
   assert.equal(auth.walletBalance(), 150);
   assert.equal(service(storage).walletBalance(), 150);
 });
+test('placed order and delivery code survive reload and remain isolated by phone', () => {
+  const values = new Map();
+  const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
+  const auth = service(storage);
+  auth.login('03001234567');
+  auth.addPlacedOrder({ id: 'RH-123456', date: 'Dec 1, 2026', itemsCount: 1, totalAmount: 100, status: 'Processing', paymentMethod: 'Cash on Delivery', deliveryConfirmationCode: '012345', items: [] });
+  assert.equal(service(storage).orders().find(order => order.id === 'RH-123456')?.deliveryConfirmationCode, '012345');
+  auth.login('03111234567');
+  assert.equal(auth.orders().some(order => order.id === 'RH-123456'), false);
+  auth.login('03001234567');
+  assert.equal(auth.orders().find(order => order.id === 'RH-123456')?.deliveryConfirmationCode, '012345');
+  auth.logout();
+  assert.equal(auth.orders().some(order => order.id === 'RH-123456'), false);
+});
+test('sample active order includes a delivery code', () => {
+  const values = new Map();
+  const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
+  const sample = service(storage).orders().find(order => order.id === 'RH-98412');
+  assert.match(sample.deliveryConfirmationCode, /^\d{6}$/);
+});

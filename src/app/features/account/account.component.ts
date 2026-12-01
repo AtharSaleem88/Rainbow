@@ -103,6 +103,7 @@ export class AccountComponent implements OnInit, OnDestroy {
   readonly pastOrderTimeRange = signal<'Last 30 Days' | 'Last 3 Months' | '2026' | 'All'>('Last 30 Days');
   readonly pastOrderStatus = signal<'All Status' | 'Delivered' | 'Cancelled'>('All Status');
   readonly activeOrdersCount = computed(() => this.authService.orders().filter(o => o.status === 'In Transit' || o.status === 'Processing').length);
+  readonly activeOrders = computed(() => this.authService.orders().filter(o => o.status === 'In Transit' || o.status === 'Processing'));
   readonly liveActiveOrder = computed(() => this.authService.orders().find(o => o.status === 'In Transit' || o.status === 'Processing') ?? null);
   readonly orderStatusOptions = computed(() => ['All', 'In Transit', 'Delivered', 'Cancelled']);
   readonly orderStatusFilter = signal<'All' | 'In Transit' | 'Processing' | 'Delivered' | 'Cancelled'>('All');

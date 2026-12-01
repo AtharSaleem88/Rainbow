@@ -3565,3 +3565,22 @@
 }
 @keyframes rh-account-drawer-open { from { transform: translateX(100%); } to { transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce) { .rainbow-account-page .rainbow-account-drawer[open] { animation: none; } }
+.account-delivery-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 18px;
+  padding: 10px 12px;
+  border: 1px solid #d6e6f3;
+  border-radius: 10px;
+  background: #f1f8fc;
+  color: #17234a;
+  font-size: .75rem;
+}
+.account-delivery-code strong { color: #2e3192; font-size: 1rem; letter-spacing: .16em; }
+.account-delivery-code small { flex-basis: 100%; color: #63738d; font-size: .68rem; }
+.account-order-methods { display: flex; flex-wrap: wrap; gap: 12px 32px; padding: 12px 0; border-top: 1px solid #e8eef5; }
+.account-order-methods > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.account-order-methods span, .account-order-methods small { color: #72819a; font-size: .7rem; }
+.account-order-methods strong { color: #17234a; font-size: .76rem; font-weight: 550; overflow-wrap: anywhere; }

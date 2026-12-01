@@ -43,11 +43,11 @@ export class CartService {
   isCartOpen = signal<boolean>(false);
 
   // Delivery Mode State (Instant vs Scheduled - mutually exclusive)
-  readonly deliveryType = signal<'instant' | 'scheduled' | null>(null);
+  readonly deliveryType = signal<'instant' | 'scheduled' | 'regular' | null>(null);
   readonly selectedDeliveryDate = signal<string>('Today');
   readonly selectedDeliveryTimeSlot = signal<string>('2:00pm - 4:00pm');
 
-  setDeliveryType(type: 'instant' | 'scheduled') {
+  setDeliveryType(type: 'instant' | 'scheduled' | 'regular') {
     this.deliveryType.set(type);
   }
 

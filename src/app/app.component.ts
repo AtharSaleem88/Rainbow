@@ -10,11 +10,12 @@ import { ToastComponent } from './shared/components/toast/toast.component';
 import { NavigationHistoryService } from './core/services/navigation-history.service';
 import { BreadcrumbItem, BreadcrumbsComponent } from './shared/components/breadcrumbs/breadcrumbs.component';
 import { AlertDialogComponent } from './shared/components/alert-dialog/alert-dialog.component';
+import { FloatingActionsComponent } from './shared/components/floating-actions/floating-actions.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, HeaderComponent, FooterComponent, CartDrawerComponent, AlternateProductModalComponent, ToastComponent, BreadcrumbsComponent, AlertDialogComponent],
+  imports: [CommonModule, RouterOutlet, HeaderComponent, FooterComponent, CartDrawerComponent, AlternateProductModalComponent, ToastComponent, BreadcrumbsComponent, AlertDialogComponent, FloatingActionsComponent],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })

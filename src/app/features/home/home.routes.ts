@@ -4,6 +4,6 @@ export const HOME_ROUTES: Routes = [
   {
     path: '',
     loadComponent: () => import('./home.component').then(m => m.HomeComponent),
-    title: 'Rainbow — Cash & Carry Online Grocery'
+    title: 'Rainbow — Online Grocery'
   }
 ];

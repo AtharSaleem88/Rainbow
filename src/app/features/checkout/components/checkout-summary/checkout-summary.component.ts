@@ -25,7 +25,7 @@ export class CheckoutSummaryComponent {
   @Input({ required: true }) isMember: boolean = false;
   @Input({ required: true }) spendPerPoint: number = 100;
   @Input({ required: true }) fulfillingBranch: string = '';
-  @Input() deliveryType: 'instant' | 'scheduled' | null = 'instant';
+  @Input() deliveryType: 'instant' | 'scheduled' | 'regular' | null = 'instant';
   @Input() fulfillmentMode: 'delivery' | 'pickup' = 'delivery';
   @Input() deliveryAddress = '';
   @Input() deliveryCity = '';

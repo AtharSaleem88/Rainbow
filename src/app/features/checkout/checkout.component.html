@@ -69,13 +69,14 @@
               <button type="button" [class.is-selected]="fulfillmentMode() === 'delivery'" [attr.aria-pressed]="fulfillmentMode() === 'delivery'" (click)="setFulfillmentMode('delivery')"><i class="fal fa-truck"></i> Delivery</button>
               <button type="button" [class.is-selected]="fulfillmentMode() === 'pickup'" [attr.aria-pressed]="fulfillmentMode() === 'pickup'" (click)="setFulfillmentMode('pickup')"><i class="fal fa-store"></i> Pickup</button>
             </div>
-            <div class="mb-4" *ngIf="fulfillmentMode() === 'delivery'">
+            <div class="rainbow-delivery-methods" *ngIf="fulfillmentMode() === 'delivery'">
               <label class="rainbow-form-label mb-2">Delivery Method</label>
               <div class="rainbow-delivery-cards-grid">
                 <!-- Instant Express Delivery Card -->
                 <button type="button" 
                         class="rainbow-delivery-method-card"
                         [class.is-selected]="cartService.deliveryType() === 'instant'"
+                        [attr.aria-pressed]="cartService.deliveryType() === 'instant'"
                         (click)="cartService.setDeliveryType('instant')">
                   <div class="rainbow-delivery-method-icon instant-icon">
                     <i class="fal fa-bolt"></i>
@@ -84,17 +85,25 @@
                     <div class="rainbow-delivery-method-heading">
                       <strong>Instant Express Delivery</strong>
                       <span class="rainbow-delivery-pill-badge" [class.badge-active]="cartService.deliveryType() === 'instant'">In 40 Mins</span>
+                      <span class="rainbow-foodpanda-label">via foodpanda</span>
                     </div>
                   </div>
-                  <div class="rainbow-delivery-method-radio">
-                    <i class="fal" [ngClass]="cartService.deliveryType() === 'instant' ? 'fa-dot-circle text-primary' : 'fa-circle text-muted'"></i>
-                  </div>
+                </button>
+
+                <!-- Regular Delivery Card -->
+                <button type="button" class="rainbow-delivery-method-card"
+                        [class.is-selected]="cartService.deliveryType() === 'regular'"
+                        [attr.aria-pressed]="cartService.deliveryType() === 'regular'"
+                        (click)="cartService.setDeliveryType('regular')">
+                  <div class="rainbow-delivery-method-icon regular-icon"><i class="fal fa-truck" aria-hidden="true"></i></div>
+                  <div class="rainbow-delivery-method-content"><div class="rainbow-delivery-method-heading"><strong>Regular Delivery</strong><span class="rainbow-delivery-pill-badge">In 2–3 hours</span></div></div>
                 </button>
 
                 <!-- Scheduled Delivery Card -->
                 <button type="button" 
                         class="rainbow-delivery-method-card"
                         [class.is-selected]="cartService.deliveryType() === 'scheduled'"
+                        [attr.aria-pressed]="cartService.deliveryType() === 'scheduled'"
                         (click)="selectScheduledDelivery()">
                   <div class="rainbow-delivery-method-icon scheduled-icon">
                     <i class="fal fa-clock"></i>
@@ -102,13 +111,11 @@
                   <div class="rainbow-delivery-method-content">
                     <div class="rainbow-delivery-method-heading">
                       <strong>Scheduled Delivery</strong>
-                      <span class="rainbow-delivery-pill-badge" [class.badge-active]="cartService.deliveryType() === 'scheduled'">
-                        {{ cartService.selectedDeliveryDate() }}, {{ cartService.selectedDeliveryTimeSlot() }}
+                      <span class="rainbow-delivery-pill-badge rainbow-scheduled-slot">
+                        <span>{{ cartService.selectedDeliveryDate() }}</span>
+                        <span>{{ cartService.selectedDeliveryTimeSlot() }}</span>
                       </span>
                     </div>
-                  </div>
-                  <div class="rainbow-delivery-method-radio">
-                    <i class="fal" [ngClass]="cartService.deliveryType() === 'scheduled' ? 'fa-dot-circle text-primary' : 'fa-circle text-muted'"></i>
                   </div>
                 </button>
               </div>
@@ -174,37 +181,11 @@
                   </div>
                   <p id="shipping-phone-error" class="rainbow-payment-error" *ngIf="shippingPhoneError()" role="alert">{{ shippingPhoneError() }}</p>
                 </div>
-              </div>
-
-              <div class="rainbow-form-row">
                 <div class="rainbow-form-field" *ngIf="fulfillmentMode() === 'delivery'">
-                  <label for="branch">{{ fulfillmentMode() === 'pickup' ? 'Pickup branch' : 'Fulfilling Rainbow Branch' }} <sup>*</sup></label>
-                  <div class="rainbow-branch-control" #branchControl>
-                    <button
-                      id="branch"
-                      type="button"
-                      class="rainbow-input-wrap rainbow-branch-trigger"
-                      [attr.aria-expanded]="branchMenuOpen"
-                      [attr.aria-label]="'Fulfilling Rainbow Branch, ' + billingData.branch"
-                      aria-controls="rainbow-branch-options"
-                      aria-haspopup="true"
-                      (click)="branchMenuOpen = !branchMenuOpen">
-                      <i class="fal fa-store" aria-hidden="true"></i>
-                      <span>{{ billingData.branch }}</span>
-                      <i class="fal fa-chevron-down rainbow-branch-arrow" aria-hidden="true"></i>
-                    </button>
-                    <div *ngIf="branchMenuOpen" id="rainbow-branch-options" class="rainbow-branch-menu" role="group" aria-label="Choose fulfilling branch">
-                      <button
-                        *ngFor="let branch of branches"
-                        type="button"
-                        class="rainbow-branch-option"
-                        [class.is-selected]="billingData.branch === branch"
-                        [attr.aria-pressed]="billingData.branch === branch"
-                        (click)="selectBranch(branch)">
-                        <span>{{ branch }}</span>
-                        <i *ngIf="billingData.branch === branch" class="fal fa-check" aria-hidden="true"></i>
-                      </button>
-                    </div>
+                  <label for="branch">Fulfilling Rainbow Branch</label>
+                  <div class="rainbow-input-wrap rainbow-branch-readonly">
+                    <i class="fal fa-store" aria-hidden="true"></i>
+                    <input id="branch" type="text" [value]="billingData.branch" readonly aria-readonly="true">
                   </div>
                 </div>
               </div>
@@ -438,10 +419,11 @@
             <div class="rainbow-receipt-brand"><img src="assets/images/logo/rainbow-logo.svg" alt="Rainbow Cash &amp; Carry"><span class="rainbow-receipt-confirmed">Order placed successfully</span><strong>Thank you for shopping with us!</strong><span>ORDER {{ generatedOrderNumber() }}</span></div>
             <div class="rainbow-receipt-details">
               <div><span>{{ fulfillmentMode() === 'pickup' ? 'Pickup details' : 'Delivery address' }}</span><strong>{{ billingData.firstName }} {{ billingData.lastName }}</strong><p>{{ fulfillmentMode() === 'pickup' ? billingData.branch : billingData.address }}</p><p>{{ billingData.phone }}</p></div>
-              <div><span>{{ fulfillmentMode() === 'pickup' ? 'Collection' : 'Delivery method' }}</span><strong>{{ fulfillmentMode() === 'pickup' ? 'Pickup' : cartService.deliveryType() === 'instant' ? 'Instant Express Delivery' : 'Scheduled Delivery' }}</strong><p *ngIf="fulfillmentMode() === 'delivery'">{{ cartService.deliveryType() === 'instant' ? 'In 40 minutes' : cartService.selectedDeliveryDate() + ', ' + cartService.selectedDeliveryTimeSlot() }}</p></div>
+              <div><span>{{ fulfillmentMode() === 'pickup' ? 'Collection' : 'Delivery method' }}</span><strong>{{ fulfillmentMode() === 'pickup' ? 'Pickup' : cartService.deliveryType() === 'instant' ? 'Instant Express Delivery via foodpanda' : cartService.deliveryType() === 'regular' ? 'Regular Delivery' : 'Scheduled Delivery' }}</strong><p *ngIf="fulfillmentMode() === 'delivery'">{{ cartService.deliveryType() === 'instant' ? 'In 40 minutes' : cartService.deliveryType() === 'regular' ? 'In 2–3 hours' : cartService.selectedDeliveryDate() + ', ' + cartService.selectedDeliveryTimeSlot() }}</p></div>
               <div><span>Branch</span><strong>{{ billingData.branch }}</strong></div>
               <div><span>Payment method</span><strong>{{ paid.payable === 0 ? (paid.walletApplied > 0 ? 'Rainbow Wallet' : 'Loyalty Points') : selectedPaymentMethod === 'cod' ? 'Cash on Delivery (COD)' : selectedPaymentMethod === 'jazzcash' ? 'JazzCash Mobile Wallet' : selectedPaymentMethod === 'easypaisa' ? 'Easypaisa Wallet' : 'Credit / Debit Card' }}</strong></div>
             </div>
+            <div *ngIf="deliveryConfirmationCode()" class="rainbow-delivery-code"><span>Delivery confirmation code</span><strong>{{ deliveryConfirmationCode() }}</strong><small>Share this code with your rider when your order arrives.</small></div>
             <div id="payment-summary-title" class="rainbow-payment-receipt-title" role="heading" aria-level="3"><i class="fal fa-receipt rainbow-order-num" aria-hidden="true"></i>Payment Summary</div>
             <div class="rainbow-payment-receipt-items" aria-label="Ordered items">
               <div *ngFor="let item of checkoutItems(); trackBy: trackByCartItem" class="rainbow-payment-receipt-item">
