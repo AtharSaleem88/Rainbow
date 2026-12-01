@@ -54,7 +54,7 @@ export class ShopComponent implements OnInit {
   get cocaColaCategories() { return this.categories.filter(category => this.cocaColaProducts.some(product => product.categorySlug === category.slug)); }
   get cocaColaSubCategories(): string[] { return [...new Set(this.cocaColaProducts.filter(p => !this.selectedCategory() || p.categorySlug === this.selectedCategory()).map(p => p.subCategory).filter((value): value is string => !!value))].sort(); }
   private isDealProduct(p: Product): boolean {
-    return this.priceDropsOnly() ? p.oldPrice !== undefined && p.oldPrice > p.price : p.oldPrice !== undefined && p.discountPercent !== undefined;
+    return this.priceDropsOnly() ? p.offerSection !== 'monthly' && p.oldPrice !== undefined && p.oldPrice > p.price : p.offerSection !== 'price-drop' && p.oldPrice !== undefined && p.discountPercent !== undefined;
   }
   get allDealProducts(): Product[] { return this.productService.getProducts().filter(p => this.isDealProduct(p)); }
   get filterBrands(): string[] { return [...new Set([...this.productService.getProducts({ category: this.selectedCategory(), subCategory: this.selectedSubCategory() }).map(product => product.brand), this.selectedBrand()].filter(Boolean))].sort(); }
@@ -66,6 +66,9 @@ export class ShopComponent implements OnInit {
   readonly subSubCategories = computed(() => {
     const category = this.selectedCategory();
     const subcategory = this.selectedSubCategory();
+    if (['groceries', 'grocery'].includes(category) && subcategory === 'Flour') {
+      return [...new Set(this.productService.getProducts({ category, subCategory: subcategory }).map(product => product.subSubCategory).filter((name): name is string => !!name))].map(name => ({ name }));
+    }
     if (!['fresh-produce', 'ultra-fresh', 'organic-veggies'].includes(category) || (subcategory && !['Vegetables', 'Fresh Vegetables', 'Organic Vegetables'].includes(subcategory))) return [];
     return [
       { name: 'Organic', image: 'assets/images/ultra_fresh/Curly-Kale.webp' },
@@ -184,7 +187,7 @@ export class ShopComponent implements OnInit {
     if (this.selectedSubSubCategory()) {
       const subsub = this.selectedSubSubCategory().toLowerCase();
       const terms: Record<string, string[]> = { 'local farm': ['local farm', 'farm fresh', 'fresh farm'], 'pre-cut & cleaned': ['pre-cut', 'pre cut', 'cleaned'] };
-      products = products.filter(p => (terms[subsub] ?? [subsub]).some(term =>
+      products = products.filter(p => p.subSubCategory ? p.subSubCategory.toLowerCase() === subsub : (terms[subsub] ?? [subsub]).some(term =>
         `${p.title} ${p.subtitle ?? ''} ${p.description ?? ''} ${p.brand} ${(p.tags ?? []).join(' ')}`.toLowerCase().includes(term)
       ));
     }

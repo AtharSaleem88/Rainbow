@@ -710,9 +710,9 @@ export class AccountComponent implements OnInit, OnDestroy {
       font-family: inherit;
     }
     .btn-action-primary {
-      background: #2e3192;
+      background: #0351bd;
       color: #ffffff;
-      border: 1px solid #2e3192;
+      border: 1px solid #0351bd;
     }
     .btn-action-primary:hover {
       background: #1e2270;
@@ -828,7 +828,7 @@ export class AccountComponent implements OnInit, OnDestroy {
       line-height: 1.35;
     }
     .rainbow-payment-receipt-quantity {
-      color: #2e3192;
+      color: #0351bd;
       font-weight: 600;
     }
     .rainbow-payment-receipt-item-name {

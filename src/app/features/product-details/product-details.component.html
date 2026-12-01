@@ -21,7 +21,7 @@
       <!-- Left: Image Gallery & Badges -->
       <div class="rh-details-gallery">
         <div class="rh-gallery-featured">
-          <img [src]="selectedImage()" [alt]="p.title">
+          <img *ngIf="selectedImage()" [src]="selectedImage()" [alt]="p.title">
         </div>
 
         <div class="rh-gallery-thumbs" *ngIf="p.galleryImages && p.galleryImages.length">
@@ -42,12 +42,13 @@
         <!-- Brand & Stock Row -->
         <div class="rh-details-meta">
           <span class="rh-details-brand"><i class="fal fa-store"></i> Brand: <strong>{{ p.brand }}</strong></span>
-          <span class="rh-details-stock-badge is-out-of-stock" *ngIf="!p.inStock"> Out of stock</span>
-          <span class="rh-details-stock-badge is-in-stock" *ngIf="p.inStock"><i class="fal fa-check-circle"></i> In stock</span>
+          <span class="rh-details-stock-badge is-out-of-stock" *ngIf="!p.inStock && p.priceAvailable !== false"> Out of stock</span>
+          <span class="rh-details-stock-badge is-in-stock" *ngIf="p.inStock && p.priceAvailable !== false"><i class="fal fa-check-circle"></i> In stock</span>
         </div>
         <!-- Pricing -->
         <div class="rh-details-price-box">
-          <strong class="rh-price-current">Rs. {{ currentPrice | number:'1.0-0' }}</strong>
+          <strong class="rh-price-current" *ngIf="p.priceAvailable !== false; else unavailablePrice">Rs. {{ currentPrice | number:'1.0-0' }}</strong>
+          <ng-template #unavailablePrice><strong class="rh-price-current">Price unavailable</strong></ng-template>
           <del *ngIf="currentOldPrice" class="rh-price-old">Rs. {{ currentOldPrice | number:'1.0-0' }}</del>
           <span *ngIf="currentOldPrice" class="rh-price-save">Save Rs. {{ (currentOldPrice - currentPrice) | number:'1.0-0' }}</span>
         </div>
@@ -87,7 +88,7 @@
 
         <!-- Description Snippet -->
         <!-- Quantity & CTA Actions -->
-        <div class="rh-details-actions">
+        <div class="rh-details-actions" *ngIf="p.priceAvailable !== false">
           <ng-container *ngIf="p.inStock; else outOfStockDetailsBtn">
             <button *ngIf="cartQuantity === 0; else cartQuantityControl" 
                     type="button" 

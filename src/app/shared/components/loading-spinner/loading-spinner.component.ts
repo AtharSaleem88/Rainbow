@@ -52,7 +52,7 @@ import { CommonModule } from '@angular/common';
     }
 
     .rh-spinner-path {
-      stroke: var(--rh-primary, #2E3192);
+      stroke: var(--rh-primary, #0351bd);
       stroke-dasharray: 1, 200;
       stroke-dashoffset: 0;
       animation: rh-dash 1.5s ease-in-out infinite;
@@ -62,7 +62,7 @@ import { CommonModule } from '@angular/common';
     .rh-spinner-message {
       font-size: 0.88rem;
       font-weight: 500;
-      color: var(--rh-primary, #2E3192);
+      color: var(--rh-primary, #0351bd);
       margin: 0;
     }
 

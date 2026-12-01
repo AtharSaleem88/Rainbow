@@ -44,7 +44,7 @@
 .about-hero-index i { margin-left: 10px; }
 
 .about-ceo-section { padding-block: 42px 24px; background: #fff; }
-.about-ceo-panel { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); overflow: hidden; border-radius: 24px; color: #fff; background: radial-gradient(circle at 100% 0%, rgba(37,170,225,.24), transparent 32%), linear-gradient(140deg, #2e3192, #174b9b); box-shadow: 0 24px 65px rgba(31,45,112,.16); }
+.about-ceo-panel { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); overflow: hidden; border-radius: 24px; color: #fff; background: radial-gradient(circle at 100% 0%, rgba(37,170,225,.24), transparent 32%), linear-gradient(140deg, #0351bd, #174b9b); box-shadow: 0 24px 65px rgba(31,45,112,.16); }
 .about-ceo-photo { position: relative; min-height: 560px; margin: 0; overflow: hidden; background: #e9d4ca; }
 .about-ceo-photo::after { position: absolute; inset: 45% 0 0; content: ''; background: linear-gradient(transparent, rgba(13,25,74,.55)); pointer-events: none; }
 .about-ceo-photo img { display: block; width: 100%; height: 100%; min-height: 560px; object-fit: cover; object-position: center; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
@@ -115,8 +115,8 @@
 .about-purpose-feature h3 { max-width: 470px; margin: 12px 0 18px; color: inherit; font-size: clamp(2rem, 3vw, 3.2rem); line-height: 1.07; letter-spacing: -.05em; }
 .about-purpose-feature div > span { display: block; max-width: 505px; color: rgba(255,255,255,.78); line-height: 1.68; }
 .about-purpose-vision { border: 1px solid #dbe4f0; color: var(--about-ink); background: #fff; }
-.about-purpose-vision::before { border-color: rgba(46,49,146,.11); box-shadow: 0 0 0 65px rgba(46,49,146,.025), 0 0 0 130px rgba(46,49,146,.016); }
-.about-purpose-vision::after { border-color: rgba(46,49,146,.08); }
+.about-purpose-vision::before { border-color: rgba(3, 81, 189,.11); box-shadow: 0 0 0 65px rgba(3, 81, 189,.025), 0 0 0 130px rgba(3, 81, 189,.016); }
+.about-purpose-vision::after { border-color: rgba(3, 81, 189,.08); }
 .about-purpose-vision > i, .about-purpose-vision .about-purpose-number, .about-purpose-vision div > p { color: var(--rh-primary); }
 .about-purpose-vision div > span { color: var(--about-muted); }
 

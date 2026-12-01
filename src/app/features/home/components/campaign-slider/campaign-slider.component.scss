@@ -3,7 +3,7 @@
 
 .rh-campaign-viewport { overflow: hidden; }
 .rh-campaign-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
-.rh-campaign-banner { position: relative; display: block; width: 100%; min-width: 0; aspect-ratio: 718 / 255; overflow: hidden; isolation: isolate; border: 1px solid rgba(45,44,146,.12); border-radius: 18px; background-color: #fff; box-shadow: 0 12px 28px rgba(30,35,86,.12); text-decoration: none; animation: rh-campaign-card-in 420ms cubic-bezier(.2,.75,.25,1) both; transition: box-shadow 180ms ease, transform 180ms ease; }
+.rh-campaign-banner { position: relative; display: block; width: 100%; min-width: 0; aspect-ratio: 718 / 255; overflow: hidden; isolation: isolate; border: 1px solid rgba(3, 81, 189,.12); border-radius: 18px; background-color: #fff; box-shadow: 0 12px 28px rgba(30,35,86,.12); text-decoration: none; animation: rh-campaign-card-in 420ms cubic-bezier(.2,.75,.25,1) both; transition: box-shadow 180ms ease, transform 180ms ease; }
 .rh-campaign-banner:hover, .rh-campaign-banner:focus-visible { box-shadow: 0 18px 36px rgba(30,35,86,.18); transform: translateY(-3px); }
 .rh-campaign-banner::after { content: ''; position: absolute; z-index: 2; top: -45%; bottom: -45%; left: -55%; width: 38%; pointer-events: none; background: linear-gradient(105deg, transparent 15%, rgba(255,255,255,.32) 50%, transparent 85%); transform: skewX(-18deg) translateX(-160%); animation: rh-campaign-sheen 6s ease-in-out infinite; }
 .rh-campaign-banner:hover .rh-campaign-image, .rh-campaign-banner:focus-visible .rh-campaign-image { transform: scale(1.04); }

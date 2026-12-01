@@ -3,7 +3,7 @@
 .assistant-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 24px; border-bottom: 1px solid #edf1f6; }
 .assistant-header h2 { margin: 0; color: #17234a; font-size: 1.1rem; font-weight: 600; line-height: 1.35; }
 .assistant-demo { margin-left: 5px; color: #77859a; font-size: .65rem; font-weight: 500; }
-.assistant-header button { padding: 7px 10px; border: 1px solid #dce5ef; border-radius: 9px; background: #fff; color: #2e3192; font-size: .72rem; cursor: pointer; }
+.assistant-header button { padding: 7px 10px; border: 1px solid #dce5ef; border-radius: 9px; background: #fff; color: #0351bd; font-size: .72rem; cursor: pointer; }
 .assistant-content { width: min(100%, 720px); margin: 0 auto; padding: 36px 24px 28px; }
 .assistant-welcome { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .assistant-mark { display: grid; width: 100px; height: 76px; place-items: center; margin-bottom: 17px; animation: assistant-float 5s ease-in-out infinite; }
@@ -17,19 +17,19 @@
 .assistant-compose-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .assistant-compose-brand { display: inline-flex; align-items: center; gap: 7px; color: #536380; font-size: .7rem; font-weight: 500; letter-spacing: .01em; }
 .assistant-compose-brand img { display: block; width: 25px; height: 18px; object-fit: contain; }
-.assistant-compose-footer button { display: grid; width: 38px; height: 38px; place-items: center; border: 0; border-radius: 11px; color: #fff; background: #2e3192; cursor: pointer; }.assistant-compose-footer button:disabled { opacity: .45; cursor: default; }
+.assistant-compose-footer button { display: grid; width: 38px; height: 38px; place-items: center; border: 0; border-radius: 11px; color: #fff; background: #0351bd; cursor: pointer; }.assistant-compose-footer button:disabled { opacity: .45; cursor: default; }
 .assistant-compose-actions { display: flex; align-items: center; gap: 6px; }
-.assistant-compose-footer .assistant-tool { width: 34px; height: 34px; color: #2e3192; background: #eaf5fb; }
-.assistant-compose-footer .assistant-tool:hover, .assistant-compose-footer .assistant-tool.is-listening { color: #fff; background: #2e3192; }
+.assistant-compose-footer .assistant-tool { width: 34px; height: 34px; color: #0351bd; background: #eaf5fb; }
+.assistant-compose-footer .assistant-tool:hover, .assistant-compose-footer .assistant-tool.is-listening { color: #fff; background: #0351bd; }
 .assistant-compose-footer button:focus-visible, .assistant-attachment button:focus-visible { outline: 2px solid #25aae1; outline-offset: 2px; }
-.assistant-attachment { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; color: #2e3192; font-size: .72rem; }
+.assistant-attachment { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; color: #0351bd; font-size: .72rem; }
 .assistant-attachment span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .assistant-attachment button { flex: 0 0 auto; padding: 0 4px; border: 0; background: transparent; color: #52627b; font-size: 1.1rem; cursor: pointer; }
 .assistant-input-status { margin: 0 0 8px; color: #66758c; font-size: .68rem; line-height: 1.4; }
 .assistant-suggestions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
 .assistant-suggestions button { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; gap: 7px; padding: 14px; border: 1px solid #e6ebf3; border-radius: 13px; color: #17234a; background: #fff; text-align: left; cursor: pointer; transition: border-color .2s ease, transform .2s ease; }
 .assistant-suggestions button:hover { border-color: #9ed6ea; transform: translateY(-2px); }
-.assistant-suggestion-icon { position: relative; display: grid; width: 33px; height: 33px; place-items: center; border-radius: 50%; color: #2e3192; background: #e8f7fd; }.assistant-icon-shop { background: #fff3dc; }.assistant-icon-help { background: #fceaf3; }
+.assistant-suggestion-icon { position: relative; display: grid; width: 33px; height: 33px; place-items: center; border-radius: 50%; color: #0351bd; background: #e8f7fd; }.assistant-icon-shop { background: #fff3dc; }.assistant-icon-help { background: #fceaf3; }
 .assistant-suggestion-icon::after { content: ''; position: absolute; inset: -4px; border: 1px dashed #8dcfe5; border-radius: 50%; opacity: 0; }
 @media (hover: hover) { .assistant-suggestions button:hover .assistant-suggestion-icon::after { opacity: 1; animation: assistant-orbit 3s linear infinite; } }
 .assistant-suggestions strong { font-size: .75rem; font-weight: 600; }.assistant-suggestions small { color: #7a879b; font-size: .68rem; line-height: 1.4; }
@@ -38,7 +38,7 @@
 .assistant-history-title { margin: 0 0 6px; color: #17234a; font-size: 1rem; font-weight: 600; }
 .assistant-message { align-self: flex-start; max-width: 88%; padding: 12px 14px; border: 1px solid #e8edf5; border-radius: 14px 14px 14px 4px; background: #f8fbfd; color: #263453; font-size: .8rem; line-height: 1.55; }
 .assistant-message.is-customer { align-self: flex-end; border-color: #d9edf7; border-radius: 14px 14px 4px 14px; background: #eaf7fc; }
-.assistant-message-label { color: #7c89a0; font-size: .65rem; font-weight: 600; }.assistant-message p { margin: 4px 0 0; }.assistant-message a, .assistant-inline-link { display: inline-block; margin-top: 7px; padding: 0; border: 0; background: none; color: #2e3192; font: 600 .75rem 'Poppins', sans-serif; text-decoration: none; cursor: pointer; }.assistant-contact { display: grid; }
+.assistant-message-label { color: #7c89a0; font-size: .65rem; font-weight: 600; }.assistant-message p { margin: 4px 0 0; }.assistant-message a, .assistant-inline-link { display: inline-block; margin-top: 7px; padding: 0; border: 0; background: none; color: #0351bd; font: 600 .75rem 'Poppins', sans-serif; text-decoration: none; cursor: pointer; }.assistant-contact { display: grid; }
 .assistant-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 @keyframes assistant-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 @keyframes assistant-orbit { to { transform: rotate(360deg); } }

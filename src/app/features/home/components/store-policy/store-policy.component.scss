@@ -1,6 +1,9 @@
 :host { display: block; }
 
 .rh-app-promo { padding: 20px 0 58px; }
+.rh-app-promo-banner { display: block; overflow: hidden; width: min(1460px, calc(100% - 48px)); margin: 0 auto; border-radius: 26px; }
+.rh-app-promo-banner img { display: block; width: 100%; height: auto; }
+.rh-app-promo-inner { display: none !important; }
 .rh-app-promo-inner {
   display: grid;
   width: min(1460px, calc(100% - 48px));
@@ -103,8 +106,10 @@
 
 
 @media (max-width: 760px) {
+  .rh-app-promo-banner { width: calc(100% - 30px); border-radius: 18px; }
   .rh-app-promo { padding: 8px 0 36px; }
   .rh-app-promo-inner {
+    display: none !important;
     width: calc(100% - 30px);
     min-height: 0;
     grid-template-columns: minmax(0, 1fr);

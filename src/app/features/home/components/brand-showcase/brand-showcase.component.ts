@@ -23,23 +23,8 @@ export class BrandShowcaseComponent {
       return;
     }
     const matchingProducts = this.products.filter(product => this.normalizeBrand(product.brand) === normalizedBrand);
-    const departments: Record<string, string> = {
-      nestle: 'dairy-eggs',
-      pepsi: 'beverages',
-      cocacola: 'beverages',
-      nivea: 'personal-care',
-      dove: 'personal-care',
-      loreal: 'personal-care',
-      pampers: 'baby-care',
-      unilever: 'personal-care',
-      garnier: 'personal-care',
-      lipton: 'tea-coffee-milk-drinks',
-      knorr: 'breakfast-instant-food'
-    };
-
     this.router.navigate(['/shop'], {
       queryParams: {
-        category: matchingProducts[0]?.categorySlug ?? departments[normalizedBrand] ?? null,
         brand: matchingProducts[0]?.brand ?? brand.name
       }
     });

@@ -14,12 +14,16 @@
   background: transparent !important;
   border: none;
   outline: none;
-  box-shadow: 0 16px 32px -8px rgba(45, 44, 146, 0.14), 0 2px 8px -2px rgba(45, 44, 146, 0.06);
+  box-shadow: 0 16px 32px -8px rgba(3, 81, 189, 0.14), 0 2px 8px -2px rgba(3, 81, 189, 0.06);
 }
 
 .rh-hero-frame.rh-hero-meat { background: #211a18 !important; }
 .rh-hero-frame.rh-hero-frozen { aspect-ratio: 2172 / 545; background: #a9bec7 !important; }
 .rh-hero-frame.rh-hero-winter { background: #f4eddf !important; }
+@media (min-width: 768px) {
+  .rh-hero-frame.rh-hero-new { aspect-ratio: 1235 / 310; }
+  .rh-hero-slide.rh-hero-new-beverages .rh-hero-banner-image { object-fit: contain; background: #a5dff5; }
+}
 
 .rh-hero-slide {
   position: absolute;
@@ -143,7 +147,7 @@
   }
 
   .rh-hero-cta {
-    border: 1px solid rgba(45, 44, 146, .2);
+    border: 1px solid rgba(3, 81, 189, .2);
     color: var(--rh-primary);
     background: rgba(255, 255, 255, .9);
 
@@ -358,7 +362,7 @@
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 24px;
   color: var(--rh-white);
-  background: rgba(45, 44, 146, 0.76);
+  background: rgba(3, 81, 189, 0.76);
   font-size: 0.82rem;
   font-weight: 600;
   backdrop-filter: blur(8px);
@@ -482,7 +486,7 @@
     border: none;
     outline: none;
     background: transparent !important;
-    box-shadow: 0 10px 22px -6px rgba(45, 44, 146, 0.12), 0 2px 6px -2px rgba(45, 44, 146, 0.05);
+    box-shadow: 0 10px 22px -6px rgba(3, 81, 189, 0.12), 0 2px 6px -2px rgba(3, 81, 189, 0.05);
   }
 
   .rh-hero-slide {
@@ -646,7 +650,7 @@
 }
 
 @media (max-width: 767px) {
-  .rh-hero-frame.rh-hero-frozen, .rh-hero-frame.rh-hero-meat, .rh-hero-frame.rh-hero-winter { aspect-ratio: 16 / 9; }
+  .rh-hero-frame.rh-hero-frozen, .rh-hero-frame.rh-hero-meat, .rh-hero-frame.rh-hero-winter, .rh-hero-frame.rh-hero-new { aspect-ratio: 16 / 9; }
 }
 
 @media (prefers-reduced-motion: reduce) {

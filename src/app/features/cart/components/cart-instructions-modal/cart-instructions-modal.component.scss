@@ -20,7 +20,7 @@
   max-height: min(88vh, 820px);
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid rgba(45, 44, 146, .1);
+  border: 1px solid rgba(3, 81, 189, .1);
   border-radius: 22px;
   background: #fff;
   box-shadow: 0 24px 80px rgba(20, 22, 55, .25);
@@ -122,7 +122,7 @@
 .rainbow-replacement-choice.is-selected {
   position: relative;
   z-index: 1;
-  border-color: rgba(45, 44, 146, .48);
+  border-color: rgba(3, 81, 189, .48);
   background: #f8f8ff;
 }
 
@@ -199,7 +199,7 @@
 
 .rainbow-replacement-option.is-selected {
   border-color: var(--rh-primary);
-  box-shadow: 0 0 0 2px rgba(45, 44, 146, .12);
+  box-shadow: 0 0 0 2px rgba(3, 81, 189, .12);
 }
 
 .rainbow-replacement-product-image {
@@ -251,7 +251,7 @@
   width: 25px;
   height: 25px;
   place-items: center;
-  border: 1px solid rgba(45, 44, 146, .2);
+  border: 1px solid rgba(3, 81, 189, .2);
   border-radius: 8px;
   color: transparent;
   background: rgba(255, 255, 255, .96);

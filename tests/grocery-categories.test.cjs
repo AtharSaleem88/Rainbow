@@ -25,7 +25,10 @@ function setup() {
 
 test('Groceries is available alongside the requested departments', () => {
   const service = setup();
-  assert.equal(service.getCategories().length, 24);
+  assert.equal(service.getCategories().length, 20);
+  assert.ok(service.getCategories().every(category => category.image && fs.existsSync(path.join(__dirname, '..', category.image))));
+  assert.ok(service.getCategories().some(category => category.slug === 'car-accessories'));
+  assert.ok(!service.getCategories().some(category => category.slug === 'commercial-bakery'));
   assert.equal(service.getCategories()[0].name, 'Baby Products');
   assert.equal(service.getCategories().find(category => category.slug === 'groceries').name, 'Groceries');
   const sections = service.getGrocerySections();
@@ -65,6 +68,57 @@ test('grocery section selections return only matching products and retain normal
   assert.ok(dairy.length);
   assert.ok(dairy.every(product => product.categorySlug === 'dairy-eggs' && product.price <= 200));
   assert.ok(service.getProducts({ category: 'frozen-food' }).every(product => product.categorySlug === 'frozen-food'));
+});
+
+test('flour catalog retains all barcodes and groups without inventing prices', () => {
+  const service = setup();
+  const flour = service.getProducts({ category: 'groceries', subCategory: 'Flour' });
+  assert.equal(flour.length, 45);
+  assert.equal(new Set(flour.map(product => product.subSubCategory)).size, 14);
+  assert.equal(new Set(flour.map(product => product.barcode)).size, 45);
+  assert.ok(flour.every(product => product.priceAvailable === false && !product.image));
+  assert.ok(flour.some(product => product.barcode === '03004809083'));
+  assert.equal(service.getProducts({ category: 'groceries', subCategory: 'Flour', minPrice: 1 }).length, 0);
+  assert.equal(service.getProducts({ category: 'grocery', subCategory: 'Flour' }).length, 45);
+});
+
+test('Coca-Cola catalog retains supplied barcodes and SAP codes without fabricated prices', () => {
+  const service = setup();
+  const products = service.getProducts({ brand: 'Coca-Cola', subCategory: 'Carbonated Drinks' });
+  assert.equal(products.length, 15);
+  assert.equal(new Set(products.map(product => product.barcode)).size, 15);
+  assert.equal(new Set(products.map(product => product.sapCode)).size, 15);
+  assert.ok(products.every(product => product.priceAvailable === false && !product.image && product.subSubCategory === 'Soda'));
+  assert.equal(service.getProducts({ searchQuery: 'FD-011432' })[0]?.barcode, '5449000133328');
+});
+
+test('new promotions retain the supplied prices and appear in their departments', () => {
+  const service = setup();
+  const products = service.getProducts();
+  assert.equal(products.filter(product => product.offerSection === 'price-drop').length, 9);
+  assert.equal(products.filter(product => product.offerSection === 'monthly').length, 11);
+  const fish = service.getProducts({ category: 'fresh-produce', subCategory: 'Sea Food' }).find(product => product.barcode === '17577');
+  assert.equal(fish.price, 599);
+  assert.equal(fish.oldPrice, 640);
+  assert.ok(service.getProducts({ category: 'confectionery', subCategory: 'Chocolate' }).some(product => product.barcode === '79346'));
+  assert.ok(service.getProducts({ category: 'groceries', subCategory: 'Dry Fruit' }).some(product => product.barcode === '62197'));
+  assert.ok(products.filter(product => product.offerSection).every(product => product.oldPrice > product.price));
+  const picturedOffers = products.filter(product => product.offerSection && product.image);
+  assert.equal(picturedOffers.length, 20);
+  assert.ok(picturedOffers.every(product => fs.existsSync(path.join(__dirname, '..', product.image))));
+  assert.ok(products.find(product => product.barcode === '620514001036').image);
+});
+
+test('Fresh From Farm products use the supplied kilogram prices', () => {
+  const service = setup();
+  const farm = service.getProducts().filter(product => product.freshFromFarm);
+  assert.equal(farm.length, 11);
+  assert.equal(farm.filter(product => product.image).length, 11);
+  assert.ok(farm.filter(product => product.image).every(product => fs.existsSync(path.join(__dirname, '..', product.image))));
+  const eggplant = farm.find(product => product.title.includes('Eggplant'));
+  assert.equal(eggplant.price, 49);
+  assert.equal(eggplant.variants.find(variant => variant.id === '1kg').price, 49);
+  assert.ok(!farm.some(product => product.subCategory === 'Chicken'));
 });
 
 test('demo top-selling badges identify a limited set of in-stock popular products', () => {

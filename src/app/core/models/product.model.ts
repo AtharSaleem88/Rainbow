@@ -5,6 +5,12 @@ export interface Product {
   category: string;
   categorySlug: string;
   subCategory?: string;
+  subSubCategory?: string;
+  barcode?: string;
+  sapCode?: string;
+  priceAvailable?: boolean;
+  offerSection?: 'price-drop' | 'monthly';
+  freshFromFarm?: boolean;
   brand: string;
   price: number;
   oldPrice?: number;

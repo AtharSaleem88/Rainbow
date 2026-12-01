@@ -50,8 +50,8 @@
 .rh-scroll-top-btn {
   display: none;
   background: rgba(232, 245, 252, 0.86);
-  color: var(--rh-primary, #2E3192);
-  border: 1px solid rgba(46, 49, 146, 0.14);
+  color: var(--rh-primary, #0351bd);
+  border: 1px solid rgba(3, 81, 189, 0.14);
   box-shadow: 0 3px 12px rgba(23, 31, 83, 0.1);
   backdrop-filter: blur(4px);
   opacity: 0;
@@ -75,8 +75,8 @@
 
 .rh-help-btn {
   background: rgba(232, 245, 252, 0.86);
-  color: var(--rh-primary, #2E3192);
-  border: 1px solid rgba(46, 49, 146, 0.14);
+  color: var(--rh-primary, #0351bd);
+  border: 1px solid rgba(3, 81, 189, 0.14);
   box-shadow: 0 3px 12px rgba(23, 31, 83, 0.1);
   backdrop-filter: blur(4px);
 
@@ -89,7 +89,7 @@
 .rh-whatsapp-btn {
   color: #168d4c;
   background: rgba(232, 245, 252, .96);
-  border: 1px solid rgba(46, 49, 146, .14);
+  border: 1px solid rgba(3, 81, 189, .14);
   box-shadow: 0 3px 12px rgba(23, 31, 83, .1);
   &:hover { color: #08713a; background: #d8effb; }
   i { font-size: 1.45rem; }
@@ -99,11 +99,11 @@
 .rh-floating-btn.rh-scroll-top-btn {
   position: relative;
   color: #fff;
-  background: #2e3192;
+  background: #0351bd;
   border: 2px solid #b7e5f6;
   box-shadow: 0 4px 12px rgba(30, 37, 94, .16);
-  &:hover, &:focus-visible { color: #2e3192; background: #e8f5fc; border-color: #baddef; }
-  &:focus-visible { outline: 2px solid #2e3192; outline-offset: 3px; }
+  &:hover, &:focus-visible { color: #0351bd; background: #e8f5fc; border-color: #baddef; }
+  &:focus-visible { outline: 2px solid #0351bd; outline-offset: 3px; }
   &::after {
     content: attr(data-label); position: absolute; right: calc(100% + 9px); top: 50%;
     transform: translateY(-50%); padding: 6px 10px; border-radius: 8px;

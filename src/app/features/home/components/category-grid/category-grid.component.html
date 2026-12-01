@@ -22,10 +22,7 @@
           [routerLink]="['/shop']"
           [queryParams]="{ category: cat.slug }"
           [attr.aria-label]="'Shop ' + cat.name">
-          <span class="rh-category-image">
-            <img *ngIf="cat.image" [src]="cat.image" [alt]="cat.name" loading="lazy" decoding="async">
-            <i *ngIf="!cat.image && cat.icon" class="fas" [ngClass]="cat.icon" aria-hidden="true"></i>
-          </span>
+          <span class="rh-category-image"><img *ngIf="cat.image" [src]="cat.image" alt="" loading="lazy" decoding="async"></span>
           <span class="rh-category-name px-1">{{ cat.name }}</span>
         </a>
       </div>

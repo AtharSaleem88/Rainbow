@@ -72,6 +72,7 @@ export class CartService {
   }
 
   addToCart(product: Product, quantity: number = 1, variant?: ProductVariant, outOfStockChoice?: 'best-match' | 'specific' | 'notify', instruction?: string) {
+    if (product.priceAvailable === false) return;
     const current = this.cartItems();
     const targetVarId = variant?.id ?? null;
     const existingIndex = current.findIndex(item => this.isSameItem(item, product.id, targetVarId));

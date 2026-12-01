@@ -42,17 +42,25 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly categories = this.productService.getCategories();
   readonly allProducts = this.productService.getProducts();
   readonly brands: BrandItem[] = [
-    { name: 'Coca-Cola', logo: 'assets/images/brand-cards/coca-cola.png' },
-    { name: 'Nivea', logo: 'assets/images/brand-cards/nivea.jpg' },
-    { name: 'CeraVe', logo: 'assets/images/brand-cards/cerave.jpg' },
-    { name: 'Axe', logo: 'assets/images/brand-cards/axe.jpg' },
-    { name: 'Nescafé', logo: 'assets/images/brand-cards/nescafe.jpg' },
-    { name: 'Nido', logo: 'assets/images/brand-cards/nido.jpg' }
+    { name: 'Rainbow', logo: 'assets/images/brand-cards/rainbow.jpg' },
+    { name: 'Dove', logo: 'assets/images/brand-cards/dove.jpg' },
+    { name: 'Knorr', logo: 'assets/images/brand-cards/knorr.jpg' },
+    { name: 'Coca-Cola', logo: 'assets/images/brand-cards/coca-cola-new.jpg' },
+    { name: 'Garnier', logo: 'assets/images/brand-cards/garnier.jpg' },
+    { name: 'L’Oréal', logo: 'assets/images/brand-cards/loreal.jpg' },
+    { name: 'Vaseline', logo: 'assets/images/brand-cards/vaseline.jpg' },
+    { name: 'Nestlé', logo: 'assets/images/brand-cards/nestle.jpg' },
+    { name: 'Shan', logo: 'assets/images/brand-cards/shan.jpg' }
   ];
 
-  readonly farmProducts = this.allProducts.filter(p => ['ultra-fresh', 'organic-veggies'].includes(p.categorySlug));
-  readonly priceDropProducts = this.allProducts.filter(p => p.oldPrice && p.oldPrice > p.price);
-  readonly rainbowFinds = this.allProducts.filter(p => p.brand === 'Rainbow');
+  readonly farmProducts = this.allProducts.filter(p => p.freshFromFarm || ['ultra-fresh', 'organic-veggies'].includes(p.categorySlug)).sort((a, b) => Number(!!b.freshFromFarm) - Number(!!a.freshFromFarm));
+  readonly priceDropProducts = this.allProducts.filter(p => p.offerSection !== 'monthly' && p.oldPrice && p.oldPrice > p.price).sort((a, b) => Number(b.offerSection === 'price-drop') - Number(a.offerSection === 'price-drop'));
+  readonly rainbowFinds = (() => {
+    const featuredIds = [24000, 146, 24001, 145, 139, 24002, 24003, 24004, 24005, 143, 147, 24006, 24007, 24008, 24009];
+    const rank = new Map(featuredIds.map((id, index) => [id, index]));
+    return this.allProducts.filter(p => p.brand === 'Rainbow')
+      .sort((a, b) => (rank.get(a.id) ?? featuredIds.length) - (rank.get(b.id) ?? featuredIds.length));
+  })();
   readonly frozenProducts = this.allProducts.filter(p => p.categorySlug === 'frozen-food');
 
   readonly monthlyDeal = {
@@ -60,7 +68,8 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     eyebrow: 'MONTHLY AD',
     description: 'Discover fresh picks, pantry essentials and everyday favourites in this month’s ad.',
     categories: this.allProducts
-      .filter(product => product.oldPrice !== undefined && product.discountPercent !== undefined)
+      .filter(product => product.offerSection !== 'price-drop' && product.oldPrice !== undefined && product.discountPercent !== undefined)
+      .sort((a, b) => Number(b.offerSection === 'monthly') - Number(a.offerSection === 'monthly'))
       .reduce((groups, product) => {
         const existing = groups.find(cat => cat.id === product.categorySlug);
         if (existing) {
@@ -73,51 +82,11 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   };
 
   readonly heroSlides: HeroSlide[] = [
-    {
-      id: 'frozen-goodness',
-      theme: 'rh-hero-frozen',
-      eyebrow: 'FROZEN GOODNESS',
-      hasSparkle: false,
-      title: 'Frozen Goodness',
-      description: 'Quality you can taste, convenience you’ll love.',
-      ctaText: 'Shop Frozen Food',
-      image: 'assets/images/home/frozen-goodness-banner-clean.png',
-      mobileImage: 'assets/images/home/mobile-frozen.jpeg',
-      imageAlt: 'Frozen Goodness: quality you can taste, convenience you’ll love, with parathas, chicken nuggets, kebabs and finger fish.',
-      link: '/shop',
-      queryParams: { category: 'frozen-food' },
-      hideCopy: true
-    },
-    {
-      id: 'winter-fest',
-      theme: 'rh-hero-winter',
-      eyebrow: 'WINTER FEST',
-      hasSparkle: false,
-      title: 'Winter Fest — Up to 35% Off',
-      description: 'Cozy season, bigger joy.',
-      ctaText: 'Shop Winter Offers',
-      image: 'assets/images/home/winter-background.png',
-      mobileImage: 'assets/images/home/winter-background.png',
-      imageAlt: 'Winter Fest, up to 35% off. Cozy season, bigger joy. Starting from 1st November.',
-      link: '/shop',
-      queryParams: { category: 'home-office' },
-      hideCopy: true
-    },
-    {
-      id: 'chefs-special-meat',
-      theme: 'rh-hero-meat',
-      eyebrow: 'FRESH FROM THE BUTCHER',
-      hasSparkle: false,
-      title: 'Chef’s Special Fresh Meat',
-      description: 'Chicken, mutton and beef, fresh for your table.',
-      ctaText: 'Shop Fresh Meat',
-      image: 'assets/images/home/chefs-special-fresh-meat-clean.png',
-      mobileImage: 'assets/images/home/mobile-meat.jpeg',
-      imageAlt: 'Chef’s Special Fresh Meat — Meat you can Trust, Values you Share. Chicken, Mutton, Beef.',
-      link: '/shop',
-      queryParams: { category: 'chicken-meat-fish' },
-      hideCopy: true
-    }
+    { id: 'own-brand', theme: 'rh-hero-new', eyebrow: '', hasSparkle: false, title: 'Own Brand Products', description: '', ctaText: 'Shop now', image: 'assets/images/home/own-brand-web.jpg', mobileImage: 'assets/images/home/own-brand-mobile.jpg', imageAlt: 'Rainbow own brand products at everyday low prices', link: '/shop', queryParams: { brand: 'Rainbow' }, hideCopy: true },
+    { id: 'grocery', theme: 'rh-hero-new', eyebrow: '', hasSparkle: false, title: 'More choices, more savings', description: '', ctaText: 'Shop groceries', image: 'assets/images/home/grocery-web.jpg', mobileImage: 'assets/images/home/grocery-mobile.jpg', imageAlt: 'More choices and more savings on groceries', link: '/shop', queryParams: { category: 'groceries' }, hideCopy: true },
+    { id: 'big-deals', theme: 'rh-hero-new', eyebrow: '', hasSparkle: false, title: 'Big Deals', description: '', ctaText: 'Shop deals', image: 'assets/images/home/big-deals-web.jpg', mobileImage: 'assets/images/home/big-deals-mobile.jpg', imageAlt: 'Shop big deals at Rainbow', link: '/shop', queryParams: { deals: 'price-drops' }, hideCopy: true },
+    { id: 'beverages', theme: 'rh-hero-new rh-hero-new-beverages', eyebrow: '', hasSparkle: false, title: 'Endless refreshment', description: '', ctaText: 'Shop beverages', image: 'assets/images/home/beverage-web.jpg', mobileImage: 'assets/images/home/beverage-mobile.jpg', imageAlt: 'One sip, endless refreshment: shop beverages', link: '/shop', queryParams: { category: 'beverages' }, hideCopy: true },
+    { id: 'pickup', theme: 'rh-hero-new', eyebrow: '', hasSparkle: false, title: 'Pick up your order', description: '', ctaText: 'Shop now', image: 'assets/images/home/pickup-web.jpg', mobileImage: 'assets/images/home/pickup-mobile.jpg', imageAlt: 'Order online, then pick up your packed order', link: '/shop', hideCopy: true }
   ];
 
   readonly spotlightCategories: SpotlightCategory[] = [

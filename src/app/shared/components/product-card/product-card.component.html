@@ -6,14 +6,15 @@
   </div>
 
   <a [routerLink]="['/products', product.id]" class="rh-shared-product-image" [attr.aria-label]="'View ' + product.title">
-    <img [src]="product.image" [alt]="product.title" loading="lazy" decoding="async">
+    <img *ngIf="product.image" [src]="product.image" [alt]="product.title" loading="lazy" decoding="async">
   </a>
 
   <div class="rh-shared-product-copy">
     <h3><a [routerLink]="['/products', product.id]">{{ product.title }}</a></h3>
     <div class="rh-shared-price-row">
       <div class="rh-shared-price-wrap">
-        <strong>Rs. {{ displayPrice | number:'1.0-0' }}</strong>
+        <strong *ngIf="product.priceAvailable !== false; else priceUnavailable">Rs. {{ displayPrice | number:'1.0-0' }}</strong>
+        <ng-template #priceUnavailable><span>Price unavailable</span></ng-template>
         <del *ngIf="displayOldPrice">Rs. {{ displayOldPrice | number:'1.0-0' }}</del>
       </div>
 
@@ -36,9 +37,10 @@
         <i class="fal fa-exchange-alt me-1" aria-hidden="true"></i> ALTERNATE
       </ng-template>
     </button>
-    <button *ngIf="product.inStock && cartQuantity === 0; else cartQuantityControl" type="button" class="rh-shared-add-button" (click)="addToCart($event)"><i class="fal fa-shopping-bag" aria-hidden="true"></i> ADD</button>
+    <button *ngIf="product.priceAvailable === false" type="button" class="rh-shared-add-button" disabled>Price unavailable</button>
+    <button *ngIf="product.inStock && product.priceAvailable !== false && cartQuantity === 0; else cartQuantityControl" type="button" class="rh-shared-add-button" (click)="addToCart($event)"><i class="fal fa-shopping-bag" aria-hidden="true"></i> ADD</button>
     <ng-template #cartQuantityControl>
-      <div *ngIf="product.inStock" class="rh-shared-quantity" [attr.aria-label]="'Quantity of ' + product.title + ' in cart'">
+      <div *ngIf="product.inStock && product.priceAvailable !== false && cartQuantity > 0" class="rh-shared-quantity" [attr.aria-label]="'Quantity of ' + product.title + ' in cart'">
         <button type="button" (click)="changeQuantity($event, -1)" [attr.aria-label]="'Remove one ' + product.title">−</button>
         <span aria-live="polite">{{ cartQuantity }}</span>
         <button type="button" (click)="changeQuantity($event, 1)" [attr.aria-label]="'Add one ' + product.title">+</button>

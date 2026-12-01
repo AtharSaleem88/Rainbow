@@ -158,6 +158,7 @@ export class ProductCardComponent implements OnChanges {
   addToCart(event: Event) {
     event.stopPropagation();
     event.preventDefault();
+    if (this.product.priceAvailable === false) return;
     this.cartService.addToCart(this.product, 1, this.selectedVariant);
     this.toastService.show(`${this.product.title} added to your cart.`);
   }
@@ -165,6 +166,7 @@ export class ProductCardComponent implements OnChanges {
   changeQuantity(event: Event, change: -1 | 1) {
     event.stopPropagation();
     event.preventDefault();
+    if (this.product.priceAvailable === false) return;
     this.cartService.updateQuantity(this.product.id, this.cartQuantity + change, this.selectedVariant?.id);
     this.toastService.show('Cart quantity updated.');
   }

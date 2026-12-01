@@ -1,6 +1,6 @@
 :host {
   display: block;
-  --terms-blue: #2e3192;
+  --terms-blue: #0351bd;
   --terms-blue-deep: #202574;
   --terms-ink: #172049;
   --terms-muted: #68758f;
@@ -12,7 +12,7 @@
 .terms-reading-progress { position: fixed; z-index: 10000; top: 0; right: 0; left: 0; height: 3px; background: transparent; pointer-events: none; }
 .terms-reading-progress span { display: block; height: 100%; background: linear-gradient(90deg, #8adfff, #52c9f4); box-shadow: 0 0 12px rgb(138 223 255 / 55%); transition: width .12s linear; }
 
-.terms-hero { position: relative; min-height: 485px; overflow: hidden; color: #fff; background: linear-gradient(112deg, #1e236e 0%, #2e3192 58%, #3153a4 100%); }
+.terms-hero { position: relative; min-height: 485px; overflow: hidden; color: #fff; background: linear-gradient(112deg, #1e236e 0%, #0351bd 58%, #3153a4 100%); }
 .terms-hero::before { position: absolute; inset: 0; background: radial-gradient(ellipse at 83% 20%, rgb(99 191 237 / 18%), transparent 36%), linear-gradient(0deg, rgb(12 22 70 / 22%), transparent 55%); content: ''; }
 .terms-hero-inner { position: relative; z-index: 1; display: flex; width: min(1180px, calc(100% - 64px)); min-height: inherit; flex-direction: column; margin: 0 auto; }
 .terms-hero-orbit { position: absolute; top: -300px; right: 4%; width: 630px; aspect-ratio: 1; border: 1px solid rgb(255 255 255 / 11%); border-radius: 50%; pointer-events: none; }

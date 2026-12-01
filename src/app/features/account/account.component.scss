@@ -1,6 +1,6 @@
 // ==========================================================================
 // RAINBOW ACCOUNT STYLES - 100% BRAND MATCHING DESIGN SYSTEM
-// Matches user reference images 1-10 with Rainbow Navy (#2E3192), Sky Blue (#25AAE1),
+// Matches user reference images 1-10 with Rainbow Navy (#0351bd), Sky Blue (#25AAE1),
 // Mint Green (#DCFCE7), Amber (#FEF3C7) and Poppins font typography.
 // ==========================================================================
 
@@ -152,7 +152,7 @@
     border: 1px solid #e2e8f0;
     border-radius: 16px;
     background: #ffffff;
-    box-shadow: 0 2px 10px rgba(46, 49, 146, 0.04);
+    box-shadow: 0 2px 10px rgba(3, 81, 189, 0.04);
 
     button {
       display: flex;
@@ -208,17 +208,17 @@
         color: #0f172a;
 
         i {
-          color: var(--rh-primary, #2e3192);
+          color: var(--rh-primary, #0351bd);
         }
       }
 
       &.is-active {
         background: #ebf3fc;
-        color: var(--rh-primary, #2e3192);
+        color: var(--rh-primary, #0351bd);
         font-weight: 700;
 
         i {
-          color: var(--rh-primary, #2e3192);
+          color: var(--rh-primary, #0351bd);
         }
       }
     }
@@ -302,7 +302,7 @@
       &:hover {
         background: #f8fafc;
         border-color: #cbd5e1;
-        color: var(--rh-primary, #2e3192);
+        color: var(--rh-primary, #0351bd);
       }
     }
   }
@@ -335,7 +335,7 @@
 
     &.is-active {
       color: #111827;
-      border-bottom-color: var(--rh-primary, #2e3192);
+      border-bottom-color: var(--rh-primary, #0351bd);
       font-weight: 700;
     }
   }
@@ -368,20 +368,20 @@
     }
 
     .btn-add-address-dark {
-      background: var(--rh-primary, #2e3192) !important;
-      border: 1px solid var(--rh-primary, #2e3192) !important;
+      background: var(--rh-primary, #0351bd) !important;
+      border: 1px solid var(--rh-primary, #0351bd) !important;
       color: #ffffff !important;
       border-radius: 8px;
       padding: 9px 18px;
       font: 600 0.84rem 'Poppins', sans-serif;
       cursor: pointer;
       transition: all 0.16s ease;
-      box-shadow: 0 2px 8px rgba(46, 49, 146, 0.18);
+      box-shadow: 0 2px 8px rgba(3, 81, 189, 0.18);
 
       &:hover {
         opacity: 0.94;
         transform: translateY(-1px);
-        box-shadow: 0 4px 12px rgba(46, 49, 146, 0.25);
+        box-shadow: 0 4px 12px rgba(3, 81, 189, 0.25);
       }
     }
   }
@@ -437,12 +437,12 @@
       padding: 14px 16px;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 1px 3px rgba(46, 49, 146, 0.02);
+      box-shadow: 0 1px 3px rgba(3, 81, 189, 0.02);
       transition: all 0.16s ease;
 
       &.is-selected-delivery {
-        border: 1.5px solid var(--rh-primary, #2e3192);
-        box-shadow: 0 2px 10px rgba(46, 49, 146, 0.06);
+        border: 1.5px solid var(--rh-primary, #0351bd);
+        box-shadow: 0 2px 10px rgba(3, 81, 189, 0.06);
       }
 
       .address-card-top-row {
@@ -544,7 +544,7 @@
           .btn-link-edit {
             background: transparent;
             border: none;
-            color: var(--rh-primary, #2e3192);
+            color: var(--rh-primary, #0351bd);
             font: 600 0.82rem 'Poppins', sans-serif;
             cursor: pointer;
             padding: 0;
@@ -609,7 +609,7 @@
       transition: all 0.16s ease;
 
       &:hover {
-        border-color: var(--rh-primary, #2e3192);
+        border-color: var(--rh-primary, #0351bd);
         background: #fbfcfe;
 
         .dashed-pin-icon {
@@ -623,7 +623,7 @@
         height: 36px;
         border-radius: 50%;
         background: #eff6ff;
-        color: var(--rh-primary, #2e3192);
+        color: var(--rh-primary, #0351bd);
         display: grid;
         place-items: center;
         font-size: 1.15rem;
@@ -693,15 +693,15 @@
     }
 
     .btn-add-payment-dark {
-      background: var(--rh-primary, #2e3192) !important;
-      border: 1px solid var(--rh-primary, #2e3192) !important;
+      background: var(--rh-primary, #0351bd) !important;
+      border: 1px solid var(--rh-primary, #0351bd) !important;
       color: #ffffff !important;
       border-radius: 8px;
       padding: 9px 18px;
       font: 600 0.84rem 'Poppins', sans-serif;
       cursor: pointer;
       transition: all 0.16s ease;
-      box-shadow: 0 2px 8px rgba(46, 49, 146, 0.18);
+      box-shadow: 0 2px 8px rgba(3, 81, 189, 0.18);
 
       &:hover {
         opacity: 0.94;
@@ -780,8 +780,8 @@
           overflow: hidden;
 
           &.card-visa {
-            background: linear-gradient(135deg, #1c2758 0%, var(--rh-primary, #2e3192) 50%, #151842 100%);
-            box-shadow: 0 6px 18px rgba(46, 49, 146, 0.25);
+            background: linear-gradient(135deg, #1c2758 0%, var(--rh-primary, #0351bd) 50%, #151842 100%);
+            box-shadow: 0 6px 18px rgba(3, 81, 189, 0.25);
           }
 
           &.card-mastercard {
@@ -919,7 +919,7 @@
                 padding: 0;
 
                 &.btn-edit-card {
-                  color: var(--rh-primary, #2e3192);
+                  color: var(--rh-primary, #0351bd);
                 }
 
                 &.btn-remove-card {
@@ -972,7 +972,7 @@
         transition: all 0.16s ease;
 
         &:hover {
-          border-color: var(--rh-primary, #2e3192);
+          border-color: var(--rh-primary, #0351bd);
           background: #fbfcfe;
 
           .dashed-card-icon {
@@ -986,7 +986,7 @@
           height: 40px;
           border-radius: 50%;
           background: #eff6ff;
-          color: var(--rh-primary, #2e3192);
+          color: var(--rh-primary, #0351bd);
           display: grid;
           place-items: center;
           font-size: 1.1rem;
@@ -1102,13 +1102,13 @@
             }
 
             &.rainbow-wallet-avatar {
-              background: var(--rh-primary, #2e3192);
+              background: var(--rh-primary, #0351bd);
               font-size: 1rem;
             }
 
             &.cod-avatar {
               background: #eff6ff;
-              color: var(--rh-primary, #2e3192);
+              color: var(--rh-primary, #0351bd);
               font-size: 1rem;
             }
           }
@@ -1262,8 +1262,8 @@
         }
 
         &.is-active {
-          background: var(--rh-primary, #2e3192);
-          border-color: var(--rh-primary, #2e3192);
+          background: var(--rh-primary, #0351bd);
+          border-color: var(--rh-primary, #0351bd);
           color: #ffffff;
           font-weight: 600;
         }
@@ -1289,15 +1289,15 @@
       }
 
       .btn-move-all-cart {
-        background: var(--rh-primary, #2e3192) !important;
-        border: 1px solid var(--rh-primary, #2e3192) !important;
+        background: var(--rh-primary, #0351bd) !important;
+        border: 1px solid var(--rh-primary, #0351bd) !important;
         color: #ffffff !important;
         font: 600 0.82rem 'Poppins', sans-serif;
         padding: 8px 16px;
         border-radius: 8px;
         cursor: pointer;
         transition: all 0.16s ease;
-        box-shadow: 0 2px 8px rgba(46, 49, 146, 0.18);
+        box-shadow: 0 2px 8px rgba(3, 81, 189, 0.18);
 
         &:hover {
           opacity: 0.94;
@@ -1324,11 +1324,11 @@
       flex-direction: column;
       justify-content: space-between;
       position: relative;
-      box-shadow: 0 1px 3px rgba(46, 49, 146, 0.02);
+      box-shadow: 0 1px 3px rgba(3, 81, 189, 0.02);
       transition: all 0.16s ease;
 
       &:hover {
-        box-shadow: 0 6px 18px rgba(46, 49, 146, 0.08);
+        box-shadow: 0 6px 18px rgba(3, 81, 189, 0.08);
         border-color: #cbd5e1;
         transform: translateY(-2px);
       }
@@ -1411,7 +1411,7 @@
             transition: color 0.15s ease;
 
             &:hover {
-              color: var(--rh-primary, #2e3192);
+              color: var(--rh-primary, #0351bd);
             }
           }
         }
@@ -1445,8 +1445,8 @@
         }
 
         .btn-wishlist-add {
-          background: var(--rh-primary, #2e3192) !important;
-          border: 1px solid var(--rh-primary, #2e3192) !important;
+          background: var(--rh-primary, #0351bd) !important;
+          border: 1px solid var(--rh-primary, #0351bd) !important;
           color: #ffffff !important;
           font: 700 0.8rem 'Poppins', sans-serif;
           padding: 6px 16px;
@@ -1456,7 +1456,7 @@
 
           &:hover {
             opacity: 0.94;
-            box-shadow: 0 2px 8px rgba(46, 49, 146, 0.2);
+            box-shadow: 0 2px 8px rgba(3, 81, 189, 0.2);
           }
         }
 
@@ -1490,7 +1490,7 @@
     border-radius: 14px;
     padding: 22px 24px;
     margin-bottom: 22px;
-    box-shadow: 0 1px 3px rgba(46, 49, 146, 0.02);
+    box-shadow: 0 1px 3px rgba(3, 81, 189, 0.02);
 
     .tracking-card-header {
       display: flex;
@@ -1549,7 +1549,7 @@
         }
 
         .link-need-help {
-          color: var(--rh-primary, #2e3192);
+          color: var(--rh-primary, #0351bd);
           font-size: 0.82rem;
           font-weight: 600;
           text-decoration: underline;
@@ -1579,7 +1579,7 @@
 
         .stepper-line-fill {
           height: 100%;
-          background: var(--rh-primary, #2e3192);
+          background: var(--rh-primary, #0351bd);
         }
       }
 
@@ -1613,8 +1613,8 @@
 
         &.is-completed {
           .stepper-circle {
-            background: var(--rh-primary, #2e3192);
-            border-color: var(--rh-primary, #2e3192);
+            background: var(--rh-primary, #0351bd);
+            border-color: var(--rh-primary, #0351bd);
             color: #ffffff;
           }
 
@@ -1627,13 +1627,13 @@
         &.is-active {
           .stepper-circle {
             background: #ffffff;
-            border: 2.5px solid var(--rh-primary, #2e3192);
-            color: var(--rh-primary, #2e3192);
+            border: 2.5px solid var(--rh-primary, #0351bd);
+            color: var(--rh-primary, #0351bd);
             box-shadow: 0 0 0 4px rgba(37, 170, 225, 0.25);
           }
 
           .stepper-label {
-            color: var(--rh-primary, #2e3192);
+            color: var(--rh-primary, #0351bd);
             font-weight: 700;
           }
         }
@@ -1697,8 +1697,8 @@
         }
 
         &:focus {
-          border-color: var(--rh-primary, #2e3192);
-          box-shadow: 0 0 0 3px rgba(46, 49, 146, 0.1);
+          border-color: var(--rh-primary, #0351bd);
+          box-shadow: 0 0 0 3px rgba(3, 81, 189, 0.1);
         }
       }
     }
@@ -1725,7 +1725,7 @@
         transition: all 0.16s ease;
 
         &:focus {
-          border-color: var(--rh-primary, #2e3192);
+          border-color: var(--rh-primary, #0351bd);
         }
       }
     }
@@ -1754,8 +1754,8 @@
         }
 
         &.is-active {
-          background: var(--rh-primary, #2e3192);
-          border-color: var(--rh-primary, #2e3192);
+          background: var(--rh-primary, #0351bd);
+          border-color: var(--rh-primary, #0351bd);
           color: #ffffff;
           font-weight: 600;
 
@@ -1790,7 +1790,7 @@
   border: 1px solid #e2e8f0;
   border-radius: 14px;
   padding: 20px;
-  box-shadow: 0 1px 3px rgba(46, 49, 146, 0.02);
+  box-shadow: 0 1px 3px rgba(3, 81, 189, 0.02);
   transition: all 0.16s ease;
 
   .sleek-order-header {
@@ -1937,7 +1937,7 @@
 
       .sleek-item-qty {
         font-weight: 700;
-        color: var(--rh-primary, #2e3192);
+        color: var(--rh-primary, #0351bd);
         width: 24px;
       }
 
@@ -2002,7 +2002,7 @@
         transition: color 0.16s ease;
 
         &:hover {
-          color: var(--rh-primary, #2e3192);
+          color: var(--rh-primary, #0351bd);
         }
       }
 
@@ -2029,8 +2029,8 @@
       }
 
       .btn-sleek-reorder {
-        background: var(--rh-primary, #2e3192) !important;
-        border: 1px solid var(--rh-primary, #2e3192) !important;
+        background: var(--rh-primary, #0351bd) !important;
+        border: 1px solid var(--rh-primary, #0351bd) !important;
         color: #ffffff !important;
         font: 600 0.82rem 'Poppins', sans-serif;
         padding: 6px 16px;
@@ -2043,7 +2043,7 @@
 
         &:hover {
           opacity: 0.94;
-          box-shadow: 0 2px 8px rgba(46, 49, 146, 0.2);
+          box-shadow: 0 2px 8px rgba(3, 81, 189, 0.2);
         }
       }
     }
@@ -2083,8 +2083,8 @@
     }
 
     .btn-request-return-dark {
-      background: var(--rh-primary, #2e3192) !important;
-      border: 1px solid var(--rh-primary, #2e3192) !important;
+      background: var(--rh-primary, #0351bd) !important;
+      border: 1px solid var(--rh-primary, #0351bd) !important;
       color: #ffffff !important;
       border-radius: 8px;
       padding: 8px 16px;
@@ -2105,7 +2105,7 @@
     border-radius: 14px;
     padding: 20px;
     margin-bottom: 18px;
-    box-shadow: 0 1px 3px rgba(46, 49, 146, 0.02);
+    box-shadow: 0 1px 3px rgba(3, 81, 189, 0.02);
 
     .return-card-header {
       display: flex;
@@ -2242,7 +2242,7 @@
 
         .return-stepper-fill {
           height: 100%;
-          background: var(--rh-primary, #2e3192);
+          background: var(--rh-primary, #0351bd);
         }
       }
 
@@ -2274,8 +2274,8 @@
 
         &.is-completed {
           .step-circle {
-            background: var(--rh-primary, #2e3192);
-            border-color: var(--rh-primary, #2e3192);
+            background: var(--rh-primary, #0351bd);
+            border-color: var(--rh-primary, #0351bd);
             color: #ffffff;
           }
 
@@ -2324,7 +2324,7 @@
     border-radius: 14px;
     padding: 22px;
     margin-bottom: 20px;
-    box-shadow: 0 1px 3px rgba(46, 49, 146, 0.02);
+    box-shadow: 0 1px 3px rgba(3, 81, 189, 0.02);
 
     .card-section-title {
       margin: 0 0 18px;
@@ -2350,19 +2350,19 @@
           width: 64px;
           height: 64px;
           border-radius: 50%;
-          background: var(--rh-primary, #2e3192);
+          background: var(--rh-primary, #0351bd);
           color: #ffffff;
           display: grid;
           place-items: center;
           font-size: 1.35rem;
           font-weight: 750;
-          box-shadow: 0 4px 12px rgba(46, 49, 146, 0.2);
+          box-shadow: 0 4px 12px rgba(3, 81, 189, 0.2);
         }
 
         .btn-change-photo {
           background: transparent;
           border: none;
-          color: var(--rh-primary, #2e3192);
+          color: var(--rh-primary, #0351bd);
           font: 600 0.8rem 'Poppins', sans-serif;
           cursor: pointer;
           text-decoration: underline;
@@ -2404,8 +2404,8 @@
               transition: all 0.16s ease;
 
               &:focus {
-                border-color: var(--rh-primary, #2e3192);
-                box-shadow: 0 0 0 3px rgba(46, 49, 146, 0.1);
+                border-color: var(--rh-primary, #0351bd);
+                box-shadow: 0 0 0 3px rgba(3, 81, 189, 0.1);
               }
             }
 
@@ -2455,15 +2455,15 @@
           }
 
           .btn-save-settings {
-            background: var(--rh-primary, #2e3192) !important;
-            border: 1px solid var(--rh-primary, #2e3192) !important;
+            background: var(--rh-primary, #0351bd) !important;
+            border: 1px solid var(--rh-primary, #0351bd) !important;
             color: #ffffff !important;
             font: 600 0.82rem 'Poppins', sans-serif;
             padding: 7px 22px;
             border-radius: 8px;
             cursor: pointer;
             transition: all 0.16s ease;
-            box-shadow: 0 2px 8px rgba(46, 49, 146, 0.2);
+            box-shadow: 0 2px 8px rgba(3, 81, 189, 0.2);
 
             &:hover {
               opacity: 0.94;
@@ -2606,7 +2606,7 @@
 
     // Left Card: Rainbow Wallet
     .wallet-hero-card-brand {
-      background: linear-gradient(135deg, #1c2758 0%, var(--rh-primary, #2e3192) 50%, #151842 100%);
+      background: linear-gradient(135deg, #1c2758 0%, var(--rh-primary, #0351bd) 50%, #151842 100%);
       border-radius: 16px;
       padding: 22px 24px;
       color: #ffffff;
@@ -2614,7 +2614,7 @@
       flex-direction: column;
       justify-content: space-between;
       min-height: 195px;
-      box-shadow: 0 8px 24px rgba(46, 49, 146, 0.22);
+      box-shadow: 0 8px 24px rgba(3, 81, 189, 0.22);
       position: relative;
       overflow: hidden;
 
@@ -2682,7 +2682,7 @@
         .btn-add-funds-white {
           background: #ffffff;
           border: none;
-          color: var(--rh-primary, #2e3192);
+          color: var(--rh-primary, #0351bd);
           font: 700 0.84rem 'Poppins', sans-serif;
           padding: 7px 18px;
           border-radius: 8px;
@@ -2708,7 +2708,7 @@
       flex-direction: column;
       justify-content: space-between;
       min-height: 195px;
-      box-shadow: 0 1px 3px rgba(46, 49, 146, 0.02);
+      box-shadow: 0 1px 3px rgba(3, 81, 189, 0.02);
 
       .loyalty-card-top {
         display: flex;
@@ -2723,7 +2723,7 @@
           color: #111827;
 
           i {
-            color: var(--rh-primary, #2e3192);
+            color: var(--rh-primary, #0351bd);
           }
 
           strong {
@@ -2776,7 +2776,7 @@
 
           .tier-progress-fill {
             height: 100%;
-            background: var(--rh-primary, #2e3192);
+            background: var(--rh-primary, #0351bd);
             border-radius: 3px;
           }
         }
@@ -2799,8 +2799,8 @@
         }
 
         .btn-redeem-points {
-          background: var(--rh-primary, #2e3192) !important;
-          border: 1px solid var(--rh-primary, #2e3192) !important;
+          background: var(--rh-primary, #0351bd) !important;
+          border: 1px solid var(--rh-primary, #0351bd) !important;
           color: #ffffff !important;
           font: 600 0.82rem 'Poppins', sans-serif;
           padding: 7px 18px;
@@ -2822,7 +2822,7 @@
     border: 1px solid #e2e8f0;
     border-radius: 14px;
     padding: 20px 24px;
-    box-shadow: 0 1px 3px rgba(46, 49, 146, 0.02);
+    box-shadow: 0 1px 3px rgba(3, 81, 189, 0.02);
 
     .activity-card-header {
       display: flex;
@@ -2859,8 +2859,8 @@
           }
 
           &.is-active {
-            background: var(--rh-primary, #2e3192);
-            border-color: var(--rh-primary, #2e3192);
+            background: var(--rh-primary, #0351bd);
+            border-color: var(--rh-primary, #0351bd);
             color: #ffffff;
             font-weight: 600;
           }
@@ -2898,7 +2898,7 @@
 
             &.icon-points {
               background: #eff6ff;
-              color: var(--rh-primary, #2e3192);
+              color: var(--rh-primary, #0351bd);
             }
 
             &.icon-debit {
@@ -2993,8 +2993,8 @@
   .rainbow-btn-primary {
     display: inline-flex;
     align-items: center;
-    background: var(--rh-primary, #2e3192) !important;
-    border: 1px solid var(--rh-primary, #2e3192) !important;
+    background: var(--rh-primary, #0351bd) !important;
+    border: 1px solid var(--rh-primary, #0351bd) !important;
     color: #ffffff !important;
     padding: 8px 20px;
     border-radius: 8px;
@@ -3540,7 +3540,7 @@
   .rainbow-account-page .rainbow-account-layout { grid-template-columns: 240px minmax(0, 1fr); }
   .rainbow-account-page .rainbow-account-sidebar { position: sticky; top: 96px; }
   .rainbow-account-page .rainbow-account-menu-trigger { display: none; }
-  .rainbow-account-page .rainbow-account-sidebar .rainbow-account-desktop-nav { display: flex; position: static; flex-direction: column; flex-wrap: nowrap; width: 100%; box-shadow: 0 2px 10px rgba(46,49,146,.04); }
+  .rainbow-account-page .rainbow-account-sidebar .rainbow-account-desktop-nav { display: flex; position: static; flex-direction: column; flex-wrap: nowrap; width: 100%; box-shadow: 0 2px 10px rgba(3, 81, 189,.04); }
 }
 
 @media (max-width: 767px) {
@@ -3554,10 +3554,10 @@
   }
   .rainbow-account-page .rainbow-account-drawer::backdrop { background: rgba(15,23,42,.5); }
   .rainbow-account-drawer-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 82px; padding: 16px 20px; border-bottom: 1px solid #e8edf5; background: linear-gradient(135deg,#fff,#f7f8ff); }
-  .rainbow-account-drawer-header h2 { margin: 0; color: #2e3192; font: 600 18px/1.3 'Poppins',sans-serif; }
+  .rainbow-account-drawer-header h2 { margin: 0; color: #0351bd; font: 600 18px/1.3 'Poppins',sans-serif; }
   .rainbow-account-drawer-header p { margin: 3px 0 0; color: #74798c; font-size: 12px; }
-  .rainbow-account-drawer-close { display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; border: 1px solid #dce5f1; border-radius: 50%; color: #2e3192; background: #fff; cursor: pointer; }
-  .rainbow-account-drawer-close:focus-visible { outline: 2px solid #2e3192; outline-offset: 2px; }
+  .rainbow-account-drawer-close { display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; border: 1px solid #dce5f1; border-radius: 50%; color: #0351bd; background: #fff; cursor: pointer; }
+  .rainbow-account-drawer-close:focus-visible { outline: 2px solid #0351bd; outline-offset: 2px; }
   .rainbow-account-page .rainbow-account-sidebar .rainbow-account-drawer[open] .rainbow-account-drawer-nav {
     display: flex; flex: 1 1 auto; flex-direction: column; gap: 3px; overflow-y: auto;
     margin: 0; padding: 14px; border: 0; border-radius: 0; box-shadow: none;
@@ -3578,7 +3578,7 @@
   color: #17234a;
   font-size: .75rem;
 }
-.account-delivery-code strong { color: #2e3192; font-size: 1rem; letter-spacing: .16em; }
+.account-delivery-code strong { color: #0351bd; font-size: 1rem; letter-spacing: .16em; }
 .account-delivery-code small { flex-basis: 100%; color: #63738d; font-size: .68rem; }
 .account-order-methods { display: flex; flex-wrap: wrap; gap: 12px 32px; padding: 12px 0; border-top: 1px solid #e8eef5; }
 .account-order-methods > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }

@@ -1,4 +1,9 @@
 :host { display: block; }
+.rh-winter-deals-banner { display: block; overflow: hidden; border-radius: 25px; line-height: 0; }
+.rh-winter-deals-banner picture, .rh-winter-deals-banner img { display: block; width: 100%; }
+.rh-winter-deals-banner img { height: auto; }
+.rh-winter-deals-banner:focus-visible { outline: 3px solid var(--rh-primary); outline-offset: 3px; }
+@media (max-width: 767px) { .rh-winter-deals-banner { border-radius: 18px; } }
 
 .rh-monthly-deals { padding: 20px 0 28px; background: var(--rh-white); }
 
@@ -15,7 +20,7 @@
   border-radius: 25px;
   color: #fff;
   background: var(--rh-primary);
-  box-shadow: 0 18px 46px rgba(46, 49, 146, .18);
+  box-shadow: 0 18px 46px rgba(3, 81, 189, .18);
 }
 .rh-monthly-banner::before {
   position: absolute;
@@ -63,13 +68,13 @@
 .rh-monthly-offer-count { display: inline-flex; align-items: center; gap: 8px; color: #5f6677; font-size: .85rem; font-weight: 500; white-space: nowrap; }
 .rh-monthly-offer-count-number { display: inline-grid; width: 29px; height: 29px; place-items: center; border: 1px solid #e6e8ed; border-radius: 50%; color: #343a46; background: #f3f4f6; font-size: .76rem; font-weight: 700; line-height: 1; }
 .rh-monthly-rail-controls { display: flex; gap: 7px; }
-.rh-monthly-rail-controls button { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid rgba(45,44,146,.16); border-radius: 50%; color: var(--rh-primary); background: #fff; cursor: pointer; transition: color 160ms ease, background-color 160ms ease; }
+.rh-monthly-rail-controls button { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid rgba(3, 81, 189,.16); border-radius: 50%; color: var(--rh-primary); background: #fff; cursor: pointer; transition: color 160ms ease, background-color 160ms ease; }
 .rh-monthly-rail-controls button:hover, .rh-monthly-rail-controls button:focus-visible { color: #fff; background: var(--rh-primary); }
 .rh-monthly-category-nav { display: flex; gap: .65rem; overflow-x: auto; padding: 2px 2px 12px; scrollbar-width: thin; }
-.rh-monthly-category-nav button { min-height: 40px; flex: 0 0 auto; padding: .55rem 1rem; border: 1px solid rgba(45,44,146,.16); border-radius: 24px; color: var(--rh-text-dark); background: var(--rh-white); font: inherit; cursor: pointer; transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease; }
+.rh-monthly-category-nav button { min-height: 40px; flex: 0 0 auto; padding: .55rem 1rem; border: 1px solid rgba(3, 81, 189,.16); border-radius: 24px; color: var(--rh-text-dark); background: var(--rh-white); font: inherit; cursor: pointer; transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease; }
 .rh-monthly-category-nav button.active, .rh-monthly-category-nav button:hover, .rh-monthly-category-nav button:focus-visible { border-color: var(--rh-primary); color: var(--rh-white); background: var(--rh-primary); }
 .rh-monthly-category-nav button:focus-visible { outline: 2px solid var(--rh-secondary); outline-offset: 3px; }
-.rh-monthly-products { display: flex; align-items: stretch; flex-wrap: nowrap; gap: 14px; overflow-x: auto; overflow-y: hidden; padding: 4px 4px 16px; scroll-behavior: smooth; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; scrollbar-color: rgba(45,44,146,.3) transparent; scrollbar-width: thin; }
+.rh-monthly-products { display: flex; align-items: stretch; flex-wrap: nowrap; gap: 14px; overflow-x: auto; overflow-y: hidden; padding: 4px 4px 16px; scroll-behavior: smooth; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; scrollbar-color: rgba(3, 81, 189,.3) transparent; scrollbar-width: thin; }
 .rh-monthly-products > app-product-card { min-width: 0; flex: 0 0 clamp(220px,23vw,270px); height: 100%; scroll-snap-align: start; }
 .rh-monthly-pagination { display: flex; min-height: 24px; align-items: center; justify-content: center; gap: 8px; margin: 2px auto 0; }
 .rh-monthly-pagination button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: #d3d7e2; cursor: pointer; transition: width 200ms ease, background-color 200ms ease; }
@@ -78,14 +83,14 @@
 .rh-monthly-empty { padding: 1.5rem; border-radius: 12px; color: var(--rh-text-dark); background: var(--rh-gray-bg); }
 
 /* Monthly promotion */
-.rh-monthly-banner { color: #17234a; background: #c8effb; box-shadow: 0 18px 46px rgba(46,49,146,.10); }
+.rh-monthly-banner { color: #17234a; background: #c8effb; box-shadow: 0 18px 46px rgba(3, 81, 189,.10); }
 .rh-monthly-banner-copy h2 { color: #17234a; }
-.rh-monthly-banner-copy h2 em { color: #2e3192; }
+.rh-monthly-banner-copy h2 em { color: #0351bd; }
 .rh-monthly-banner-copy p { color: #465579; }
 .rh-monthly-banner-cta { border-color: var(--rh-primary); color: #fff; background: var(--rh-primary); }
 .rh-monthly-banner-cta:hover { border-color: #20236f; color: #fff; background: #20236f; }
 .rh-monthly-rainbow-mark { position: static; display: block; width: min(100%, 560px); height: 310px; object-fit: contain; transform: none; }
-.rh-monthly-label { display: inline-flex; padding: 8px 14px; border-radius: 99px; color: #fff; background: #2e3192; font: 650 10px/1.2 'Poppins', sans-serif; letter-spacing: .12em; }
+.rh-monthly-label { display: inline-flex; padding: 8px 14px; border-radius: 99px; color: #fff; background: #0351bd; font: 650 10px/1.2 'Poppins', sans-serif; letter-spacing: .12em; }
 .rh-monthly-banner-visual { display: block; min-height: 0; }
 .rh-monthly-tiles { display: grid; grid-template-columns: 1fr 1.1fr; grid-template-rows: repeat(2, 135px); gap: 12px; }
 .rh-monthly-tile { position: relative; min-width: 0; overflow: hidden; border-radius: 18px; background: #f5fcff; }
@@ -94,33 +99,33 @@
 .rh-monthly-tile-feature { grid-column: 2; grid-row: 1 / 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 18px; background: #fff; }
 .rh-monthly-tile-feature .rh-monthly-rainbow-mark { width: min(100%, 190px); height: 110px; }
 .rh-monthly-tags { display: grid; gap: 6px; width: 100%; }
-.rh-monthly-tags span { padding: 7px 10px; border-radius: 99px; color: #2e3192; background: #eaf8fd; font: 600 10px/1.2 'Poppins', sans-serif; text-align: center; }
+.rh-monthly-tags span { padding: 7px 10px; border-radius: 99px; color: #0351bd; background: #eaf8fd; font: 600 10px/1.2 'Poppins', sans-serif; text-align: center; }
 .rh-monthly-banner { grid-template-columns: minmax(0, 1fr) minmax(380px, .95fr); gap: clamp(28px, 5vw, 76px); padding-top: 34px; padding-bottom: 34px; }
 .rh-monthly-banner-copy h2 { font-size: clamp(32px, 3.8vw, 56px); }
 .rh-monthly-tiles { grid-template-columns: 1fr 1.15fr; grid-template-rows: repeat(2, 145px); gap: 14px; }
-.rh-monthly-tile { border: 1px solid rgba(46,49,146,.08); box-shadow: 0 10px 25px rgba(46,49,146,.06); }
+.rh-monthly-tile { border: 1px solid rgba(3, 81, 189,.08); box-shadow: 0 10px 25px rgba(3, 81, 189,.06); }
 .rh-monthly-tile > img:not(.rh-monthly-rainbow-mark) { padding: 5px 8px 27px; }
-.rh-monthly-tile-feature { align-items: flex-start; justify-content: center; padding: 24px; background: #2e3192; }
+.rh-monthly-tile-feature { align-items: flex-start; justify-content: center; padding: 24px; background: #0351bd; }
 .rh-monthly-tile-feature .rh-monthly-rainbow-mark { align-self: center; width: min(100%, 210px); height: 110px; padding: 8px; border-radius: 14px; background: #fff; }
 .rh-monthly-feature-eyebrow { position: static !important; color: #aee8fa !important; font: 700 9px/1.2 'Poppins', sans-serif !important; letter-spacing: .12em; }
 .rh-monthly-tile-feature strong { color: #fff; font: 600 clamp(16px, 1.5vw, 21px)/1.15 'Poppins', sans-serif; letter-spacing: -.02em; }
 .rh-monthly-tags { display: flex; flex-wrap: wrap; }
 .rh-monthly-tags span { background: rgba(200,239,251,.14); color: #e6f9ff; }
-.rh-monthly-banner { background: #2e3192; color: #fff; }
+.rh-monthly-banner { background: #0351bd; color: #fff; }
 .rh-monthly-banner-copy h2 { color: #fff; }
 .rh-monthly-banner-copy h2 em { color: #c8effb; }
 .rh-monthly-banner-copy p { color: #e2e8fa; }
-.rh-monthly-label { color: #2e3192; background: #c8effb; }
-.rh-monthly-banner-cta { border-color: #fff; color: #2e3192; background: #fff; }
-.rh-monthly-banner-cta:hover { border-color: #c8effb; color: #2e3192; background: #c8effb; }
+.rh-monthly-label { color: #0351bd; background: #c8effb; }
+.rh-monthly-banner-cta { border-color: #fff; color: #0351bd; background: #fff; }
+.rh-monthly-banner-cta:hover { border-color: #c8effb; color: #0351bd; background: #c8effb; }
 .rh-monthly-tile-feature { background: #c8effb; }
 .rh-monthly-tile-feature .rh-monthly-rainbow-mark { padding: 0; border-radius: 0; background: transparent; }
 .rh-monthly-tile-fresh { background: #e4f5e7; }
 .rh-monthly-tile-dairy { background: #fff0d9; }
-.rh-monthly-feature-eyebrow { color: #2e3192 !important; }
+.rh-monthly-feature-eyebrow { color: #0351bd !important; }
 .rh-monthly-tile-feature strong { color: #17234a; }
-.rh-monthly-tags span { color: #2e3192; background: #fff; }
-.rh-monthly-feature-card { width: min(370px, 90%); height: 190px; padding: 16px 22px; border-color: #fff; border-radius: 24px; background: #fff; box-shadow: 0 16px 35px rgba(46,49,146,.13); transform: rotate(-2deg); }
+.rh-monthly-tags span { color: #0351bd; background: #fff; }
+.rh-monthly-feature-card { width: min(370px, 90%); height: 190px; padding: 16px 22px; border-color: #fff; border-radius: 24px; background: #fff; box-shadow: 0 16px 35px rgba(3, 81, 189,.13); transform: rotate(-2deg); }
 .rh-monthly-feature-card a { flex-direction: row; gap: 16px; text-align: left; }
 .rh-monthly-feature-card a img { width: 150px; max-width: 52%; height: 150px; padding: 8px; background: #eaf9fd; }
 .rh-monthly-feature-card a span { flex: 1; font-size: 1rem; }
@@ -183,7 +188,7 @@
 .rh-deals-book-cover, .rh-deals-book-page { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; padding: 22px 18px; color: #17234a; }
 .rh-deals-book-cover { justify-content: center; border-radius: 7px 0 0 7px; background: #e5f7fd; box-shadow: inset -8px 0 12px -12px #506b8b; }
 .rh-deals-book-cover img { width: 70px; height: 45px; margin-bottom: 16px; object-fit: contain; }
-.rh-deals-book-cover span, .rh-deals-book-page > span { color: #2e3192; font: 600 9px/1.3 'Poppins', sans-serif; letter-spacing: .1em; }
+.rh-deals-book-cover span, .rh-deals-book-page > span { color: #0351bd; font: 600 9px/1.3 'Poppins', sans-serif; letter-spacing: .1em; }
 .rh-deals-book-cover strong { margin-top: 10px; font: 600 clamp(17px, 1.6vw, 23px)/1.2 'Poppins', sans-serif; }
 .rh-deals-book-cover small, .rh-deals-book-page small { margin-top: 10px; color: #667796; font: 400 10px/1.4 'Poppins', sans-serif; }
 .rh-deals-book-pages { position: relative; min-width: 0; perspective: 900px; }
@@ -204,12 +209,12 @@
 .rh-book-sheet { position: absolute; inset: 0; padding: 13px 17px; transform-origin: left center; backface-visibility: hidden; background: #fff; }
 .rh-book-sheet-first { animation: rh-book-first 20s ease-in-out infinite; }
 .rh-book-sheet-second { animation: rh-book-second 20s ease-in-out infinite; }
-.rh-book-page-title { display: block; margin-bottom: 8px; color: #2e3192; font: 600 9px/1.2 'Poppins', sans-serif; letter-spacing: .1em; }
+.rh-book-page-title { display: block; margin-bottom: 8px; color: #0351bd; font: 600 9px/1.2 'Poppins', sans-serif; letter-spacing: .1em; }
 .rh-book-products { display: grid; height: calc(100% - 20px); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .rh-book-product { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .rh-book-product img { width: 100%; height: 105px; object-fit: contain; }
 .rh-book-product strong { display: -webkit-box; min-height: 2.5em; margin: 7px 0 5px; overflow: hidden; color: #17234a; font: 500 9px/1.25 'Poppins', sans-serif; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.rh-book-product span { color: #2e3192; font: 700 10px/1.3 'Poppins', sans-serif; }
+.rh-book-product span { color: #0351bd; font: 700 10px/1.3 'Poppins', sans-serif; }
 .rh-book-product del { margin-top: 2px; color: #929caf; font: 400 8px/1.2 'Poppins', sans-serif; }
 .rh-deals-book-cover { position: absolute; z-index: 5; inset: 7px; align-items: center; border-radius: 7px 12px 12px 7px; background: #e5f7fd; text-align: center; transform-origin: left center; backface-visibility: hidden; animation: rh-book-cover 20s ease-in-out infinite; }
 .rh-deals-book-cover img { width: 95px; height: 62px; }
@@ -247,11 +252,11 @@
 .rh-book-closing-products { position: absolute; inset: 0; padding: 13px 17px; border-radius: inherit; background: #fff; backface-visibility: hidden; }
 .rh-book-back-cover > .rh-book-back-logo, .rh-book-back-cover > .rh-book-back-caption { transform: rotateY(180deg) translateZ(2px); backface-visibility: hidden; }
 .rh-book-back-cover > .rh-book-back-logo { width: 115px; max-width: 75%; height: 65px; object-fit: contain; }
-.rh-book-back-cover > .rh-book-back-caption { color: #2e3192; font: 500 9px/1.4 'Poppins', sans-serif; text-align: center; }
+.rh-book-back-cover > .rh-book-back-caption { color: #0351bd; font: 500 9px/1.4 'Poppins', sans-serif; text-align: center; }
 @media (max-width: 767px) { .rh-book-closing-products { padding: 8px; } }
 .rh-book-thanks { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; text-align: center; }
 .rh-book-thanks img { width: 80%; max-width: 135px; height: 65px; object-fit: contain; }
-.rh-book-thanks strong { color: #2e3192; font: 600 18px/1.2 'Poppins', sans-serif; }
+.rh-book-thanks strong { color: #0351bd; font: 600 18px/1.2 'Poppins', sans-serif; }
 .rh-book-thanks span { color: #667796; font: 400 9px/1.4 'Poppins', sans-serif; }
 @keyframes rh-book-cycle {
   0%, 69% { opacity: 1; background: #c4eafa; box-shadow: 0 20px 38px rgba(9, 13, 58, .3), 0 4px 0 #a8d5eb; }

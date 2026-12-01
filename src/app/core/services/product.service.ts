@@ -2,6 +2,196 @@ import { Injectable, signal } from '@angular/core';
 import { Product, Category, ProductFilter } from '../models/product.model';
 import { GROCERY_SECTIONS, PERSONAL_CARE_SECTIONS } from '../models/grocery-categories';
 
+// Barcode values are strings so leading zeroes are retained.
+const flourArticles: Array<[string, string, string, string]> = [
+  ['644925484295','Almond Flour',"NATURE'S HUG ORGANIC ALMOND FLOUR 350GM","Nature's Hug"],
+  ['8964000717554','Almond Flour','EARTH ALMOND FLOUR 180GM','Earth'],
+  ['094000111255','Barley Flour','KISAN BARLEY FLOUR 500GM','Kisan'],
+  ['1174121314113','Barley Flour','NAWAB GANIC BARLEY FLOUR 200GM','Nawab Ganic'],
+  ['1174121314168','Barley Flour','NAWAB GANIC CRACKED BARLEY 250GM','Nawab Ganic'],
+  ['3111111502790','Coconut Flour','ECO GLOBAL COCONUT FLOUR 60GM','Eco Global'],
+  ['8964000717387','Coconut Flour','EARTH COCONUT FLOUR ORGANIC 175GM G/FREE','Earth'],
+  ['8964000717752','Coconut Flour','EARTH COCONUT FLOUR REGULAR 450GM','Earth'],
+  ['0789232508095','Corn Flour','DORIVA CORN FLOUR 275GM','Doriva'],
+  ['111068','Corn Flour','FOOD NET CORN FLOUR 250GM','Food Net'],
+  ['111070','Corn Flour','FOOD NET CORN FLOUR 100GM','Food Net'],
+  ['094000111118','Diet Flour','KISAN DIET FLOUR 1KG','Kisan'],
+  ['1174121315226','Diet Flour','NAWAB GANIC DIET FLOUR 900GM','Nawab Ganic'],
+  ['1174121316223','Diet Flour','NAWAB GANIC DIET FLOUR 450GM','Nawab Ganic'],
+  ['8967815245122','Diet Flour','SUNBEAM DIET FLOUR 800GM','Sunbeam'],
+  ['840162323070','Gluten Free Flour','HIMALAYAN CHEF SUGAR CONTROL FLOUR 800GM','Himalayan Chef'],
+  ['840162323162','Gluten Free Flour','HIMALAYAN CHEF GLUTEN FREE FLOUR','Himalayan Chef'],
+  ['094000111101','Millet Flour','KISAN MILLET FLOUR 500GM','Kisan'],
+  ['9000000000704','Millet Flour','SMARTLY FRESH MILLET FLOUR 700GM','Smartly Fresh'],
+  ['03004809083','Multigrain Flour','AL KISSAN MULTIGRAIN ATTA 2.5KG','Al Kissan'],
+  ['0710497381703','Multigrain Flour','REEM FLOUR NUTRI MULTIGRAIN 2KG BAG','Reem'],
+  ['094998800001','Multigrain Flour','KISAN MULTI GRAIN FLOUR 1KG','Kisan'],
+  ['6990733002041','Organic Flour','REANA GLUTEN FREE FLOUR ORGANIC 500GM','Reana'],
+  ['8699073300203','Organic Flour','REANA GLUTEN FREE FLOUR ORGANIC 1KG','Reana'],
+  ['8699076600201','Organic Flour','REANA DIABETIC FLOUR ORGANIC 1KG','Reana'],
+  ['094000111231','Other Grain Flour','KISAN WHEAT CHOKER FLOUR 500GM','Kisan'],
+  ['2000008099028','Other Grain Flour','DAALI BAJRA FLOUR 500GM GLUTEN FREE','Daali'],
+  ['2000019540014','Other Grain Flour','DAALI MUESLI 250GM','Daali'],
+  ['2000019541028','Other Grain Flour','DAALI GARNOLA 250GM','Daali'],
+  ['3111111501359','Other Grain Flour','ECO GLOBAL WHOLE OAT FIBER 500GM','Eco Global'],
+  ['1174121314205','Porridge','NAWAB GANIC WHEAT PORRIDGE 250GM','Nawab Ganic'],
+  ['1853779987121','Porridge','SUNBEAM BARLEY PORRIDGE FLAKES 100GM','Sunbeam'],
+  ['2000017631035','Porridge','DAALI BARLEY PORRIDGE 300GM','Daali'],
+  ['0745178766654','Rice Flour','BAKEA RICE FLOUR 300GM','Bakea'],
+  ['094000111262','Rice Flour','KISAN RICE FLOUR 400GM','Kisan'],
+  ['1174121314182','Rice Flour','NAWAB GANIC RICE FLOUR 500GM','Nawab Ganic'],
+  ['3111111501304','Super Fine Flour','ECO GLOBAL SUPER FINE ALMOND FLOUR 300GM','Eco Global'],
+  ['5010478643918','Super Fine Flour','NAYAB FLOUR FINE 05KG RED','Nayab'],
+  ['8964002958498','Super Fine Flour','SUNRIDGE FLOUR SUPER WHITE 5KG','Sunridge'],
+  ['8964002958702','Super Fine Flour','SUNRIDGE FLOUR SUPER 15KG','Sunridge'],
+  ['8966000040335','Super Fine Flour','SUNRIDGE FLOUR SUPER FINE 5KG','Sunridge'],
+  ['8966000040342','Super Fine Flour','SUNRIDGE FLOUR SUPER FINE 10KG','Sunridge'],
+  ['0925100016006','Whole Grain Flour','HERITAGE FLOUR WHOLE WHEAT 5KG','Heritage'],
+  ['124045','Whole Grain Flour','PUNJAB ATTA NO.1 20KG','Punjab Atta'],
+  ['124046','Whole Grain Flour','PUNJAB ATTA NO.1 10KG','Punjab Atta']
+];
+const flourProducts: Product[] = flourArticles.map(([barcode, subSubCategory, title, brand], index) => ({
+  id: 20000 + index, barcode, title, brand, category: 'Groceries', categorySlug: 'grocery', subCategory: 'Flour', subSubCategory,
+  price: 0, priceAvailable: false, rating: 0, reviewCount: 0, image: '', inStock: true, additionalInfo: { Barcode: barcode }
+}));
+
+const cocaColaArticles: Array<[string, string, string]> = [
+  ['5449000133328', 'FD-011432', 'COCA COLA ZERO SUGAR 1LTR'],
+  ['5449000051981', 'FD-000774', 'COCA COLA 1.5LTR'],
+  ['5449000054227', 'FD-000775', 'COCA COLA 1LTR'],
+  ['54491472', 'FD-000778', 'COCA COLA 500ML'],
+  ['9555589200620', 'FD-015360', 'COCA COLA DRINK VANILLA 320ML'],
+  ['8935049501527', 'FD-000782', 'COCA COLA LIGHT 330ML'],
+  ['42117131', 'FD-000780', 'COCA COLA ORIGINAL 350ML'],
+  ['8935049501541', 'FD-000783', 'COCA COLA PLUS FIBER 330ML'],
+  ['5449000008046', 'FD-000784', 'COCA COLA SLIM CAN 250ML'],
+  ['5449000133335', 'FD-000785', 'COCA COLA ZERO 1.5LTR'],
+  ['8935049501534', 'FD-000786', 'COCA COLA ZERO 330ML'],
+  ['90357626', 'FD-000781', 'COCA COLA ZERO 350ML'],
+  ['5449000131836', 'FD-000787', 'COCA COLA ZERO 500ML'],
+  ['5449000020987', 'FD-000789', 'COCA COLA ZERO TIN 250ML'],
+  ['5449000131805', 'FD-000790', 'COCA COLA ZERO TIN 330ML']
+];
+const cocaColaCatalogProducts: Product[] = cocaColaArticles.map(([barcode, sapCode, title], index) => ({
+  id: 21000 + index, barcode, sapCode, title, brand: 'Coca-Cola', category: 'Beverages', categorySlug: 'beverages',
+  subCategory: 'Carbonated Drinks', subSubCategory: 'Soda', price: 0, priceAvailable: false, rating: 0, reviewCount: 0,
+  image: '', inStock: true, additionalInfo: { Barcode: barcode, 'SAP code': sapCode, Division: 'Food', Department: 'Beverages', Category: 'Carbonated Drinks', 'Sub category': 'Soda' }
+}));
+
+const promotionalArticles: Array<[string, string, string, string, string, string, number, number, 'price-drop' | 'monthly']> = [
+  ['17577', 'Fresh Produce', 'chicken-meat-fish', 'Sea Food', 'FRESH FISH BLACK RAHO 1KG', 'Rainbow Fresh', 599, 640, 'price-drop'],
+  ['8964001153795', 'Frozen', 'frozen-food', 'Frozen Items', 'OPA CRINKLE 1.8KG', 'OPA', 1644, 1850, 'price-drop'],
+  ['8850006494745', 'Health & Beauty', 'pharma-wellness', 'Shampoo', 'PALMOLIVE SHAMPOO HEALTHY & SMOOTH 200ML', 'Palmolive', 399, 440, 'price-drop'],
+  ['8966601372361', 'Groceries', 'grocery', 'Baking', 'SWITZELLA CHOCOLATE SYRUP 650GM', 'Switzella', 674, 750, 'price-drop'],
+  ['79346', 'Confectionery', 'confectionery', 'Chocolate', 'LOACKER CHOCOLATE LARGE 1PC', 'Loacker', 160, 190, 'price-drop'],
+  ['5735211088091', 'Health & Beauty', 'pharma-wellness', 'Hair Oil & Serum', 'HAIR MANTRA ESSENTIAL OIL LAVENDER 10ML', 'Hair Mantra', 967, 1290, 'price-drop'],
+  ['8886950011066', 'Household', 'household', 'Detergent', 'BRITE MAXIMUM POWER 1KG', 'Brite', 564, 594, 'price-drop'],
+  ['8964000062869', 'Groceries', 'grocery', 'Sauces', 'YOUNGS REAL MAYONNAISE 900ML POUCH', 'Youngs', 879, 934, 'price-drop'],
+  ['8964003576592', 'Groceries', 'grocery', 'Spread', 'CHOCO JOY HAZELNUT COCOA SPREAD 350GM', 'Choco Joy', 704, 850, 'price-drop'],
+  ['8964003314200', 'Groceries', 'grocery', 'Olive Oil', 'KALLAR KAHAR CHILLI GARLIC OLIVE OIL 500ML', 'Kallar Kahar', 2839, 3395, 'monthly'],
+  ['62197', 'Groceries', 'grocery', 'Dry Fruit', 'RCC PREMIUM PEANUT SALTED KG', 'RCC', 1325, 1450, 'monthly'],
+  ['620514001036', 'Groceries', 'grocery', 'Packed Spices', 'NATIONAL CHAT MASALA 85GM', 'National', 179, 190, 'monthly'],
+  ['8961014007374', 'Health & Beauty', 'pharma-wellness', 'Shampoo', 'DOVE SHAMPOO HAIR FALL RESCUE 360ML', 'Dove', 889, 999, 'monthly'],
+  ['8964003083175', 'Baby Products', 'baby-care', 'Baby Diapers', 'CANBEBE DIAPERS MINI JUMBO NO.2 70PCS', 'Canbebe', 2598, 2800, 'monthly'],
+  ['8886950014845', 'Household', 'household', 'Detergent', 'BONUS DETERGENT ACTIVE 1KG', 'Bonus', 359, 380, 'monthly'],
+  ['8964000346334', 'Dairy', 'dairy-eggs', 'Liquid Milk', 'OLPERS MILK 1.5LTR', 'Olpers', 514, 560, 'monthly'],
+  ['8961101374037', 'Dairy', 'dairy-eggs', 'Liquid Milk', 'Nurpur Dairy Cream 200 ml', 'Nurpur', 199, 240, 'monthly'],
+  ['8964000351185', 'Dairy', 'dairy-eggs', 'Cheese', "DEEN'S CHEESE CHEDDAR CHEESE 400GM", "Deen's", 1061, 1190, 'monthly'],
+  ['8964000064603', 'Groceries', 'grocery', 'Cereals', 'FAUJI CHOCO CUPS 150GM', 'Fauji', 444, 575, 'monthly'],
+  ['725765616500', 'Groceries', 'grocery', 'Pasta', 'YOUNGS PASTA SHELL 400GM', 'Youngs', 199, 240, 'monthly']
+];
+const promotionalImages: Record<string, string> = {
+  '620514001036': 'assets/images/catalog-offers/620514001036.png',
+  '17577': 'assets/images/catalog-offers/17577.png',
+  '62197': 'assets/images/catalog-offers/62197.png',
+  '79346': 'assets/images/catalog-offers/79346.avif',
+  '8964001153795': 'assets/images/catalog-offers/8964001153795.png',
+  '8850006494745': 'assets/images/catalog-offers/8850006494745.png',
+  '8966601372361': 'assets/images/catalog-offers/8966601372361.png',
+  '5735211088091': 'assets/images/catalog-offers/5735211088091.png',
+  '8886950011066': 'assets/images/catalog-offers/8886950011066.png',
+  '8964000062869': 'assets/images/catalog-offers/8964000062869.png',
+  '8964003576592': 'assets/images/catalog-offers/8964003576592.avif',
+  '8964003314200': 'assets/images/catalog-offers/8964003314200.png',
+  '8961014007374': 'assets/images/catalog-offers/8961014007374.png',
+  '8964003083175': 'assets/images/catalog-offers/8964003083175.png',
+  '8886950014845': 'assets/images/catalog-offers/8886950014845.png',
+  '8964000346334': 'assets/images/catalog-offers/8964000346334.png',
+  '8961101374037': 'assets/images/catalog-offers/8961101374037.png',
+  '8964000351185': 'assets/images/catalog-offers/8964000351185.png',
+  '8964000064603': 'assets/images/catalog-offers/8964000064603.png',
+  '725765616500': 'assets/images/catalog-offers/725765616500.png',
+};
+
+const promotionalProducts: Product[] = promotionalArticles.map(([barcode, category, categorySlug, subCategory, title, brand, price, oldPrice, offerSection], index) => ({
+  id: 22000 + index, barcode, category, categorySlug, subCategory, title, brand, price, oldPrice, offerSection,
+  discountPercent: Math.round((oldPrice - price) / oldPrice * 100), rating: 0, reviewCount: 0, image: promotionalImages[barcode] ?? '', inStock: true,
+  additionalInfo: { Barcode: barcode }
+}));
+
+const farmArticles: Array<[string, string, number]> = [
+  ['Fresh Eggplant Round / Gol Baingan', 'Vegetables', 49],
+  ['Fresh Apple Gacha', 'Fruits', 649],
+  ['Fresh Banana Pakistani', 'Fruits', 135],
+  ['Fresh Bottle Gourd / Gol Kaddu', 'Vegetables', 149],
+  ['Fresh Onion Red / Lal Piyaz', 'Vegetables', 110],
+  ['Fresh Taro Root / Arvi', 'Vegetables', 199],
+  ['Fresh Cucumber / Kheera', 'Vegetables', 80],
+  ['Fresh Bottle Gourd Long / Loki', 'Vegetables', 149],
+  ['Fresh Tomato / Tamatar', 'Vegetables', 110],
+  ['Fresh Capsicum / Shimla Mirch', 'Vegetables', 180],
+  ['Fresh Cabbage / Band Gobi', 'Vegetables', 110],
+  ['Fresh Chicken Whole', 'Chicken', 679]
+];
+const farmImages: Record<string, string> = {
+  'Fresh Bottle Gourd / Gol Kaddu': 'assets/images/catalog-offers/round-gourd.png',
+  'Fresh Taro Root / Arvi': 'assets/images/catalog-offers/taro-root.png',
+  'Fresh Cucumber / Kheera': 'assets/images/catalog-offers/cucumber.png',
+  'Fresh Bottle Gourd Long / Loki': 'assets/images/catalog-offers/bottle-gourd-long.png',
+  'Fresh Cabbage / Band Gobi': 'assets/images/catalog-offers/cabbage.png',
+  'Fresh Eggplant Round / Gol Baingan': 'assets/images/catalog-offers/eggplant.png',
+  'Fresh Apple Gacha': 'assets/images/catalog-offers/apple.png',
+  'Fresh Banana Pakistani': 'assets/images/catalog-offers/banana.png',
+  'Fresh Onion Red / Lal Piyaz': 'assets/images/catalog-offers/onion.jfif',
+  'Fresh Tomato / Tamatar': 'assets/images/catalog-offers/tomato.png',
+  'Fresh Capsicum / Shimla Mirch': 'assets/images/catalog-offers/capsicum.png',
+};
+
+const farmProducts: Product[] = farmArticles.map(([title, subCategory, price], index) => ({
+  id: 23000 + index, title, subCategory, category: 'Fresh Produce', categorySlug: subCategory === 'Chicken' ? 'chicken-meat-fish' : 'ultra-fresh',
+  brand: 'Unbranded', price, rating: 0, reviewCount: 0, image: farmImages[title] ?? '', inStock: true, freshFromFarm: subCategory !== 'Chicken',
+  variants: subCategory === 'Chicken' ? undefined : [
+    { id: '1kg', label: '1 kg', price },
+    { id: '250g', label: '250 g', price: Math.round(price * .25 * 100) / 100 },
+    { id: 'half-kg', label: '500 g', price: Math.round(price * .5 * 100) / 100 },
+    { id: '750g', label: '750 g', price: Math.round(price * .75 * 100) / 100 }
+  ]
+}));
+
+// The supplied prices are for the package sizes shown in the own-brand carousel.
+const rainbowVarietyArticles: Array<[string, string, string, string, string, number, string]> = [
+  ['Rainbow Choco Shells 450 g', 'Breakfast & Instant Food', 'breakfast-instant-food', 'Cereals & Breakfast', '450 g', 695, 'assets/images/rainbow_finds/choco shell 450.png'],
+  ['Rainbow Detergent Powder Premium', 'Household', 'household', 'Detergent', '1 kg', 399, 'assets/images/rainbow_finds/Rainbow Detergent Powder Premium.png'],
+  ['Rainbow Bread Fresh Milky', 'Bakery', 'bakery-biscuits', 'Breads', 'Large', 179, 'assets/images/rainbow_finds/Rainbow Bread Fresh Milky.png'],
+  ['Rainbow Rusk Round', 'Bakery', 'bakery-biscuits', 'Rusk', 'Large', 250, 'assets/images/rainbow_finds/Rusk Round.png'],
+  ['Rainbow Moong Whole Premium', 'Groceries', 'grocery', 'Pulses', '1 kg', 349, 'assets/images/rainbow_finds/Moong dal.png'],
+  ['Rainbow Dal Masoor Red Bareek Premium', 'Groceries', 'grocery', 'Pulses', '1 kg', 509, 'assets/images/rainbow_finds/Masoor dal.png'],
+  ['Rainbow Kainat Rice Steam 1121', 'Groceries', 'grocery', 'Rice', '1 kg', 375, 'assets/images/rainbow_finds/kainat chawal.png'],
+  ['Rainbow Desi Ghee', 'Groceries', 'grocery', 'Oil & Ghee', '1 kg', 2450, 'assets/images/rainbow_finds/Rainbow Desi Ghee 1kg.png'],
+  ['Rainbow Choco Rings 150 g', 'Breakfast & Instant Food', 'breakfast-instant-food', 'Cereals & Breakfast', '150 g', 290, 'assets/images/rainbow_finds/choco ring.png'],
+  ['Rainbow Detergent Powder Economy', 'Household', 'household', 'Detergent', '1 kg', 235, '']
+];
+const rainbowVarietyProducts: Product[] = rainbowVarietyArticles.map(([title, category, categorySlug, subCategory, size, price, image], index) => ({
+  id: 24000 + index, title, category, categorySlug, subCategory, brand: 'Rainbow', price, image,
+  subtitle: size, additionalInfo: { 'Pack size': size }, rating: 0, reviewCount: 0, inStock: true,
+  variants: subCategory === 'Pulses' ? [
+    { id: '1kg', label: '1 kg', price },
+    { id: '250g', label: '250 g', price: Math.round(price * .25 * 100) / 100 },
+    { id: 'half-kg', label: '500 g', price: Math.round(price * .5 * 100) / 100 },
+    { id: '750g', label: '750 g', price: Math.round(price * .75 * 100) / 100 }
+  ] : undefined
+}));
+
 const homepageCategoryImages: Record<string, string> = {
   'paan-corner': 'assets/images/home/paan-corner.png',
   'dairy-eggs': 'assets/images/home/dairy-bread-eggs.png',
@@ -28,7 +218,7 @@ const homepageCategoryImages: Record<string, string> = {
 // Map the store's departments onto the legacy demo catalog without breaking old links.
 const departmentSources: Record<string, string[]> = {
   'baby-products': ['baby-care'], bakery: ['bakery-biscuits', 'dairy-eggs'], beverages: ['beverages'],
-  confectionery: ['sweet-tooth', 'snacks-bakery'], cosmetics: ['personal-care'],
+  confectionery: ['confectionery', 'sweet-tooth', 'snacks-bakery'], cosmetics: ['personal-care'],
   dairy: ['dairy-eggs'], 'detergents-toiletries': ['cleaning-essentials'],
   'fresh-produce': ['ultra-fresh', 'organic-veggies', 'chicken-meat-fish'], frozen: ['frozen-food'],
   groceries: ['grocery', 'masala-oil-more', 'sauces-spreads', 'breakfast-instant-food', 'tea-coffee-milk-drinks'],
@@ -39,13 +229,12 @@ const departments: Array<[string, string, string?, string?]> = [
   ['Baby Products', 'baby-products', 'assets/images/home/baby-care-products.png'],
   ['Bakery', 'bakery', 'assets/images/home/bakery-biscuits.png'],
   ['Beverages', 'beverages', 'assets/images/home/beverage-products.png'],
-  ['Commercial Bakery', 'commercial-bakery', 'assets/images/home/bakery-biscuits.png'],
+  ['Car Accessories', 'car-accessories'],
   ['Confectionery', 'confectionery', 'assets/images/home/sweet-tooth.png'],
   ['Cosmetics', 'cosmetics', 'assets/images/home/cosmetics-products.png'],
   ['Dairy', 'dairy', 'assets/images/home/dairy-bread-eggs.png'],
   ['Detergents & Toiletries', 'detergents-toiletries', 'assets/images/home/cleaning-essentials.png'],
   ['Electronics & Appliances', 'electronics-appliances', undefined, 'fa-tv'],
-  ['Fashion Accessories', 'fashion-accessories', undefined, 'fa-glasses'],
   ['Fresh Produce', 'fresh-produce', 'assets/images/home/fruits-vegetables.png'],
   ['Frozen', 'frozen', 'assets/images/home/frozen-food.png'],
   ['Garments', 'garments', undefined, 'fa-tshirt'],
@@ -55,10 +244,7 @@ const departments: Array<[string, string, string?, string?]> = [
   ['Home Essentials', 'home-essentials', 'assets/images/home/home-office.png'],
   ['Home Textile', 'home-textile', undefined, 'fa-bed'],
   ['Household', 'household', undefined, 'fa-home'],
-  ['Outsource', 'outsource', undefined, 'fa-box'],
   ['Pet Care', 'pet-care', undefined, 'fa-paw'],
-  ['Shoes', 'shoes', undefined, 'fa-shoe-prints'],
-  ['Sports & Seasonal', 'sports-seasonal', undefined, 'fa-futbol'],
   ['Stationery', 'stationery', undefined, 'fa-pencil']
 ];
 
@@ -68,10 +254,10 @@ const demoDepartmentSections: Record<string, string[]> = {
   'commercial-bakery': ['Baking Ingredients', 'Bakery Supplies'], confectionery: ['Chocolates', 'Sweets', 'Snacks'],
   cosmetics: ['Makeup', 'Facial Care', 'Fragrance'], dairy: ['Milk', 'Yoghurt & Labneh', 'Cheese', 'Eggs'],
   'detergents-toiletries': ['Laundry', 'Cleaning Supplies', 'Toiletries'],
-  'electronics-appliances': ['Electronics', 'Small Appliances'], 'fashion-accessories': ['Bags', 'Accessories'],
+  'electronics-appliances': ['Electronics', 'Small Appliances'], 'car-accessories': ['Car Care', 'Car Accessories'],
   'fresh-produce': ['Fruits', 'Vegetables', 'Leafy Greens', 'Organic Vegetables'],
   frozen: ['Frozen Chicken', 'Frozen Snacks', 'Frozen Veg', 'Paratha & Bread'],
-  garments: ['Men', 'Women', 'Children'], groceries: ['Rice & Grains', 'Pulses', 'Masala & Spices', 'Cooking Oil', 'Spreads'],
+  garments: ['Men', 'Women', 'Children'], groceries: ['Flour', 'Rice & Grains', 'Pulses', 'Masala & Spices', 'Cooking Oil', 'Spreads'],
   'health-beauty': ['Health Care', 'Personal Care'], 'home-decor': ['Decorations', 'Home Fragrance'],
   'home-essentials': ['Kitchen Essentials', 'Home Storage'], 'home-textile': ['Bedding', 'Towels'],
   household: ['Household Supplies', 'Kitchen Supplies'], outsource: ['Other Products'],
@@ -1103,7 +1289,7 @@ export class ProductService {
       category: 'Breakfast & Instant Food',
       categorySlug: 'breakfast-instant-food',
       brand: 'Rainbow',
-      price: 490,
+      price: 499,
       rating: 4.9,
       reviewCount: 45,
       image: 'assets/images/rainbow_finds/rainbow-choco-balls-300g.jpg',
@@ -1122,7 +1308,7 @@ export class ProductService {
       category: 'Atta, Rice & Dal',
       categorySlug: 'grocery',
       brand: 'Rainbow',
-      price: 155,
+      price: 149,
       rating: 4.8,
       reviewCount: 52,
       image: 'assets/images/rainbow_finds/rainbow-sugar-1kg.jpg',
@@ -1250,6 +1436,7 @@ export class ProductService {
       tags: ['High Iron', 'Rich Protein', 'Premium Select'],
       inStock: true
     }
+    , ...flourProducts, ...cocaColaCatalogProducts, ...promotionalProducts, ...farmProducts, ...rainbowVarietyProducts
   ]);
 
   // Sales data is not available in this demo; review counts identify featured products.
@@ -1261,7 +1448,7 @@ export class ProductService {
   isTopSelling(product: Product): boolean { return product.inStock && this.demoTopSellingIds.has(product.id); }
 
   getCategories(): Category[] {
-    return departments.map(([name, slug, image, icon], index) => ({ id: index + 1, name, slug, image, icon, itemCount: this.getProducts({ category: slug }).length }));
+    return departments.map(([name, slug], index) => ({ id: index + 1, name, slug, image: `assets/images/category-tiles/${slug}.png`, itemCount: this.getProducts({ category: slug }).length }));
   }
 
   getGrocerySections() { return GROCERY_SECTIONS; }
@@ -1272,7 +1459,7 @@ export class ProductService {
     if (!department) return [];
     const products = this.getProducts({ category: slug });
     const names = [...new Set([...(demoDepartmentSections[slug] ?? []), ...products.map(p => p.subCategory).filter((name): name is string => !!name)])];
-    return names.map(name => ({ name, image: products.find(p => p.subCategory === name)?.image ?? department[2], icon: department[3] ?? 'fa-tags' }));
+    return names.map(name => ({ name, image: name === 'Flour' ? undefined : products.find(p => p.subCategory === name && p.image)?.image ?? department[2], icon: department[3] ?? 'fa-tags' }));
   }
 
   getProducts(filter?: ProductFilter): Product[] {
@@ -1317,7 +1504,10 @@ export class ProductService {
     }
     if (filter.searchQuery) {
       const q = filter.searchQuery.toLowerCase();
-      result = result.filter(p => p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+      result = result.filter(p => p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.barcode?.includes(q) || p.sapCode?.toLowerCase().includes(q));
+    }
+    if ((filter.minPrice ?? 0) > 0 || filter.maxPrice !== undefined) {
+      result = result.filter(p => p.priceAvailable !== false);
     }
     if (filter.minPrice !== undefined) {
       result = result.filter(p => p.price >= filter.minPrice!);
@@ -1330,9 +1520,9 @@ export class ProductService {
     }
     if (filter.sortBy) {
       if (filter.sortBy === 'price-low') {
-        result = [...result].sort((a, b) => a.price - b.price);
+        result = [...result].sort((a, b) => Number(a.priceAvailable === false) - Number(b.priceAvailable === false) || a.price - b.price);
       } else if (filter.sortBy === 'price-high') {
-        result = [...result].sort((a, b) => b.price - a.price);
+        result = [...result].sort((a, b) => Number(a.priceAvailable === false) - Number(b.priceAvailable === false) || b.price - a.price);
       } else if (filter.sortBy === 'rating') {
         result = [...result].sort((a, b) => b.rating - a.rating);
       }
