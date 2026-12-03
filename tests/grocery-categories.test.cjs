@@ -70,25 +70,33 @@ test('grocery section selections return only matching products and retain normal
   assert.ok(service.getProducts({ category: 'frozen-food' }).every(product => product.categorySlug === 'frozen-food'));
 });
 
-test('flour catalog retains all barcodes and groups without inventing prices', () => {
+test('flour catalog retains supplied barcodes, groups, and prices', () => {
   const service = setup();
   const flour = service.getProducts({ category: 'groceries', subCategory: 'Flour' });
   assert.equal(flour.length, 45);
   assert.equal(new Set(flour.map(product => product.subSubCategory)).size, 14);
   assert.equal(new Set(flour.map(product => product.barcode)).size, 45);
-  assert.ok(flour.every(product => product.priceAvailable === false && !product.image));
+  assert.ok(flour.every(product => product.price > 0 && product.priceAvailable !== false));
+  assert.equal(flour.filter(product => product.image).length, 14);
+  assert.ok(flour.filter(product => product.image).every(product => fs.existsSync(path.join(__dirname, '..', product.image))));
+  assert.equal(flour.find(product => product.barcode === '644925484295').price, 2995);
+  assert.equal(flour.find(product => product.barcode === '124046').price, 1275);
   assert.ok(flour.some(product => product.barcode === '03004809083'));
-  assert.equal(service.getProducts({ category: 'groceries', subCategory: 'Flour', minPrice: 1 }).length, 0);
+  assert.equal(service.getProducts({ category: 'groceries', subCategory: 'Flour', minPrice: 1 }).length, 45);
   assert.equal(service.getProducts({ category: 'grocery', subCategory: 'Flour' }).length, 45);
 });
 
-test('Coca-Cola catalog retains supplied barcodes and SAP codes without fabricated prices', () => {
+test('Coca-Cola catalog retains supplied barcodes, SAP codes, and prices', () => {
   const service = setup();
   const products = service.getProducts({ brand: 'Coca-Cola', subCategory: 'Carbonated Drinks' });
   assert.equal(products.length, 15);
   assert.equal(new Set(products.map(product => product.barcode)).size, 15);
   assert.equal(new Set(products.map(product => product.sapCode)).size, 15);
-  assert.ok(products.every(product => product.priceAvailable === false && !product.image && product.subSubCategory === 'Soda'));
+  assert.ok(products.every(product => product.price > 0 && product.priceAvailable !== false && product.subSubCategory === 'Soda'));
+  assert.equal(products.filter(product => product.image).length, 14);
+  assert.ok(products.filter(product => product.image).every(product => fs.existsSync(path.join(__dirname, '..', product.image))));
+  assert.equal(products.find(product => product.barcode === '5449000133328').price, 119);
+  assert.equal(products.find(product => product.barcode === '5449000131805').price, 439);
   assert.equal(service.getProducts({ searchQuery: 'FD-011432' })[0]?.barcode, '5449000133328');
 });
 

@@ -58,7 +58,7 @@
           <label class="rh-details-label">Select Package Size / Option:</label>
           <div class="rh-details-variant-grid">
             <button type="button" 
-                    *ngFor="let variant of p.variants" 
+                    *ngFor="let variant of orderedVariants" 
                     class="rh-details-variant-btn" 
                     [class.is-selected]="selectedVariantId() === variant.id" 
                     (click)="selectVariant(variant.id)">

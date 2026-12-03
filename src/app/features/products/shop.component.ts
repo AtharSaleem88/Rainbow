@@ -150,7 +150,7 @@ export class ShopComponent implements OnInit {
       if (params['subCategory']) {
         this.selectedSubCategory.set(params['subCategory']);
       } else {
-        this.selectedSubCategory.set('');
+        this.selectedSubCategory.set(this.defaultSubCategory(this.selectedCategory()));
       }
       this.selectedSubSubCategory.set('');
       if (params['q']) {
@@ -197,15 +197,21 @@ export class ShopComponent implements OnInit {
 
   onCategorySelect(catSlug: string) {
     this.selectedCategory.set(catSlug === this.selectedCategory() ? '' : catSlug);
-    this.selectedSubCategory.set('');
+    this.selectedSubCategory.set(this.defaultSubCategory(this.selectedCategory()));
     this.selectedSubSubCategory.set('');
     if (this.dealMode() && this.selectedBrand() && !this.dealBrands.includes(this.selectedBrand())) this.selectedBrand.set('');
     this.applyFilters();
     this.updatePageSeo();
   }
 
+  private defaultSubCategory(category: string): string {
+    if (category === 'groceries') return this.productService.getDepartmentSections(category)[0]?.name ?? '';
+    if (category === 'grocery') return this.productService.getGrocerySections()[0]?.name ?? '';
+    return '';
+  }
+
   onSubCategorySelect(subCategory: string) {
-    this.selectedSubCategory.set(subCategory === this.selectedSubCategory() ? '' : subCategory);
+    this.selectedSubCategory.set(subCategory);
     this.selectedSubSubCategory.set('');
     if (this.dealMode() && this.selectedBrand() && !this.dealBrands.includes(this.selectedBrand())) this.selectedBrand.set('');
     this.applyFilters();

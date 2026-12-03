@@ -43,14 +43,15 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly allProducts = this.productService.getProducts();
   readonly brands: BrandItem[] = [
     { name: 'Rainbow', logo: 'assets/images/brand-cards/rainbow.jpg' },
-    { name: 'Dove', logo: 'assets/images/brand-cards/dove.jpg' },
     { name: 'Knorr', logo: 'assets/images/brand-cards/knorr.jpg' },
     { name: 'Coca-Cola', logo: 'assets/images/brand-cards/coca-cola-new.jpg' },
     { name: 'Garnier', logo: 'assets/images/brand-cards/garnier.jpg' },
     { name: 'L’Oréal', logo: 'assets/images/brand-cards/loreal.jpg' },
     { name: 'Vaseline', logo: 'assets/images/brand-cards/vaseline.jpg' },
     { name: 'Nestlé', logo: 'assets/images/brand-cards/nestle.jpg' },
-    { name: 'Shan', logo: 'assets/images/brand-cards/shan.jpg' }
+    { name: 'Shan', logo: 'assets/images/brand-cards/shan.jpg' },
+    { name: 'Nivea', logo: 'assets/images/brand-cards/nivea.jpg' },
+    { name: 'Lipton', logo: 'assets/images/brand-cards/lipton.jpg' }
   ];
 
   readonly farmProducts = this.allProducts.filter(p => p.freshFromFarm || ['ultra-fresh', 'organic-veggies'].includes(p.categorySlug)).sort((a, b) => Number(!!b.freshFromFarm) - Number(!!a.freshFromFarm));

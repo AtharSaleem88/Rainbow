@@ -7,7 +7,7 @@ export interface GrocerySection {
 }
 
 export const GROCERY_SECTIONS: GrocerySection[] = [
-  { name: 'Flour', image: 'assets/images/home/atta-rice-dal.png', categorySlug: 'grocery', productSubCategories: ['Flour'] },
+  { name: 'Flour', image: 'assets/images/home/flour-subcategory.jpg', categorySlug: 'grocery', productSubCategories: ['Flour'] },
   { name: 'Fruits & Vegetables', image: 'assets/images/home/fruits-vegetables.png', categorySlug: 'ultra-fresh' },
   { name: 'Dairy, Bread & Eggs', image: 'assets/images/home/dairy-bread-eggs.png', categorySlug: 'dairy-eggs' },
   { name: 'Atta, Rice & Dal', image: 'assets/images/home/atta-rice-dal.png', categorySlug: 'grocery', productSubCategories: ['Rice & Grains', 'Pulses'] },

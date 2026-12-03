@@ -170,10 +170,14 @@
   grid-template-columns: repeat(9, minmax(0, 1fr));
   grid-template-rows: none;
   grid-auto-columns: auto;
+  max-width: 1220px;
+  margin-inline: auto;
+  column-gap: 12px;
+  row-gap: 10px;
   overflow: visible;
 }
 .rh-category-item { grid-row: auto; grid-column: auto; }
-.rh-category-grid .rh-category-item { padding-top: 2px !important; padding-bottom: 2px !important; }
+.rh-category-grid .rh-category-item { padding: 2px 0 !important; }
 .rh-category-grid .rh-category-image img { mix-blend-mode: multiply !important; }
 .rh-category-view-all-bottom {
   display: flex;
@@ -192,7 +196,8 @@
 .rh-category-view-all-bottom:hover { background: #eef6fc; }
 @media (max-width: 767px) {
   .rh-category-heading .gray_line:last-of-type { margin-right: 0; }
-  .rh-category-grid { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; grid-auto-columns: auto; row-gap: 4px; overflow: visible; }
+  .rh-category-grid { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; grid-auto-columns: auto; max-width: 340px; margin-inline: auto; padding-inline: 0; gap: 6px 10px; overflow: visible; }
+  .rh-category-image { width: min(100%, 100px); }
   .rh-category-item { grid-row: auto; grid-column: auto; }
   .rh-category-grid:not(.rh-category-grid-expanded) .rh-category-item:nth-child(n + 10) { display: none; }
   .rh-category-view-all-bottom { display: flex; }

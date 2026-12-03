@@ -129,6 +129,18 @@
 .rh-subsub-gallery-item.active { border-color: var(--rh-primary); color: var(--rh-primary); background: #d7effa; font-weight: 600; }
 .rh-subsub-gallery-item:focus-visible { outline: 2px solid var(--rh-primary); outline-offset: 3px; border-radius: 14px; }
 
+@media (max-width: 767px) {
+  .rh-subsub-gallery {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  .rh-subsub-gallery-item { flex: 0 0 auto; white-space: nowrap; }
+}
+
 @media (max-width: 575px) {
   .rh-subsub-gallery { gap: 6px; }
   .rh-subsub-gallery-item { min-height: 34px; padding: 6px 10px; font-size: .68rem; }

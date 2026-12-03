@@ -1,7 +1,7 @@
 import { Component, Input, Output, EventEmitter, ElementRef, inject, signal, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { Product, ProductVariant } from '../../../core/models/product.model';
+import { Product, ProductVariant, orderedProductVariants } from '../../../core/models/product.model';
 import { CartService } from '../../../core/services/cart.service';
 import { AlternateModalService } from '../../../core/services/alternate-modal.service';
 import { ToastService } from '../../../core/services/toast.service';
@@ -16,6 +16,7 @@ import { ProductService } from '../../../core/services/product.service';
   styleUrls: ['./product-card.component.scss']
 })
 export class ProductCardComponent implements OnChanges {
+  get orderedVariants(): ProductVariant[] { return orderedProductVariants(this.product.variants); }
   @Input({ required: true }) product!: Product;
   @Input() viewMode: 'grid' | 'list' = 'grid';
   @Input() sectionLabel = '';

@@ -20,7 +20,7 @@
 
       <div class="rh-shared-variant-select" *ngIf="product.variants && product.variants.length > 1">
         <select class="rh-variant-dropdown" [attr.aria-label]="'Choose size for ' + product.title" [value]="selectedVariantId()" (click)="$event.stopPropagation()" (change)="onVariantChange($event)">
-          <option *ngFor="let variant of product.variants" [value]="variant.id">{{ variant.label }}</option>
+          <option *ngFor="let variant of orderedVariants" [value]="variant.id">{{ variant.label }}</option>
         </select>
       </div>
     </div>

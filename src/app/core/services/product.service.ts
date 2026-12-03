@@ -3,79 +3,89 @@ import { Product, Category, ProductFilter } from '../models/product.model';
 import { GROCERY_SECTIONS, PERSONAL_CARE_SECTIONS } from '../models/grocery-categories';
 
 // Barcode values are strings so leading zeroes are retained.
-const flourArticles: Array<[string, string, string, string]> = [
-  ['644925484295','Almond Flour',"NATURE'S HUG ORGANIC ALMOND FLOUR 350GM","Nature's Hug"],
-  ['8964000717554','Almond Flour','EARTH ALMOND FLOUR 180GM','Earth'],
-  ['094000111255','Barley Flour','KISAN BARLEY FLOUR 500GM','Kisan'],
-  ['1174121314113','Barley Flour','NAWAB GANIC BARLEY FLOUR 200GM','Nawab Ganic'],
-  ['1174121314168','Barley Flour','NAWAB GANIC CRACKED BARLEY 250GM','Nawab Ganic'],
-  ['3111111502790','Coconut Flour','ECO GLOBAL COCONUT FLOUR 60GM','Eco Global'],
-  ['8964000717387','Coconut Flour','EARTH COCONUT FLOUR ORGANIC 175GM G/FREE','Earth'],
-  ['8964000717752','Coconut Flour','EARTH COCONUT FLOUR REGULAR 450GM','Earth'],
-  ['0789232508095','Corn Flour','DORIVA CORN FLOUR 275GM','Doriva'],
-  ['111068','Corn Flour','FOOD NET CORN FLOUR 250GM','Food Net'],
-  ['111070','Corn Flour','FOOD NET CORN FLOUR 100GM','Food Net'],
-  ['094000111118','Diet Flour','KISAN DIET FLOUR 1KG','Kisan'],
-  ['1174121315226','Diet Flour','NAWAB GANIC DIET FLOUR 900GM','Nawab Ganic'],
-  ['1174121316223','Diet Flour','NAWAB GANIC DIET FLOUR 450GM','Nawab Ganic'],
-  ['8967815245122','Diet Flour','SUNBEAM DIET FLOUR 800GM','Sunbeam'],
-  ['840162323070','Gluten Free Flour','HIMALAYAN CHEF SUGAR CONTROL FLOUR 800GM','Himalayan Chef'],
-  ['840162323162','Gluten Free Flour','HIMALAYAN CHEF GLUTEN FREE FLOUR','Himalayan Chef'],
-  ['094000111101','Millet Flour','KISAN MILLET FLOUR 500GM','Kisan'],
-  ['9000000000704','Millet Flour','SMARTLY FRESH MILLET FLOUR 700GM','Smartly Fresh'],
-  ['03004809083','Multigrain Flour','AL KISSAN MULTIGRAIN ATTA 2.5KG','Al Kissan'],
-  ['0710497381703','Multigrain Flour','REEM FLOUR NUTRI MULTIGRAIN 2KG BAG','Reem'],
-  ['094998800001','Multigrain Flour','KISAN MULTI GRAIN FLOUR 1KG','Kisan'],
-  ['6990733002041','Organic Flour','REANA GLUTEN FREE FLOUR ORGANIC 500GM','Reana'],
-  ['8699073300203','Organic Flour','REANA GLUTEN FREE FLOUR ORGANIC 1KG','Reana'],
-  ['8699076600201','Organic Flour','REANA DIABETIC FLOUR ORGANIC 1KG','Reana'],
-  ['094000111231','Other Grain Flour','KISAN WHEAT CHOKER FLOUR 500GM','Kisan'],
-  ['2000008099028','Other Grain Flour','DAALI BAJRA FLOUR 500GM GLUTEN FREE','Daali'],
-  ['2000019540014','Other Grain Flour','DAALI MUESLI 250GM','Daali'],
-  ['2000019541028','Other Grain Flour','DAALI GARNOLA 250GM','Daali'],
-  ['3111111501359','Other Grain Flour','ECO GLOBAL WHOLE OAT FIBER 500GM','Eco Global'],
-  ['1174121314205','Porridge','NAWAB GANIC WHEAT PORRIDGE 250GM','Nawab Ganic'],
-  ['1853779987121','Porridge','SUNBEAM BARLEY PORRIDGE FLAKES 100GM','Sunbeam'],
-  ['2000017631035','Porridge','DAALI BARLEY PORRIDGE 300GM','Daali'],
-  ['0745178766654','Rice Flour','BAKEA RICE FLOUR 300GM','Bakea'],
-  ['094000111262','Rice Flour','KISAN RICE FLOUR 400GM','Kisan'],
-  ['1174121314182','Rice Flour','NAWAB GANIC RICE FLOUR 500GM','Nawab Ganic'],
-  ['3111111501304','Super Fine Flour','ECO GLOBAL SUPER FINE ALMOND FLOUR 300GM','Eco Global'],
-  ['5010478643918','Super Fine Flour','NAYAB FLOUR FINE 05KG RED','Nayab'],
-  ['8964002958498','Super Fine Flour','SUNRIDGE FLOUR SUPER WHITE 5KG','Sunridge'],
-  ['8964002958702','Super Fine Flour','SUNRIDGE FLOUR SUPER 15KG','Sunridge'],
-  ['8966000040335','Super Fine Flour','SUNRIDGE FLOUR SUPER FINE 5KG','Sunridge'],
-  ['8966000040342','Super Fine Flour','SUNRIDGE FLOUR SUPER FINE 10KG','Sunridge'],
-  ['0925100016006','Whole Grain Flour','HERITAGE FLOUR WHOLE WHEAT 5KG','Heritage'],
-  ['124045','Whole Grain Flour','PUNJAB ATTA NO.1 20KG','Punjab Atta'],
-  ['124046','Whole Grain Flour','PUNJAB ATTA NO.1 10KG','Punjab Atta']
+const flourArticles: Array<[string, string, string, string, number]> = [
+  ['644925484295','Almond Flour',"NATURE'S HUG ORGANIC ALMOND FLOUR 350GM","Nature's Hug", 2995],
+  ['8964000717554','Almond Flour','EARTH ALMOND FLOUR 180GM','Earth', 1230],
+  ['094000111255','Barley Flour','KISAN BARLEY FLOUR 500GM','Kisan', 159],
+  ['1174121314113','Barley Flour','NAWAB GANIC BARLEY FLOUR 200GM','Nawab Ganic', 144],
+  ['1174121314168','Barley Flour','NAWAB GANIC CRACKED BARLEY 250GM','Nawab Ganic', 139],
+  ['3111111502790','Coconut Flour','ECO GLOBAL COCONUT FLOUR 60GM','Eco Global', 175],
+  ['8964000717387','Coconut Flour','EARTH COCONUT FLOUR ORGANIC 175GM G/FREE','Earth', 1580],
+  ['8964000717752','Coconut Flour','EARTH COCONUT FLOUR REGULAR 450GM','Earth', 1580],
+  ['0789232508095','Corn Flour','DORIVA CORN FLOUR 275GM','Doriva', 210],
+  ['111068','Corn Flour','FOOD NET CORN FLOUR 250GM','Food Net', 175],
+  ['111070','Corn Flour','FOOD NET CORN FLOUR 100GM','Food Net', 99],
+  ['094000111118','Diet Flour','KISAN DIET FLOUR 1KG','Kisan', 299],
+  ['1174121315226','Diet Flour','NAWAB GANIC DIET FLOUR 900GM','Nawab Ganic', 299],
+  ['1174121316223','Diet Flour','NAWAB GANIC DIET FLOUR 450GM','Nawab Ganic', 189],
+  ['8967815245122','Diet Flour','SUNBEAM DIET FLOUR 800GM','Sunbeam', 450],
+  ['840162323070','Gluten Free Flour','HIMALAYAN CHEF SUGAR CONTROL FLOUR 800GM','Himalayan Chef', 750],
+  ['840162323162','Gluten Free Flour','HIMALAYAN CHEF GLUTEN FREE FLOUR','Himalayan Chef', 750],
+  ['094000111101','Millet Flour','KISAN MILLET FLOUR 500GM','Kisan', 105],
+  ['9000000000704','Millet Flour','SMARTLY FRESH MILLET FLOUR 700GM','Smartly Fresh', 234],
+  ['03004809083','Multigrain Flour','AL KISSAN MULTIGRAIN ATTA 2.5KG','Al Kissan', 925],
+  ['0710497381703','Multigrain Flour','REEM FLOUR NUTRI MULTIGRAIN 2KG BAG','Reem', 699],
+  ['094998800001','Multigrain Flour','KISAN MULTI GRAIN FLOUR 1KG','Kisan', 170],
+  ['6990733002041','Organic Flour','REANA GLUTEN FREE FLOUR ORGANIC 500GM','Reana', 365],
+  ['8699073300203','Organic Flour','REANA GLUTEN FREE FLOUR ORGANIC 1KG','Reana', 744],
+  ['8699076600201','Organic Flour','REANA DIABETIC FLOUR ORGANIC 1KG','Reana', 649],
+  ['094000111231','Other Grain Flour','KISAN WHEAT CHOKER FLOUR 500GM','Kisan', 95],
+  ['2000008099028','Other Grain Flour','DAALI BAJRA FLOUR 500GM GLUTEN FREE','Daali', 189],
+  ['2000019540014','Other Grain Flour','DAALI MUESLI 250GM','Daali', 769],
+  ['2000019541028','Other Grain Flour','DAALI GARNOLA 250GM','Daali', 989],
+  ['3111111501359','Other Grain Flour','ECO GLOBAL WHOLE OAT FIBER 500GM','Eco Global', 800],
+  ['1174121314205','Porridge','NAWAB GANIC WHEAT PORRIDGE 250GM','Nawab Ganic', 129],
+  ['1853779987121','Porridge','SUNBEAM BARLEY PORRIDGE FLAKES 100GM','Sunbeam', 100],
+  ['2000017631035','Porridge','DAALI BARLEY PORRIDGE 300GM','Daali', 249],
+  ['0745178766654','Rice Flour','BAKEA RICE FLOUR 300GM','Bakea', 115],
+  ['094000111262','Rice Flour','KISAN RICE FLOUR 400GM','Kisan', 88],
+  ['1174121314182','Rice Flour','NAWAB GANIC RICE FLOUR 500GM','Nawab Ganic', 229],
+  ['3111111501304','Super Fine Flour','ECO GLOBAL SUPER FINE ALMOND FLOUR 300GM','Eco Global', 1680],
+  ['5010478643918','Super Fine Flour','NAYAB FLOUR FINE 05KG RED','Nayab', 1095],
+  ['8964002958498','Super Fine Flour','SUNRIDGE FLOUR SUPER WHITE 5KG','Sunridge', 974],
+  ['8964002958702','Super Fine Flour','SUNRIDGE FLOUR SUPER 15KG','Sunridge', 2249],
+  ['8966000040335','Super Fine Flour','SUNRIDGE FLOUR SUPER FINE 5KG','Sunridge', 925],
+  ['8966000040342','Super Fine Flour','SUNRIDGE FLOUR SUPER FINE 10KG','Sunridge', 1660],
+  ['0925100016006','Whole Grain Flour','HERITAGE FLOUR WHOLE WHEAT 5KG','Heritage', 625],
+  ['124045','Whole Grain Flour','PUNJAB ATTA NO.1 20KG','Punjab Atta', 2199],
+  ['124046','Whole Grain Flour','PUNJAB ATTA NO.1 10KG','Punjab Atta', 1275]
 ];
-const flourProducts: Product[] = flourArticles.map(([barcode, subSubCategory, title, brand], index) => ({
+const flourImageBarcodes = new Set(['094000111255', '111068', '111070', '9000000000704', '03004809083', '8699073300203', '2000008099028', '2000019541028', '2000017631035', '0745178766654', '094000111262', '8964002958498', '124045', '124046']);
+const flourProducts: Product[] = flourArticles.map(([barcode, subSubCategory, title, brand, price], index) => ({
   id: 20000 + index, barcode, title, brand, category: 'Groceries', categorySlug: 'grocery', subCategory: 'Flour', subSubCategory,
-  price: 0, priceAvailable: false, rating: 0, reviewCount: 0, image: '', inStock: true, additionalInfo: { Barcode: barcode }
+  price, rating: 0, reviewCount: 0, image: flourImageBarcodes.has(barcode) ? `assets/images/flour-products/${barcode}.png` : '', inStock: true, additionalInfo: { Barcode: barcode }
 }));
 
-const cocaColaArticles: Array<[string, string, string]> = [
-  ['5449000133328', 'FD-011432', 'COCA COLA ZERO SUGAR 1LTR'],
-  ['5449000051981', 'FD-000774', 'COCA COLA 1.5LTR'],
-  ['5449000054227', 'FD-000775', 'COCA COLA 1LTR'],
-  ['54491472', 'FD-000778', 'COCA COLA 500ML'],
-  ['9555589200620', 'FD-015360', 'COCA COLA DRINK VANILLA 320ML'],
-  ['8935049501527', 'FD-000782', 'COCA COLA LIGHT 330ML'],
-  ['42117131', 'FD-000780', 'COCA COLA ORIGINAL 350ML'],
-  ['8935049501541', 'FD-000783', 'COCA COLA PLUS FIBER 330ML'],
-  ['5449000008046', 'FD-000784', 'COCA COLA SLIM CAN 250ML'],
-  ['5449000133335', 'FD-000785', 'COCA COLA ZERO 1.5LTR'],
-  ['8935049501534', 'FD-000786', 'COCA COLA ZERO 330ML'],
-  ['90357626', 'FD-000781', 'COCA COLA ZERO 350ML'],
-  ['5449000131836', 'FD-000787', 'COCA COLA ZERO 500ML'],
-  ['5449000020987', 'FD-000789', 'COCA COLA ZERO TIN 250ML'],
-  ['5449000131805', 'FD-000790', 'COCA COLA ZERO TIN 330ML']
+const cocaColaArticles: Array<[string, string, string, number]> = [
+  ['5449000133328', 'FD-011432', 'COCA COLA ZERO SUGAR 1LTR', 119],
+  ['5449000051981', 'FD-000774', 'COCA COLA 1.5LTR', 165],
+  ['5449000054227', 'FD-000775', 'COCA COLA 1LTR', 129],
+  ['54491472', 'FD-000778', 'COCA COLA 500ML', 84],
+  ['9555589200620', 'FD-015360', 'COCA COLA DRINK VANILLA 320ML', 489],
+  ['8935049501527', 'FD-000782', 'COCA COLA LIGHT 330ML', 439],
+  ['42117131', 'FD-000780', 'COCA COLA ORIGINAL 350ML', 65],
+  ['8935049501541', 'FD-000783', 'COCA COLA PLUS FIBER 330ML', 399],
+  ['5449000008046', 'FD-000784', 'COCA COLA SLIM CAN 250ML', 99],
+  ['5449000133335', 'FD-000785', 'COCA COLA ZERO 1.5LTR', 165],
+  ['8935049501534', 'FD-000786', 'COCA COLA ZERO 330ML', 439],
+  ['90357626', 'FD-000781', 'COCA COLA ZERO 350ML', 69],
+  ['5449000131836', 'FD-000787', 'COCA COLA ZERO 500ML', 84],
+  ['5449000020987', 'FD-000789', 'COCA COLA ZERO TIN 250ML', 99],
+  ['5449000131805', 'FD-000790', 'COCA COLA ZERO TIN 330ML', 439]
 ];
-const cocaColaCatalogProducts: Product[] = cocaColaArticles.map(([barcode, sapCode, title], index) => ({
+const cocaColaImageBarcodes = new Set(['5449000051981', '5449000054227', '54491472', '42117131', '5449000008046', '5449000133335', '5449000131836', '5449000020987']);
+const cocaColaAdditionalImages: Record<string, string> = {
+  '90357626': 'avif',
+  '8935049501527': 'avif',
+  '5449000131805': 'jpg',
+  '8935049501534': 'webp',
+  '9555589200620': 'webp',
+  '5449000133328': 'jpg'
+};
+const cocaColaCatalogProducts: Product[] = cocaColaArticles.map(([barcode, sapCode, title, price], index) => ({
   id: 21000 + index, barcode, sapCode, title, brand: 'Coca-Cola', category: 'Beverages', categorySlug: 'beverages',
-  subCategory: 'Carbonated Drinks', subSubCategory: 'Soda', price: 0, priceAvailable: false, rating: 0, reviewCount: 0,
-  image: '', inStock: true, additionalInfo: { Barcode: barcode, 'SAP code': sapCode, Division: 'Food', Department: 'Beverages', Category: 'Carbonated Drinks', 'Sub category': 'Soda' }
+  subCategory: 'Carbonated Drinks', subSubCategory: 'Soda', price, rating: 0, reviewCount: 0,
+  image: cocaColaImageBarcodes.has(barcode) ? `assets/images/demo-coca-cola/${barcode}.png` : cocaColaAdditionalImages[barcode] ? `assets/images/demo-coca-cola/${barcode}.${cocaColaAdditionalImages[barcode]}` : '', inStock: true, additionalInfo: { Barcode: barcode, 'SAP code': sapCode, Division: 'Food', Department: 'Beverages', Category: 'Carbonated Drinks', 'Sub category': 'Soda' }
 }));
 
 const promotionalArticles: Array<[string, string, string, string, string, string, number, number, 'price-drop' | 'monthly']> = [
@@ -1459,7 +1469,7 @@ export class ProductService {
     if (!department) return [];
     const products = this.getProducts({ category: slug });
     const names = [...new Set([...(demoDepartmentSections[slug] ?? []), ...products.map(p => p.subCategory).filter((name): name is string => !!name)])];
-    return names.map(name => ({ name, image: name === 'Flour' ? undefined : products.find(p => p.subCategory === name && p.image)?.image ?? department[2], icon: department[3] ?? 'fa-tags' }));
+    return names.map(name => ({ name, image: name === 'Flour' ? 'assets/images/home/flour-subcategory.jpg' : products.find(p => p.subCategory === name && p.image)?.image ?? department[2], icon: department[3] ?? 'fa-tags' }));
   }
 
   getProducts(filter?: ProductFilter): Product[] {

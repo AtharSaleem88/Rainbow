@@ -7,7 +7,7 @@ import { AlternateModalService } from '../../core/services/alternate-modal.servi
 import { SeoService } from '../../core/services/seo.service';
 import { NavigationHistoryService } from '../../core/services/navigation-history.service';
 import { ProductCardComponent } from '../../shared/components/product-card/product-card.component';
-import { CartItem, Product, ProductVariant } from '../../core/models/product.model';
+import { CartItem, Product, ProductVariant, orderedProductVariants } from '../../core/models/product.model';
 
 @Component({
   selector: 'app-product-details',
@@ -17,6 +17,7 @@ import { CartItem, Product, ProductVariant } from '../../core/models/product.mod
   styleUrls: ['./product-details.component.scss']
 })
 export class ProductDetailsComponent implements OnInit {
+  get orderedVariants(): ProductVariant[] { return orderedProductVariants(this.product()?.variants); }
   readonly navigationHistory = inject(NavigationHistoryService);
   productService = inject(ProductService);
   cartService = inject(CartService);
