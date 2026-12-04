@@ -26,10 +26,6 @@ export class FloatingActionsComponent {
   }
 
   openAssistant(): void {
-    if (this.authService.isLoggedIn()) {
-      void this.router.navigate(['/account'], { queryParams: { tab: 'assistant' } });
-      return;
-    }
     const dialog = this.assistantDialog?.nativeElement;
     if (dialog && !dialog.open) {
       this.positionAssistant();

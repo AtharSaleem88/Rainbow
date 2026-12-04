@@ -51,10 +51,11 @@ const flourArticles: Array<[string, string, string, string, number]> = [
   ['124046','Whole Grain Flour','PUNJAB ATTA NO.1 10KG','Punjab Atta', 1275]
 ];
 const flourImageBarcodes = new Set(['094000111255', '111068', '111070', '9000000000704', '03004809083', '8699073300203', '2000008099028', '2000019541028', '2000017631035', '0745178766654', '094000111262', '8964002958498', '124045', '124046']);
+['1174121315226', '1174121316223', '1174121314168', '1174121314113', '644925484295', '840162323070', '840162323162', '3111111501359', '3111111501304', '3111111502790', '8964000717752', '8964000717387', '8964000717554', '2000019540014', '8966000040335', '8966000040342', '8964002958702', '8967815245122', '1853779987121', '0710497381703', '6990733002041', '8699076600201', '1174121314205', '1174121314182'].forEach(barcode => flourImageBarcodes.add(barcode));
 const flourProducts: Product[] = flourArticles.map(([barcode, subSubCategory, title, brand, price], index) => ({
   id: 20000 + index, barcode, title, brand, category: 'Groceries', categorySlug: 'grocery', subCategory: 'Flour', subSubCategory,
   price, rating: 0, reviewCount: 0, image: flourImageBarcodes.has(barcode) ? `assets/images/flour-products/${barcode}.png` : '', inStock: true, additionalInfo: { Barcode: barcode }
-}));
+})).filter(product => !!product.image);
 
 const cocaColaArticles: Array<[string, string, string, number]> = [
   ['5449000133328', 'FD-011432', 'COCA COLA ZERO SUGAR 1LTR', 119],
@@ -86,7 +87,7 @@ const cocaColaCatalogProducts: Product[] = cocaColaArticles.map(([barcode, sapCo
   id: 21000 + index, barcode, sapCode, title, brand: 'Coca-Cola', category: 'Beverages', categorySlug: 'beverages',
   subCategory: 'Carbonated Drinks', subSubCategory: 'Soda', price, rating: 0, reviewCount: 0,
   image: cocaColaImageBarcodes.has(barcode) ? `assets/images/demo-coca-cola/${barcode}.png` : cocaColaAdditionalImages[barcode] ? `assets/images/demo-coca-cola/${barcode}.${cocaColaAdditionalImages[barcode]}` : '', inStock: true, additionalInfo: { Barcode: barcode, 'SAP code': sapCode, Division: 'Food', Department: 'Beverages', Category: 'Carbonated Drinks', 'Sub category': 'Soda' }
-}));
+})).filter(product => !!product.image);
 
 const promotionalArticles: Array<[string, string, string, string, string, string, number, number, 'price-drop' | 'monthly']> = [
   ['17577', 'Fresh Produce', 'chicken-meat-fish', 'Sea Food', 'FRESH FISH BLACK RAHO 1KG', 'Rainbow Fresh', 599, 640, 'price-drop'],
@@ -154,17 +155,17 @@ const farmArticles: Array<[string, string, number]> = [
   ['Fresh Chicken Whole', 'Chicken', 679]
 ];
 const farmImages: Record<string, string> = {
-  'Fresh Bottle Gourd / Gol Kaddu': 'assets/images/catalog-offers/round-gourd.png',
-  'Fresh Taro Root / Arvi': 'assets/images/catalog-offers/taro-root.png',
-  'Fresh Cucumber / Kheera': 'assets/images/catalog-offers/cucumber.png',
-  'Fresh Bottle Gourd Long / Loki': 'assets/images/catalog-offers/bottle-gourd-long.png',
-  'Fresh Cabbage / Band Gobi': 'assets/images/catalog-offers/cabbage.png',
-  'Fresh Eggplant Round / Gol Baingan': 'assets/images/catalog-offers/eggplant.png',
-  'Fresh Apple Gacha': 'assets/images/catalog-offers/apple.png',
-  'Fresh Banana Pakistani': 'assets/images/catalog-offers/banana.png',
-  'Fresh Onion Red / Lal Piyaz': 'assets/images/catalog-offers/onion.jfif',
-  'Fresh Tomato / Tamatar': 'assets/images/catalog-offers/tomato.png',
-  'Fresh Capsicum / Shimla Mirch': 'assets/images/catalog-offers/capsicum.png',
+  'Fresh Bottle Gourd / Gol Kaddu': 'assets/images/fresh-produce/Kaddu.png',
+  'Fresh Taro Root / Arvi': 'assets/images/fresh-produce/Arvi.png',
+  'Fresh Cucumber / Kheera': 'assets/images/fresh-produce/Kheera.png',
+  'Fresh Bottle Gourd Long / Loki': 'assets/images/fresh-produce/Lamba Kaddu.png',
+  'Fresh Cabbage / Band Gobi': 'assets/images/fresh-produce/Cabbage.png',
+  'Fresh Eggplant Round / Gol Baingan': 'assets/images/fresh-produce/Brinjal.png',
+  'Fresh Apple Gacha': 'assets/images/fresh-produce/Apple.png',
+  'Fresh Banana Pakistani': 'assets/images/fresh-produce/Banana.png',
+  'Fresh Onion Red / Lal Piyaz': 'assets/images/fresh-produce/Piyaz.png',
+  'Fresh Tomato / Tamatar': 'assets/images/fresh-produce/Tomato.png',
+  'Fresh Capsicum / Shimla Mirch': 'assets/images/fresh-produce/Shimla.png',
 };
 
 const farmProducts: Product[] = farmArticles.map(([title, subCategory, price], index) => ({
@@ -368,7 +369,7 @@ export class ProductService {
       badge: 'Out of Stock',
       rating: 4.6,
       reviewCount: 22,
-      image: 'assets/images/ultra_fresh/Palak.jpg',
+      image: 'assets/images/fresh-produce/Spinach.png',
       description: 'Crisp green iron-rich spinach bunch.',
       variants: [
         { id: '250g', label: '250 g', price: 45 },
@@ -560,7 +561,7 @@ export class ProductService {
       discountPercent: 27,
       rating: 4.6,
       reviewCount: 29,
-      image: 'assets/images/ultra_fresh/Palak.jpg',
+      image: 'assets/images/fresh-produce/Spinach.png',
       description: 'Washed and ready-to-cook leafy spinach packed with essential minerals and vitamins.',
       additionalInfo: { 'Weight': '250 g / 500 g / 750 g / 1 kg', 'Organic': 'Yes' },
       variants: [
@@ -608,7 +609,7 @@ export class ProductService {
       discountPercent: 18,
       rating: 4.8,
       reviewCount: 41,
-      image: 'assets/images/ultra_fresh/carrot.webp',
+      image: 'assets/images/fresh-produce/Carrot.png',
       description: 'Crisp and juicy sweet carrots packed with beta-carotene.',
       additionalInfo: { 'Weight': '250 g / 500 g / 750 g / 1 kg' },
       variants: [
@@ -632,7 +633,7 @@ export class ProductService {
       discountPercent: 15,
       rating: 4.9,
       reviewCount: 15,
-      image: 'assets/images/ultra_fresh/Curly-Kale.webp',
+      image: 'assets/images/fresh-produce/Greek.png',
       description: 'Fresh curly kale leaves perfect for healthy smoothies, salads, and kale chips.',
       additionalInfo: { 'Weight': '250 g / 500 g / 750 g / 1 kg' },
       variants: [
@@ -656,7 +657,7 @@ export class ProductService {
       discountPercent: 21,
       rating: 4.4,
       reviewCount: 12,
-      image: 'assets/images/ultra_fresh/shaljum.webp',
+      image: 'assets/images/fresh-produce/Shaljam.png',
       description: 'Tender white turnips sourced directly from local agricultural yields.',
       additionalInfo: { 'Weight': '250 g / 500 g / 750 g / 1 kg' },
       variants: [

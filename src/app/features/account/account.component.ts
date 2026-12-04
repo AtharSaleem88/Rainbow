@@ -13,7 +13,6 @@ import { AddressModalComponent } from './components/address-modal/address-modal.
 import { CardModalComponent } from './components/card-modal/card-modal.component';
 import { ReturnModalComponent } from './components/return-modal/return-modal.component';
 import { ReviewModalComponent } from './components/review-modal/review-modal.component';
-import { ChatAssistantComponent } from '../../shared/components/chat-assistant/chat-assistant.component';
 import { WishlistService } from '../../core/services/wishlist.service';
 import { AlternateModalService } from '../../core/services/alternate-modal.service';
 import { OtpDialogComponent } from '../../shared/components/otp-dialog/otp-dialog.component';
@@ -24,7 +23,7 @@ import { ReceiptPdfService } from '../../core/services/receipt-pdf.service';
 @Component({
   selector: 'app-account',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, AddressModalComponent, CardModalComponent, ReturnModalComponent, ReviewModalComponent, ChatAssistantComponent, OtpDialogComponent, ProductCardComponent],
+  imports: [CommonModule, RouterModule, FormsModule, AddressModalComponent, CardModalComponent, ReturnModalComponent, ReviewModalComponent, OtpDialogComponent, ProductCardComponent],
   templateUrl: './account.component.html',
   styleUrls: ['./account.component.scss']
 })
@@ -53,7 +52,7 @@ export class AccountComponent implements OnInit, OnDestroy {
   @ViewChild('accountSidebar') accountSidebar?: ElementRef<HTMLElement>;
   @ViewChild('accountDrawer') accountDrawer?: ElementRef<HTMLDialogElement>;
 
-  activeTab = signal<'orders' | 'wishlist' | 'wallet' | 'loyalty' | 'addresses' | 'cards' | 'settings' | 'returns' | 'assistant'>('orders');
+  activeTab = signal<'orders' | 'wishlist' | 'wallet' | 'loyalty' | 'addresses' | 'cards' | 'settings' | 'returns'>('orders');
   readonly accountMenuOpen = signal(false);
   toggleAccountMenu(): void {
     const drawer = this.accountDrawer?.nativeElement;
@@ -79,7 +78,7 @@ export class AccountComponent implements OnInit, OnDestroy {
   readonly activeSectionLabel = computed(() => ({
     orders: 'Orders & Returns', returns: 'Orders & Returns', wishlist: 'Wishlist & Buy Again',
     wallet: 'Wallet & Loyalty', loyalty: 'Wallet & Loyalty', addresses: 'Addresses',
-    cards: 'Payment Methods', settings: 'Profile & Settings', assistant: 'Rainbow Assistant'
+    cards: 'Payment Methods', settings: 'Profile & Settings'
   })[this.activeTab()]);
   readonly shoppingView = signal<'wishlist' | 'buy-again'>('wishlist');
   readonly shoppingFilter = signal<'all' | 'in-stock' | 'discounted'>('all');
@@ -295,7 +294,6 @@ export class AccountComponent implements OnInit, OnDestroy {
     this.seoService.setMetaDescription('Manage your Rainbow account, orders, addresses, loyalty points and wallet.');
     this.routeSubscription = this.route.queryParamMap.subscribe(params => {
       if (params.get('tab') === 'wishlist') { this.shoppingView.set('wishlist'); this.activeTab.set('wishlist'); }
-      else if (params.get('tab') === 'assistant') { this.activeTab.set('assistant'); }
     });
   }
 
@@ -304,7 +302,7 @@ export class AccountComponent implements OnInit, OnDestroy {
     if (this.reviewToastTimer) clearTimeout(this.reviewToastTimer);
   }
 
-  setActiveTab(tab: 'orders' | 'wishlist' | 'wallet' | 'loyalty' | 'addresses' | 'cards' | 'settings' | 'returns' | 'assistant') {
+  setActiveTab(tab: 'orders' | 'wishlist' | 'wallet' | 'loyalty' | 'addresses' | 'cards' | 'settings' | 'returns') {
     this.closeAccountMenu();
     if (tab === 'returns') {
       this.activeTab.set('orders');

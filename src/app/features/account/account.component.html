@@ -43,10 +43,6 @@
             <span>Profile &amp; Settings</span>
           </button>
 
-          <button type="button" [class.is-active]="activeTab() === 'assistant'" (click)="setActiveTab('assistant')">
-            <i class="fal fa-comment-alt" aria-hidden="true"></i>
-            <span>Rainbow Assistant</span>
-          </button>
           <button type="button" class="rainbow-account-logout" (click)="onLogout()">
             <i class="fal fa-sign-out-alt" aria-hidden="true"></i>
             <span>Log out</span>
@@ -68,7 +64,6 @@
 
       <!-- Main Content Area -->
       <main class="rainbow-account-main" #accountMainContent>
-        <app-chat-assistant *ngIf="activeTab() === 'assistant'" [customerName]="authService.userProfile().name" (viewOrders)="setActiveTab('orders')"></app-chat-assistant>
         <header *ngIf="activeTab() === 'orders' || activeTab() === 'wishlist'" class="rainbow-account-welcome">
           <h1 class="welcome-heading">Hi, {{ authService.userProfile().name }}</h1>
           <div class="rainbow-account-balances">

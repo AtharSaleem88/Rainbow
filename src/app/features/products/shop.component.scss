@@ -63,6 +63,23 @@
 .rh-generic-brand-banner h1 { margin: 10px 0; font-size: clamp(1.7rem, 3vw, 3rem); font-weight: 650; }
 .rh-generic-brand-banner p { margin: 0; font-size: .9rem; }
 .rh-generic-brand-banner img { align-self: stretch; width: 36%; max-height: 280px; object-fit: cover; object-position: center; }
+.rh-own-brand-banner { position: relative; display: flex; align-items: center; gap: clamp(30px, 6vw, 90px); min-height: 310px; overflow: hidden; padding: 35px clamp(28px, 6vw, 85px) 100px; background: #c9eef9; color: #14244e; }
+.rh-own-brand-logo { width: clamp(150px, 19vw, 250px); height: auto; }
+.rh-own-brand-copy { position: relative; z-index: 1; }
+.rh-own-brand-copy span { color: #0051bd; font-size: .85rem; font-weight: 700; letter-spacing: .14em; }
+.rh-own-brand-copy h1 { max-width: 600px; margin: 12px 0 0; color: #14244e; font: 700 clamp(1.8rem, 3.5vw, 3.2rem)/1.15 'Poppins', sans-serif; }
+.rh-own-brand-art { position: absolute; right: -3%; bottom: 0; display: flex; align-items: flex-start; justify-content: center; gap: 42px; width: 45%; height: 90px; padding-top: 16px; border-radius: 50% 50% 0 0; background: #0752bd; color: #fff; }
+.rh-own-brand-art i { font-size: 30px; }
+.rh-own-brand-art svg { width: 32px; height: 32px; }
+@media (max-width: 767px) {
+  .rh-own-brand-banner { flex-direction: column; align-items: flex-start; gap: 14px; min-height: 310px; padding: 22px 24px 120px; }
+  .rh-own-brand-logo { width: 130px; }
+  .rh-own-brand-copy span { font-size: .7rem; }
+  .rh-own-brand-copy h1 { max-width: 300px; margin-top: 8px; font-size: clamp(1.5rem, 7vw, 2rem); }
+  .rh-own-brand-art { right: -5%; bottom: 0; width: 110%; height: 85px; gap: 42px; padding-top: 17px; }
+  .rh-own-brand-art i { font-size: 25px; }
+  .rh-own-brand-art svg { width: 27px; height: 27px; }
+}
 @media (max-width: 767px) { .rh-generic-brand-banner { min-height: 160px; padding-left: 18px; border-radius: 16px; } .rh-generic-brand-banner img { width: 40%; max-height: 180px; } .rh-generic-brand-banner p { font-size: .75rem; } }
 
 .rh-brand-showcase-page { overflow: hidden; margin-bottom: 0; border-radius: 22px 22px 0 0; background: #f0f3f8; }

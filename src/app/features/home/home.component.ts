@@ -9,7 +9,6 @@ import {
   // CategorySpotlightsComponent, // Restore when the spotlight section is enabled.
   MonthlyDealsComponent,
   ProductCollectionRailComponent,
-  PromoBannersComponent,
   BrandShowcaseComponent,
   CampaignSliderComponent,
   StorePolicyComponent
@@ -25,7 +24,6 @@ import {
     // CategorySpotlightsComponent,
     MonthlyDealsComponent,
     ProductCollectionRailComponent,
-    PromoBannersComponent,
     BrandShowcaseComponent,
     CampaignSliderComponent,
     StorePolicyComponent
@@ -42,7 +40,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly categories = this.productService.getCategories();
   readonly allProducts = this.productService.getProducts();
   readonly brands: BrandItem[] = [
-    { name: 'Rainbow', logo: 'assets/images/brand-cards/rainbow.jpg' },
     { name: 'Knorr', logo: 'assets/images/brand-cards/knorr.jpg' },
     { name: 'Coca-Cola', logo: 'assets/images/brand-cards/coca-cola-new.jpg' },
     { name: 'Garnier', logo: 'assets/images/brand-cards/garnier.jpg' },
@@ -62,7 +59,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     return this.allProducts.filter(p => p.brand === 'Rainbow')
       .sort((a, b) => (rank.get(a.id) ?? featuredIds.length) - (rank.get(b.id) ?? featuredIds.length));
   })();
-  readonly frozenProducts = this.allProducts.filter(p => p.categorySlug === 'frozen-food');
 
   readonly monthlyDeal = {
     title: 'Rainbow Monthly Ad',

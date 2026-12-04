@@ -11,7 +11,16 @@
       <h1 class="sr-only">Coca-Cola brand store</h1>
       <picture><source media="(max-width: 767px)" srcset="assets/images/demo-coca-cola/brand-banner-mobile.jpg"><img src="assets/images/demo-coca-cola/brand-banner-web.jpg" alt="Coca-Cola drinks"></picture>
     </div>
-    <div *ngIf="brandPage() && !cocaColaStore()" class="rh-generic-brand-banner">
+    <div *ngIf="brandPage().toLowerCase() === 'rainbow'" class="rh-own-brand-banner">
+      <img class="rh-own-brand-logo" src="assets/images/logo/rainbow-logo.svg" alt="Rainbow">
+      <div class="rh-own-brand-copy"><span>OWN BRAND PRODUCT</span><h1>Lowest Prices with great value</h1></div>
+      <div class="rh-own-brand-art" aria-hidden="true">
+        <i class="fal fa-shopping-basket"></i>
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14h22v12H5zM5 18h22M11 14c1-2 2-3 3-3s2 1 3 3"/><path d="M12 11c-2-2-1-5 0-7 2 1 3 3 4 4 1-2 3-3 5-4 1 3 0 6-2 8"/></svg>
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a6 6 0 0 1 3-11 7 7 0 0 1 6 2 7 7 0 0 1 6-2 6 6 0 0 1 3 11v11H7z"/><path d="M10 18h12"/></svg>
+      </div>
+    </div>
+    <div *ngIf="brandPage() && !cocaColaStore() && brandPage().toLowerCase() !== 'rainbow'" class="rh-generic-brand-banner">
       <div><span>SHOP BY BRAND</span><h1>{{ brandPage() }}</h1><p>Explore products from {{ brandPage() }}</p></div>
       <img [src]="brandPageImage" [alt]="brandPage() + ' products'">
     </div>
