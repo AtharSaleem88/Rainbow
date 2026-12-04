@@ -58,6 +58,35 @@
 .rh-coca-banner { display: block; min-height: 0; padding: 0; background: #a20b1b; }
 .rh-coca-banner picture, .rh-coca-banner picture img { display: block; width: 100%; }
 .rh-coca-banner picture img { height: auto; }
+.rh-generic-brand-banner { display: flex; align-items: center; justify-content: space-between; min-height: 240px; overflow: hidden; margin-bottom: 22px; padding-left: clamp(24px, 5vw, 70px); border-radius: 22px; color: #fff; background: linear-gradient(115deg, #063984, #0351bd); }
+.rh-generic-brand-banner span { font-size: .7rem; font-weight: 600; letter-spacing: .14em; }
+.rh-generic-brand-banner h1 { margin: 10px 0; font-size: clamp(1.7rem, 3vw, 3rem); font-weight: 650; }
+.rh-generic-brand-banner p { margin: 0; font-size: .9rem; }
+.rh-generic-brand-banner img { align-self: stretch; width: 36%; max-height: 280px; object-fit: cover; object-position: center; }
+@media (max-width: 767px) { .rh-generic-brand-banner { min-height: 160px; padding-left: 18px; border-radius: 16px; } .rh-generic-brand-banner img { width: 40%; max-height: 180px; } .rh-generic-brand-banner p { font-size: .75rem; } }
+
+.rh-brand-showcase-page { overflow: hidden; margin-bottom: 0; border-radius: 22px 22px 0 0; background: #f0f3f8; }
+.rh-brand-showcase-page .rh-coca-banner, .rh-brand-showcase-page .rh-generic-brand-banner { margin-bottom: 0; border-radius: 22px 22px 0 0; box-shadow: none; }
+.rh-shop-layout.rh-brand-layout { position: relative; z-index: 1; margin-top: -28px; padding: 0 18px 20px; border-radius: 0 0 22px 22px; background: linear-gradient(to bottom, transparent 28px, #f0f3f8 28px); }
+.rh-brand-layout .rh-results-heading { min-height: 42px; margin-bottom: 12px !important; padding: 4px 10px !important; border-radius: 12px; background: rgba(255, 255, 255, .96); box-shadow: 0 4px 14px rgba(20, 40, 80, .08); }
+.rh-brand-featured { position: relative; z-index: 1; margin: -90px 18px 0; padding-top: 0; }
+.rh-brand-featured-controls { position: absolute; z-index: 2; right: 2px; bottom: calc(100% + 10px); display: flex; justify-content: flex-end; gap: 8px; }
+.rh-brand-featured-controls button { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #e0e8f3; border-radius: 10px; color: var(--rh-primary); background: #fff; box-shadow: 0 4px 14px rgba(20, 40, 80, .1); cursor: pointer; }
+.rh-brand-featured-controls button:focus-visible { outline: 2px solid var(--rh-primary); outline-offset: 2px; }
+.rh-brand-featured-rail { display: flex; align-items: stretch; gap: 14px; overflow-x: auto; padding: 2px 2px 14px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.rh-brand-featured-rail > app-product-card { flex: 0 0 calc((100% - 28px) / 3); min-width: 0; scroll-snap-align: start; }
+@media (max-width: 991px) { .rh-brand-featured-rail > app-product-card { flex-basis: calc((100% - 28px) / 3); } }
+@media (max-width: 767px) {
+  .rh-brand-showcase-page { margin-bottom: 0; border-radius: 16px 16px 0 0; }
+  .rh-brand-showcase-page .rh-coca-banner, .rh-brand-showcase-page .rh-generic-brand-banner { border-radius: 16px 16px 0 0; }
+  .rh-shop-layout.rh-brand-layout { margin-top: -20px; padding: 0 8px 14px; border-radius: 0 0 16px 16px; background: linear-gradient(to bottom, transparent 20px, #f0f3f8 20px); }
+  .rh-brand-layout .rh-results-heading { min-height: 38px; margin-bottom: 8px !important; }
+  .rh-brand-featured { margin: -42px 8px 0; }
+  .rh-brand-featured-controls { bottom: calc(100% + 6px); }
+  .rh-brand-featured-controls button { width: 32px; height: 32px; }
+  .rh-brand-featured-rail { gap: 10px; }
+  .rh-brand-featured-rail > app-product-card { flex-basis: calc((100% - 10px) / 2); }
+}
 
 .rh-deals-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 18px; padding: 16px; border: 1px solid #e1e8f1; border-radius: 16px; background: #fff; }
 .rh-deals-filters label { display: flex; min-width: 150px; flex: 1 1 180px; flex-direction: column; gap: 6px; margin: 0; color: #526079; font-size: 12px; font-weight: 600; }
@@ -97,6 +126,7 @@
   min-width: 0;
   height: 100%;
 }
+@media (min-width: 1200px) { .rh-shop-products.rh-brand-products { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .rh-subsub-gallery {
   display: flex;
   flex-wrap: wrap;

@@ -49,6 +49,18 @@ export class ShopComponent implements OnInit {
   priceDropsOnly = signal(false);
   readonly dealMode = computed(() => this.monthlyDealsOnly() || this.priceDropsOnly());
   cocaColaStore = signal(false);
+  readonly brandArtwork: Record<string, string> = { rainbow: 'rainbow.jpg', knorr: 'knorr.jpg', garnier: 'garnier.jpg', loreal: 'loreal.jpg', vaseline: 'vaseline.jpg', nestle: 'nestle.jpg', shan: 'shan.jpg', nivea: 'nivea.jpg', lipton: 'lipton.jpg' };
+  readonly brandPage = computed(() => {
+    if (this.cocaColaStore()) return 'Coca-Cola';
+    const brand = this.selectedBrand();
+    const key = brand.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    return !this.dealMode() && !this.selectedCategory() && this.brandArtwork[key] ? brand : '';
+  });
+  get brandPageImage(): string {
+    const key = this.brandPage().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    return `assets/images/brand-cards/${this.brandArtwork[key]}`;
+  }
+  get brandPageProducts(): Product[] { return this.cocaColaStore() ? this.cocaColaProducts : this.productService.getProducts({ brand: this.brandPage() }); }
   readonly cocaColaProducts = this.productService.getProducts().filter(p => p.brand.toLowerCase() === 'coca-cola');
   readonly cocaColaMaxPrice = Math.max(1000, ...this.cocaColaProducts.map(product => product.price));
   get cocaColaCategories() { return this.categories.filter(category => this.cocaColaProducts.some(product => product.categorySlug === category.slug)); }

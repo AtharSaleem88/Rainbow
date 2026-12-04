@@ -6,14 +6,20 @@
 
 <section class="rh-shop-section">
   <div class="container maxw_1460">
+    <div *ngIf="brandPage()" class="rh-brand-showcase-page">
     <div *ngIf="cocaColaStore()" class="rh-coca-banner" aria-label="Coca-Cola brand store">
       <h1 class="sr-only">Coca-Cola brand store</h1>
       <picture><source media="(max-width: 767px)" srcset="assets/images/demo-coca-cola/brand-banner-mobile.jpg"><img src="assets/images/demo-coca-cola/brand-banner-web.jpg" alt="Coca-Cola drinks"></picture>
     </div>
-    <div class="rh-shop-layout">
+    <div *ngIf="brandPage() && !cocaColaStore()" class="rh-generic-brand-banner">
+      <div><span>SHOP BY BRAND</span><h1>{{ brandPage() }}</h1><p>Explore products from {{ brandPage() }}</p></div>
+      <img [src]="brandPageImage" [alt]="brandPage() + ' products'">
+    </div>
+    </div>
+    <div class="rh-shop-layout" [class.rh-brand-layout]="!!brandPage()">
       <!-- 1. VERTICAL SUBCATEGORIES SIDEBAR -->
       <app-subcat-sidebar
-        *ngIf="!dealMode() && !cocaColaStore()"
+        *ngIf="!dealMode() && !brandPage()"
         [items]="subCategoryItems()"
         [selectedSubCategory]="selectedSubCategory()"
         (subCategorySelected)="onSubCategorySelect($event)">
@@ -35,15 +41,6 @@
           <button type="button" class="rh-deals-clear" (click)="clearMonthlyFilters()">Clear filters</button>
         </div>
 
-        <div *ngIf="cocaColaStore()" class="rh-deals-filters rh-coca-filters" aria-label="Filter Coca-Cola products">
-          <label>Min price<input type="number" min="0" placeholder="Min" [value]="minPrice() || ''" (change)="onMinPriceChange($any($event.target).valueAsNumber || 0)"></label>
-          <label>Max price<input type="number" min="0" placeholder="Max" [value]="maxPrice() || ''" (change)="onMaxPriceChange($any($event.target).valueAsNumber || 0)"></label>
-          <label>Sort by<select [value]="selectedSort()" (change)="onSortChangeValue($any($event.target).value)"><option value="featured">Recommended</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option><option value="rating">Top Rated</option></select></label>
-          <button type="button" class="rh-deals-clear" (click)="resetFilters()">Clear filters</button>
-        </div>
-        <div *ngIf="cocaColaStore()" class="rh-deals-mobile-filters rh-coca-mobile-filters">
-          <app-shop-filters [monthlyMode]="true" [brandLocked]="true" [allPricesMax]="cocaColaMaxPrice" [dealProducts]="cocaColaProducts" [selectedBrand]="selectedBrand()" [minPrice]="minPrice()" [maxPrice]="maxPrice()" [selectedSort]="selectedSort()" (minPriceChanged)="onMinPriceChange($event)" (maxPriceChanged)="onMaxPriceChange($event)" (sortChanged)="onSortChangeValue($event)"></app-shop-filters>
-        </div>
         <div *ngIf="dealMode()" class="rh-deals-mobile-filters">
           <select aria-label="Category" [value]="selectedCategory()" (change)="onCategorySelect($any($event.target).value)"><option value="">All categories</option><option *ngFor="let category of categories" [value]="category.slug">{{ category.name }}</option></select>
           <select aria-label="Subcategory" [value]="selectedSubCategory()" (change)="onSubCategorySelect($any($event.target).value)"><option value="">All subcategories</option><option *ngFor="let category of dealSubCategories" [value]="category">{{ category }}</option></select>
@@ -51,13 +48,13 @@
         </div>
 
         <!-- Products Count & Title -->
-        <div class="rh-results-heading mb-2 px-1">
+        <div *ngIf="!brandPage()" class="rh-results-heading mb-2 px-1">
           <h2 class="h5 mb-0 font-Poppins fw-bold text-primary">{{ subCategoryDisplayName }}</h2>
           <div class="rh-results-actions">
             <small class="text-muted">Showing {{ filteredProducts().length }} products</small>
             <app-shop-filters
-              *ngIf="!dealMode() && !cocaColaStore()"
-              [buttonOnly]="true" [availableBrands]="filterBrands"
+              *ngIf="!dealMode()"
+              [buttonOnly]="true" [brandLocked]="!!brandPage()" [availableBrands]="filterBrands"
               [selectedBrand]="selectedBrand()" [minPrice]="minPrice()" [maxPrice]="maxPrice()" [selectedSort]="selectedSort()"
               (brandChanged)="onBrandChange($event)" (minPriceChanged)="onMinPriceChange($event)"
               (maxPriceChanged)="onMaxPriceChange($event)" (sortChanged)="onSortChangeValue($event)">
@@ -65,7 +62,7 @@
           </div>
         </div>
         <!-- Products Grid -->
-        <div class="rh-shop-products" [class.rh-shop-products-list]="viewMode() === 'list'" *ngIf="filteredProducts().length; else emptyResults">
+        <div class="rh-shop-products" [class.rh-brand-products]="!!brandPage()" [class.rh-shop-products-list]="viewMode() === 'list'" *ngIf="filteredProducts().length; else emptyResults">
           <app-product-card
             *ngFor="let product of filteredProducts()"
             [product]="product"
