@@ -661,6 +661,12 @@
   .rh-shared-product-image {
     height: 130px;
     padding: 38px 8px 8px;
+    background-image: var(--product-image, none), linear-gradient(180deg, #f7f9ff 0%, #fff 100%);
+    background-repeat: no-repeat;
+    background-size: contain, cover;
+    background-position: center, center;
+    background-origin: content-box, border-box;
+    background-blend-mode: multiply, normal;
   }
 
   .rh-no-section-label .rh-shared-product-image {
@@ -668,9 +674,8 @@
   }
 
   .rh-shared-product-image img {
-    /* Some catalog photos have off-white backgrounds, especially on mobile. */
-    filter: brightness(1.06) contrast(1.08);
-    mix-blend-mode: multiply;
+    /* The background layers provide consistent compositing on mobile Safari. */
+    visibility: hidden;
   }
 
   .rh-shared-product-list .rh-shared-product-image {

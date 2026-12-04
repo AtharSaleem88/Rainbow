@@ -5,7 +5,7 @@
     <ng-container *ngIf="product.inStock"><span *ngIf="topSelling" class="rh-shared-discount-badge rh-top-selling-badge">Top Selling</span><span *ngIf="!topSelling && displayDiscountPercent as discount" class="rh-shared-discount-badge">{{ discount }}% OFF</span></ng-container>
   </div>
 
-  <a [routerLink]="['/products', product.id]" class="rh-shared-product-image" [attr.aria-label]="'View ' + product.title">
+  <a [routerLink]="['/products', product.id]" class="rh-shared-product-image" [style.--product-image]="product.image ? 'url(&quot;' + product.image + '&quot;)' : 'none'" [attr.aria-label]="'View ' + product.title">
     <img *ngIf="product.image" [src]="product.image" [alt]="product.title" loading="lazy" decoding="async">
   </a>
 
