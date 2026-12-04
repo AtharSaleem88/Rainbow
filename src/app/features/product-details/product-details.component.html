@@ -20,7 +20,7 @@
     <div class="rh-details-layout">
       <!-- Left: Image Gallery & Badges -->
       <div class="rh-details-gallery">
-        <div class="rh-gallery-featured">
+        <div class="rh-gallery-featured" [style.--product-image]="selectedImage() ? 'url(&quot;' + selectedImage() + '&quot;)' : 'none'">
           <img *ngIf="selectedImage()" [src]="selectedImage()" [alt]="p.title">
         </div>
 
@@ -28,6 +28,7 @@
           <button type="button" 
                   *ngFor="let img of p.galleryImages" 
                   class="rh-gallery-thumb" 
+                  [style.--product-image]="'url(&quot;' + img + '&quot;)'"
                   [class.is-active]="selectedImage() === img" 
                   (click)="selectThumb(img)">
             <img [src]="img" [alt]="p.title + ' thumbnail'">

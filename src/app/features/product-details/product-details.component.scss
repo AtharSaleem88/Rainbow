@@ -746,6 +746,24 @@
   }
 }
 
+@media (max-width: 767px) {
+  .rh-gallery-featured {
+    background-image: var(--product-image, none), linear-gradient(180deg, #f7f9ff 0%, #fff 100%);
+    background-repeat: no-repeat;
+    background-position: center, center;
+    background-size: 86% 86%, cover;
+    background-blend-mode: multiply, normal;
+  }
+  .rh-gallery-thumb {
+    background-image: var(--product-image, none), linear-gradient(#fff, #fff);
+    background-repeat: no-repeat;
+    background-position: center, center;
+    background-size: calc(100% - 8px) calc(100% - 8px), cover;
+    background-blend-mode: multiply, normal;
+  }
+  .rh-gallery-featured img, .rh-gallery-thumb img { visibility: hidden; }
+}
+
 @media (max-width: 576px) {
   .rh-details-actions {
     flex-direction: column;
