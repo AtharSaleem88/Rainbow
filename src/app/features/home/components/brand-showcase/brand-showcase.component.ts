@@ -15,6 +15,9 @@ export class BrandShowcaseComponent {
   @Input({ required: true }) brands: BrandItem[] = [];
   @Input({ required: true }) products: Product[] = [];
   private router = inject(Router);
+  loadedBrands = new Set<string>();
+
+  markBrandLoaded(name: string): void { this.loadedBrands.add(name); }
 
   openBrand(brand: BrandItem): void {
     const normalizedBrand = this.normalizeBrand(brand.name);

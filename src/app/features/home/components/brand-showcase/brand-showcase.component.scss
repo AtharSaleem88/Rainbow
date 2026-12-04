@@ -41,6 +41,7 @@
 .rh-brands-slider { position: relative; }
 .rh-brands-track-wrap { width: 100%; max-width: 100%; overflow: hidden; }
 .rh-brands-track { display: flex; width: max-content; min-width: 0; padding: 0; animation: rh-brand-ticker 45s linear infinite; will-change: transform; }
+.rh-brands-track:not(.rh-brands-ready) { animation-play-state: paused; }
 .rh-brands-set { flex: 0 0 auto; gap: 24px; padding-right: 24px; }
 .rh-brands-track-wrap:focus-within .rh-brands-track { animation-play-state: paused; }
 .rh-brands-track-wrap:hover .rh-brands-track { animation-play-state: paused; }

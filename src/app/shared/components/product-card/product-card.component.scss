@@ -667,6 +667,12 @@
     padding-top: 8px;
   }
 
+  .rh-shared-product-image img {
+    /* Some catalog photos have off-white backgrounds, especially on mobile. */
+    filter: brightness(1.06) contrast(1.08);
+    mix-blend-mode: multiply;
+  }
+
   .rh-shared-product-list .rh-shared-product-image {
     width: 130px;
     height: auto;

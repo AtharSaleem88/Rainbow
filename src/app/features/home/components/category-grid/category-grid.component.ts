@@ -26,6 +26,14 @@ export class CategoryGridComponent implements AfterViewInit, OnDestroy {
   @ViewChild('categoryGrid') categoryGrid?: ElementRef<HTMLElement>;
   private categoryResizeObserver?: ResizeObserver;
 
+  toggleCategories(): void {
+    const collapsing = this.expanded();
+    if (collapsing && window.matchMedia('(max-width: 767px)').matches) {
+      this.categoryGrid?.nativeElement.scrollIntoView({ block: 'start', behavior: 'auto' });
+    }
+    this.expanded.set(!collapsing);
+  }
+
   ngAfterViewInit(): void {
     const grid = this.categoryGrid?.nativeElement;
     if (!grid) return;

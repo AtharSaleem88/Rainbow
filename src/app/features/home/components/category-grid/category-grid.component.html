@@ -27,6 +27,6 @@
         </a>
       </div>
     </div>
-    <button *ngIf="categories.length > 18" type="button" class="rh-category-view-all-bottom" [attr.aria-expanded]="expanded()" aria-controls="home-category-grid" (click)="expanded.set(!expanded())">{{ expanded() ? 'SHOW LESS' : 'VIEW ALL' }} <i class="fal" [ngClass]="expanded() ? 'fa-chevron-up' : 'fa-chevron-down'" aria-hidden="true"></i></button>
+    <button *ngIf="categories.length > 18" type="button" class="rh-category-view-all-bottom" [attr.aria-expanded]="expanded()" aria-controls="home-category-grid" (click)="toggleCategories()">{{ expanded() ? 'SHOW LESS' : 'VIEW ALL' }} <i class="fal" [ngClass]="expanded() ? 'fa-chevron-up' : 'fa-chevron-down'" aria-hidden="true"></i></button>
   </div>
 </section>

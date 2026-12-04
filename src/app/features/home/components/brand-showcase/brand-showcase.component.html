@@ -9,7 +9,7 @@
   </div>
   <div class="rh-brands-slider">
   <div class="rh-brands-track-wrap" role="region" aria-label="Browse brands">
-    <div class="rh-brands-track" id="rh-brands-track">
+    <div class="rh-brands-track" id="rh-brands-track" [class.rh-brands-ready]="loadedBrands.size >= brands.length">
       <!-- SET A -->
       <div class="rh-brands-set">
         <button
@@ -18,13 +18,13 @@
           class="rh-brand-item"
           (click)="openBrand(brand)"
           [attr.aria-label]="'Explore ' + brand.name + ' products'">
-          <img [src]="brand.logo + '?v=20261203'" [alt]="brand.name" loading="lazy">
+          <img [src]="brand.logo + '?v=20261203'" [alt]="brand.name" loading="eager" decoding="async" (load)="markBrandLoaded(brand.name)" (error)="markBrandLoaded(brand.name)">
           <span *ngIf="brand.name !== 'Rainbow'" class="rh-brand-sponsored">Sponsored</span>
         </button>
       </div>
       <div class="rh-brands-set rh-brands-duplicate" aria-hidden="true">
         <button *ngFor="let brand of brands" type="button" class="rh-brand-item" tabindex="-1" (click)="openBrand(brand)">
-          <img [src]="brand.logo + '?v=20261203'" alt="" loading="lazy">
+          <img [src]="brand.logo + '?v=20261203'" alt="" loading="eager" decoding="async">
           <span *ngIf="brand.name !== 'Rainbow'" class="rh-brand-sponsored">Sponsored</span>
         </button>
       </div>
