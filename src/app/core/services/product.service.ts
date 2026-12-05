@@ -1473,6 +1473,28 @@ export class ProductService {
     return names.map(name => ({ name, image: name === 'Flour' ? 'assets/images/home/flour-subcategory.jpg' : products.find(p => p.subCategory === name && p.image)?.image ?? department[2], icon: department[3] ?? 'fa-tags' }));
   }
 
+  spreadProductCategories(products: Product[]): Product[] {
+    const groups = new Map<string, Product[]>();
+    for (const product of products) {
+      const category = (product.subCategory || product.categorySlug).toLowerCase();
+      const group = groups.get(category) ?? [];
+      group.push(product);
+      groups.set(category, group);
+    }
+
+    const ordered: Product[] = [];
+    let previous = '';
+    while (ordered.length < products.length) {
+      const available = [...groups.entries()].filter(([category, group]) => group.length && category !== previous);
+      const choices = available.length ? available : [...groups.entries()].filter(([, group]) => group.length);
+      choices.sort((a, b) => b[1].length - a[1].length);
+      const [category, group] = choices[0];
+      ordered.push(group.shift()!);
+      previous = category;
+    }
+    return ordered;
+  }
+
   getProducts(filter?: ProductFilter): Product[] {
     let result = this.products();
 

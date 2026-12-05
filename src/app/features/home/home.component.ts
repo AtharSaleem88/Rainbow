@@ -56,8 +56,9 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly rainbowFinds = (() => {
     const featuredIds = [24000, 146, 24001, 145, 139, 24002, 24003, 24004, 24005, 143, 147, 24006, 24007, 24008, 24009];
     const rank = new Map(featuredIds.map((id, index) => [id, index]));
-    return this.allProducts.filter(p => p.brand === 'Rainbow')
+    const products = this.allProducts.filter(p => p.brand === 'Rainbow')
       .sort((a, b) => (rank.get(a.id) ?? featuredIds.length) - (rank.get(b.id) ?? featuredIds.length));
+    return this.productService.spreadProductCategories(products);
   })();
 
   readonly monthlyDeal = {

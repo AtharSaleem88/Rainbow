@@ -204,6 +204,9 @@ export class ShopComponent implements OnInit {
       ));
     }
 
+    if (this.brandPage().toLowerCase() === 'rainbow' && this.selectedSort() === 'featured') {
+      products = this.productService.spreadProductCategories(products);
+    }
     this.filteredProducts.set(products);
   }
 
