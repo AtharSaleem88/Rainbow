@@ -27,6 +27,23 @@ export class MonthlyDealsComponent {
   activeMonthlyDealCategory = signal<string>('all');
   monthlyOfferPage = signal(0);
   @ViewChild('monthlyProducts') monthlyProducts?: ElementRef<HTMLElement>;
+  @ViewChild('catalogDialog') catalogDialog?: ElementRef<HTMLDialogElement>;
+  readonly catalogPages = [
+    { file: 'Grocery-1.jpeg', name: 'Grocery, page 1' },
+    { file: 'Grocery-2.jpeg', name: 'Grocery, page 2' },
+    { file: 'frozen.jpeg', name: 'Frozen, page 1' },
+    { file: 'frozen-2.jpeg', name: 'Frozen, page 2' },
+    { file: 'confecctonary.jpeg', name: 'Confectionery' },
+    { file: 'Household-1.jpeg', name: 'Household, page 1' },
+    { file: 'Household-2.jpeg', name: 'Household, page 2' },
+    { file: 'heathbeeauty-1.jpeg', name: 'Health and beauty, page 1' },
+    { file: 'heathbeeauty-2.jpeg', name: 'Health and beauty, page 2' },
+    { file: 'cosmetic-1.jpeg', name: 'Cosmetics' },
+    { file: 'electronics.jpeg', name: 'Electronics' }
+  ];
+
+  openCatalog(): void { this.catalogDialog?.nativeElement.showModal(); }
+  closeCatalog(): void { this.catalogDialog?.nativeElement.close(); }
 
   get monthlyDeals(): Product[] {
     const cat = this.activeMonthlyDealCategory();
@@ -62,11 +79,4 @@ export class MonthlyDealsComponent {
     this.monthlyOfferPage.set(Math.max(0, Math.min(2, page)));
   }
 
-  scrollToMonthlyDeals(event: MouseEvent): void {
-    event.preventDefault();
-    const target = document.getElementById('rh-monthly-deal-list-title');
-    if (!target) return;
-    const behavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-    target.scrollIntoView({ behavior, block: 'start' });
-  }
 }

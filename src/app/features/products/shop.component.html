@@ -71,7 +71,7 @@
           </div>
         </div>
         <!-- Products Grid -->
-        <div class="rh-shop-products" [class.rh-brand-products]="!!brandPage()" [class.rh-shop-products-list]="viewMode() === 'list'" *ngIf="filteredProducts().length; else emptyResults">
+        <div class="rh-shop-products" [class.rh-flour-products]="selectedSubCategory() === 'Flour' && !selectedSubSubCategory()" [class.rh-brand-products]="!!brandPage()" [class.rh-shop-products-list]="viewMode() === 'list'" *ngIf="filteredProducts().length; else emptyResults">
           <app-product-card
             *ngFor="let product of filteredProducts()"
             [product]="product"

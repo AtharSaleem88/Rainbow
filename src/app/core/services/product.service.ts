@@ -53,9 +53,9 @@ const flourArticles: Array<[string, string, string, string, number]> = [
 const flourImageBarcodes = new Set(['094000111255', '111068', '111070', '9000000000704', '03004809083', '8699073300203', '2000008099028', '2000019541028', '2000017631035', '0745178766654', '094000111262', '8964002958498', '124045', '124046']);
 ['1174121315226', '1174121316223', '1174121314168', '1174121314113', '644925484295', '840162323070', '840162323162', '3111111501359', '3111111501304', '3111111502790', '8964000717752', '8964000717387', '8964000717554', '2000019540014', '8966000040335', '8966000040342', '8964002958702', '8967815245122', '1853779987121', '0710497381703', '6990733002041', '8699076600201', '1174121314205', '1174121314182'].forEach(barcode => flourImageBarcodes.add(barcode));
 const flourProducts: Product[] = flourArticles.map(([barcode, subSubCategory, title, brand, price], index) => ({
-  id: 20000 + index, barcode, title, brand, category: 'Groceries', categorySlug: 'grocery', subCategory: 'Flour', subSubCategory,
+  id: 20000 + index, barcode, title, brand, category: 'Groceries', categorySlug: 'grocery', subCategory: 'Flour', subSubCategory, isAd: true,
   price, rating: 0, reviewCount: 0, image: flourImageBarcodes.has(barcode) ? `assets/images/flour-products/${barcode}.png` : '', inStock: true, additionalInfo: { Barcode: barcode }
-})).filter(product => !!product.image);
+})).filter(product => !!product.image && !/\bkis{1,2}an\b/i.test(product.brand));
 
 const cocaColaArticles: Array<[string, string, string, number]> = [
   ['5449000133328', 'FD-011432', 'COCA COLA ZERO SUGAR 1LTR', 119],
@@ -189,8 +189,7 @@ const rainbowVarietyArticles: Array<[string, string, string, string, string, num
   ['Rainbow Dal Masoor Red Bareek Premium', 'Groceries', 'grocery', 'Pulses', '1 kg', 509, 'assets/images/rainbow_finds/Masoor dal.png'],
   ['Rainbow Kainat Rice Steam 1121', 'Groceries', 'grocery', 'Rice', '1 kg', 375, 'assets/images/rainbow_finds/kainat chawal.png'],
   ['Rainbow Desi Ghee', 'Groceries', 'grocery', 'Oil & Ghee', '1 kg', 2450, 'assets/images/rainbow_finds/Rainbow Desi Ghee 1kg.png'],
-  ['Rainbow Choco Rings 150 g', 'Breakfast & Instant Food', 'breakfast-instant-food', 'Cereals & Breakfast', '150 g', 290, 'assets/images/rainbow_finds/choco ring.png'],
-  ['Rainbow Detergent Powder Economy', 'Household', 'household', 'Detergent', '1 kg', 235, '']
+  ['Rainbow Choco Rings 150 g', 'Breakfast & Instant Food', 'breakfast-instant-food', 'Cereals & Breakfast', '150 g', 290, 'assets/images/rainbow_finds/choco ring.png']
 ];
 const rainbowVarietyProducts: Product[] = rainbowVarietyArticles.map(([title, category, categorySlug, subCategory, size, price, image], index) => ({
   id: 24000 + index, title, category, categorySlug, subCategory, brand: 'Rainbow', price, image,
@@ -425,24 +424,6 @@ export class ProductService {
       reviewCount: 28,
       image: 'assets/images/Classic_ecom/cheas.jpg',
       description: 'Rich and creamy processed cheddar cheese slices.',
-      inStock: true
-    },
-    {
-      id: 808,
-      title: 'Green Tea Pack',
-      subtitle: '50 bags',
-      subCategory: 'Tea',
-      category: 'Tea & Coffee',
-      categorySlug: 'tea-coffee-milk-drinks',
-      brand: 'Tapal',
-      price: 380,
-      oldPrice: 450,
-      discountPercent: 15,
-      badge: '15% OFF',
-      rating: 4.8,
-      reviewCount: 37,
-      image: 'assets/images/Head/grocery.png',
-      description: 'Pure green tea bags rich in antioxidants.',
       inStock: true
     },
     {
@@ -1448,7 +1429,7 @@ export class ProductService {
       inStock: true
     }
     , ...flourProducts, ...cocaColaCatalogProducts, ...promotionalProducts, ...farmProducts, ...rainbowVarietyProducts
-  ]);
+  ].filter(product => product.categorySlug !== 'personal-care'));
 
   // Sales data is not available in this demo; review counts identify featured products.
   private readonly demoTopSellingIds = new Set([...this.products()]

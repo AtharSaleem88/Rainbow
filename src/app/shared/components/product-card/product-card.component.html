@@ -2,7 +2,10 @@
   <div class="rh-shared-card-top">
     <span *ngIf="!product.inStock" class="rh-shared-stock-tag">Out of stock</span>
     <button *ngIf="product.inStock || (allowRemovingUnavailableFavorite && favorite())" type="button" class="rh-shared-favorite" [class.active]="favorite()" [attr.aria-pressed]="favorite()" [attr.aria-label]="(favorite() ? 'Remove ' : 'Add ') + product.title + ' from favorites'" (click)="toggleFavorite($event)"><i class="fal fa-heart" aria-hidden="true"></i></button>
-    <ng-container *ngIf="product.inStock"><span *ngIf="topSelling" class="rh-shared-discount-badge rh-top-selling-badge">Top Selling</span><span *ngIf="!topSelling && displayDiscountPercent as discount" class="rh-shared-discount-badge">{{ discount }}% OFF</span></ng-container>
+    <div class="rh-card-badges">
+      <span *ngIf="product.isAd" class="rh-product-ad-label" aria-label="Advertisement">Ad</span>
+      <ng-container *ngIf="product.inStock"><span *ngIf="topSelling" class="rh-shared-discount-badge rh-top-selling-badge">Top Selling</span><span *ngIf="!topSelling && displayDiscountPercent as discount" class="rh-shared-discount-badge">{{ discount }}% OFF</span></ng-container>
+    </div>
   </div>
 
   <a [routerLink]="['/products', product.id]" class="rh-shared-product-image" [style.--product-image]="product.image ? 'url(&quot;' + product.image + '&quot;)' : 'none'" [attr.aria-label]="'View ' + product.title">

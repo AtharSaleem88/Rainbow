@@ -37,7 +37,7 @@ test('Groceries is available alongside the requested departments', () => {
   for (const section of sections) assert.ok(fs.existsSync(path.join(__dirname, '..', section.image)), section.image);
 });
 
-test('Cosmetics retains personal care product filtering', () => {
+test('Cosmetics products are removed from the storefront', () => {
   const service = setup();
   assert.ok(service.getCategories().some(category => category.slug === 'cosmetics'));
   const sections = service.getPersonalCareSections();
@@ -45,9 +45,9 @@ test('Cosmetics retains personal care product filtering', () => {
   assert.equal(new Set(sections.map(section => section.name)).size, sections.length);
   for (const section of sections) assert.ok(fs.existsSync(path.join(__dirname, '..', section.image)), section.image);
   const facial = service.getProducts({ category: 'personal-care', subCategory: 'Facial Care' });
-  assert.ok(facial.length);
-  assert.ok(facial.every(product => ['Face Cleansers', 'Face Creams', 'Serums & Treatments'].includes(product.subCategory)));
-  assert.equal(service.getProducts({ category: 'cosmetics', subCategory: 'Facial Care' }).length, facial.length);
+  assert.equal(facial.length, 0);
+  assert.equal(service.getProducts({ category: 'cosmetics' }).length, 0);
+  assert.equal(service.getProducts().filter(product => product.categorySlug === 'personal-care').length, 0);
   assert.equal(service.getProducts({ category: 'personal-care', subCategory: 'Makeup' }).length, 0);
 });
 
@@ -73,17 +73,17 @@ test('grocery section selections return only matching products and retain normal
 test('flour catalog retains supplied barcodes, groups, and prices', () => {
   const service = setup();
   const flour = service.getProducts({ category: 'groceries', subCategory: 'Flour' });
-  assert.equal(flour.length, 38);
+  assert.equal(flour.length, 35);
   assert.equal(new Set(flour.map(product => product.subSubCategory)).size, 14);
-  assert.equal(new Set(flour.map(product => product.barcode)).size, 38);
+  assert.equal(new Set(flour.map(product => product.barcode)).size, 35);
   assert.ok(flour.every(product => product.price > 0 && product.priceAvailable !== false));
-  assert.equal(flour.filter(product => product.image).length, 38);
+  assert.equal(flour.filter(product => product.image).length, 35);
   assert.ok(flour.filter(product => product.image).every(product => fs.existsSync(path.join(__dirname, '..', product.image))));
   assert.equal(flour.find(product => product.barcode === '644925484295').price, 2995);
   assert.equal(flour.find(product => product.barcode === '124046').price, 1275);
-  assert.ok(flour.some(product => product.barcode === '03004809083'));
-  assert.equal(service.getProducts({ category: 'groceries', subCategory: 'Flour', minPrice: 1 }).length, 38);
-  assert.equal(service.getProducts({ category: 'grocery', subCategory: 'Flour' }).length, 38);
+  assert.ok(flour.every(product => !/\bkis{1,2}an\b/i.test(product.brand)));
+  assert.equal(service.getProducts({ category: 'groceries', subCategory: 'Flour', minPrice: 1 }).length, 35);
+  assert.equal(service.getProducts({ category: 'grocery', subCategory: 'Flour' }).length, 35);
 });
 
 test('Coca-Cola catalog retains supplied barcodes, SAP codes, and prices', () => {
@@ -141,7 +141,7 @@ test('demo top-selling badges identify a limited set of in-stock popular product
 
 test('sponsored brand links have products in the demo catalog', () => {
   const service = setup();
-  for (const brand of ['Coca-Cola', 'Garnier', 'Shan', 'Guard']) {
+  for (const brand of ['Coca-Cola', 'Shan', 'Guard']) {
     assert.ok(service.getProducts({ brand }).length > 0, `${brand} should have products`);
   }
 });

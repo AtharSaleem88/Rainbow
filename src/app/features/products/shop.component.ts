@@ -1,4 +1,4 @@
-import { Component, inject, signal, computed, OnInit } from '@angular/core';
+import { Component, inject, signal, computed, OnInit, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ProductService } from '../../core/services/product.service';
@@ -204,10 +204,28 @@ export class ShopComponent implements OnInit {
       ));
     }
 
+    if (this.selectedSubCategory() === 'Flour' && !this.selectedSubSubCategory() && this.selectedSort() === 'featured') {
+      const featured = products.filter(product => /^(sunridge|punjab atta)$/i.test(product.brand));
+      const remaining = products.filter(product => !/^(sunridge|punjab atta)$/i.test(product.brand));
+      const punjab = featured.filter(product => /^punjab atta$/i.test(product.brand));
+      const sunridge = featured.filter(product => /^sunridge$/i.test(product.brand));
+      const columns = window.innerWidth < 768 ? 2 : window.innerWidth < 992 ? 3 : window.innerWidth < 1200 ? 4 : 5;
+      const alternating: Product[] = [];
+      while (punjab.length || sunridge.length) {
+        if (punjab.length) alternating.push(punjab.shift()!);
+        if (sunridge.length) alternating.push(sunridge.shift()!);
+      }
+      remaining.splice(Math.min(columns, remaining.length), 0, ...alternating);
+      products = remaining;
+    }
     if (this.brandPage().toLowerCase() === 'rainbow' && this.selectedSort() === 'featured') {
       products = this.productService.spreadProductCategories(products);
     }
     this.filteredProducts.set(products);
+  }
+
+  @HostListener('window:resize') onWindowResize(): void {
+    if (this.selectedSubCategory() === 'Flour' && this.selectedSort() === 'featured') this.applyFilters();
   }
 
   onCategorySelect(catSlug: string) {

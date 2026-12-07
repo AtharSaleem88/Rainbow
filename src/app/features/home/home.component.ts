@@ -54,7 +54,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly farmProducts = this.allProducts.filter(p => p.freshFromFarm || ['ultra-fresh', 'organic-veggies'].includes(p.categorySlug)).sort((a, b) => Number(!!b.freshFromFarm) - Number(!!a.freshFromFarm));
   readonly priceDropProducts = this.allProducts.filter(p => p.offerSection !== 'monthly' && p.oldPrice && p.oldPrice > p.price).sort((a, b) => Number(b.offerSection === 'price-drop') - Number(a.offerSection === 'price-drop'));
   readonly rainbowFinds = (() => {
-    const featuredIds = [24000, 146, 24001, 145, 139, 24002, 24003, 24004, 24005, 143, 147, 24006, 24007, 24008, 24009];
+    const featuredIds = [24000, 146, 24001, 145, 139, 24002, 24003, 24004, 24005, 143, 147, 24006, 24007, 24008];
     const rank = new Map(featuredIds.map((id, index) => [id, index]));
     const products = this.allProducts.filter(p => p.brand === 'Rainbow')
       .sort((a, b) => (rank.get(a.id) ?? featuredIds.length) - (rank.get(b.id) ?? featuredIds.length));

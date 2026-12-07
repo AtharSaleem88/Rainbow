@@ -1,11 +1,21 @@
 <section class="rh-monthly-deals" aria-label="Monthly deals">
   <div class="container maxw_1460">
-    <a href="#rh-monthly-deal-list-title" class="rh-winter-deals-banner" (click)="scrollToMonthlyDeals($event)" aria-label="Explore Winter Value Fest monthly deals">
+    <button type="button" class="rh-winter-deals-banner" (click)="openCatalog()" aria-label="Open Winter Value Fest catalog">
       <picture>
         <source media="(max-width: 767px)" srcset="assets/images/home/winter-deals-mobile.jpg">
         <img src="assets/images/home/winter-deals-web.jpg" alt="Winter Value Fest, valid until 10 December 2026. Explore monthly deals." loading="lazy">
       </picture>
-    </a>
+    </button>
+
+    <dialog #catalogDialog class="rh-catalog-dialog" aria-labelledby="rh-catalog-title">
+      <div class="rh-catalog-header">
+        <div><h2 id="rh-catalog-title">Winter Value Fest</h2><p>Monthly deals catalog</p></div>
+        <button type="button" class="rh-catalog-close" (click)="closeCatalog()" aria-label="Close catalog">&times;</button>
+      </div>
+      <div class="rh-catalog-pages" aria-label="Catalog pages">
+        <img *ngFor="let page of catalogPages; let i = index" [src]="'assets/images/monthly-catalog/' + page.file" [alt]="page.name + ' catalog page'" [attr.loading]="i === 0 ? 'eager' : 'lazy'" width="1080" height="1350">
+      </div>
+    </dialog>
 
     <div class="rh-monthly-deal-content">
       <div class="rh-monthly-subheading">

@@ -5,6 +5,20 @@
   container-type: inline-size;
 }
 
+.rh-card-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; margin-left: auto; }
+
+.rh-product-ad-label {
+  display: inline-block;
+  width: fit-content;
+  padding: 2px 7px;
+  border-radius: 5px;
+  color: #526581;
+  background: #edf2f8;
+  font-size: .65rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 @media (max-width: 767px) {
   .rh-shared-variant-select > .rh-variant-select-trigger { display: none; }
   .rh-compact-mobile .rh-shared-card-top { padding: 6px 6px 0; }

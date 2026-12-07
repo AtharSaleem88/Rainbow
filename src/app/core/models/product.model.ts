@@ -9,6 +9,7 @@ export interface Product {
   barcode?: string;
   sapCode?: string;
   priceAvailable?: boolean;
+  isAd?: boolean;
   offerSection?: 'price-drop' | 'monthly';
   freshFromFarm?: boolean;
   brand: string;
