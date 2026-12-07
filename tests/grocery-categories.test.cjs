@@ -59,6 +59,16 @@ test('Grocery includes existing pantry, fresh and dairy products without duplica
   assert.equal(new Set(products.map(product => product.id)).size, products.length);
 });
 
+test('grocery subcategories combine matching labels and their products', () => {
+  const service = setup();
+  const sections = service.getDepartmentSections('groceries').map(section => section.name);
+  for (const duplicate of ['Rice', 'Spread', 'Cereals', 'Packed Spices', 'Olive Oil', 'Oil & Ghee']) assert.ok(!sections.includes(duplicate));
+  for (const [section, names] of [['Rice & Grains', ['Rice', 'Rice & Grains']], ['Spreads', ['Spread', 'Spreads']], ['Cooking Oil', ['Cooking Oil', 'Olive Oil', 'Oil & Ghee']]]) {
+    const products = service.getProducts({ category: 'groceries', subCategory: section });
+    for (const name of names) assert.ok(products.some(product => product.subCategory === name), `${section} includes ${name}`);
+  }
+});
+
 test('grocery section selections return only matching products and retain normal filters', () => {
   const service = setup();
   const rice = service.getProducts({ category: 'grocery', subCategory: 'Atta, Rice & Dal' });

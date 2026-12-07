@@ -235,6 +235,18 @@ const departmentSources: Record<string, string[]> = {
   'health-beauty': ['pharma-wellness'], 'home-essentials': ['home-office']
 };
 
+function grocerySubcategoryName(name: string): string {
+  const normalized = name.trim().toLowerCase().replace(/\s+/g, ' ');
+  const aliases: Record<string, string> = {
+    'rice': 'Rice & Grains', 'rice & grains': 'Rice & Grains',
+    'spread': 'Spreads', 'spreads': 'Spreads',
+    'cereals': 'Cereals & Breakfast', 'cereals & breakfast': 'Cereals & Breakfast',
+    'packed spices': 'Masala & Spices', 'masala & spices': 'Masala & Spices',
+    'olive oil': 'Cooking Oil', 'oil & ghee': 'Cooking Oil', 'cooking oil': 'Cooking Oil'
+  };
+  return aliases[normalized] ?? name.trim();
+}
+
 const departments: Array<[string, string, string?, string?]> = [
   ['Baby Products', 'baby-products', 'assets/images/home/baby-care-products.png'],
   ['Bakery', 'bakery', 'assets/images/home/bakery-biscuits.png'],
@@ -1450,8 +1462,14 @@ export class ProductService {
     const department = departments.find(item => item[1] === slug);
     if (!department) return [];
     const products = this.getProducts({ category: slug });
-    const names = [...new Set([...(demoDepartmentSections[slug] ?? []), ...products.map(p => p.subCategory).filter((name): name is string => !!name)])];
-    return names.map(name => ({ name, image: name === 'Flour' ? 'assets/images/home/flour-subcategory.jpg' : products.find(p => p.subCategory === name && p.image)?.image ?? department[2], icon: department[3] ?? 'fa-tags' }));
+    const rawNames = [...(demoDepartmentSections[slug] ?? []), ...products.map(p => p.subCategory).filter((name): name is string => !!name)];
+    const names = [...new Map(rawNames.map(name => slug === 'groceries' ? grocerySubcategoryName(name) : name.trim()).map(name => [name.toLowerCase(), name])).values()];
+    const groceryImages: Record<string, string> = {
+      'Flour': 'flour', 'Coffee': 'coffee', 'Pulses': 'pulses', 'Masala & Spices': 'spices',
+      'Cooking Oil': 'cooking-oil', 'Spreads': 'spreads', 'Rice': 'rice', 'Rice & Grains': 'rice', 'Tea': 'tea',
+      'Cereals & Breakfast': 'cereals', 'Sugar & Sweeteners': 'sugar', 'Sauces': 'sauces', 'Dry Fruit': 'dry-fruit', 'Pasta': 'pasta'
+    };
+    return names.map(name => ({ name, image: slug === 'groceries' && groceryImages[name] ? `assets/images/grocery-subcategories/${groceryImages[name]}.png` : products.find(p => p.subCategory === name && p.image)?.image ?? department[2], icon: department[3] ?? 'fa-tags' }));
   }
 
   spreadProductCategories(products: Product[]): Product[] {
@@ -1511,7 +1529,9 @@ export class ProductService {
       }
     }
     if (filter.subCategory && !grocerySectionApplied) {
-      result = result.filter(p => p.subCategory === filter.subCategory);
+      result = result.filter(p => filter.category === 'groceries'
+        ? !!p.subCategory && grocerySubcategoryName(p.subCategory).toLowerCase() === grocerySubcategoryName(filter.subCategory!).toLowerCase()
+        : p.subCategory === filter.subCategory);
     }
     if (filter.brand) {
       result = result.filter(p => p.brand.toLowerCase() === filter.brand?.toLowerCase());
