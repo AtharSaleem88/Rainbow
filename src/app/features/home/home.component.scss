@@ -2,6 +2,11 @@
   display: block;
 }
 
+.rh-delivery-banner { margin-top: 12px; padding: 12px 0; }
+.rh-delivery-banner-frame { overflow: hidden; border-radius: 24px; }
+.rh-delivery-banner img { display: block; width: 100.6%; max-width: none; height: auto; margin-left: -.3%; }
+@media (max-width: 767px) { .rh-delivery-banner { margin-top: 8px; padding: 8px 0; } .rh-delivery-banner-frame { border-radius: 16px; } }
+
 :host app-category-grid,
 :host app-monthly-deals,
 :host app-category-spotlights,
