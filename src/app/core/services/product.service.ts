@@ -170,7 +170,8 @@ const farmImages: Record<string, string> = {
 
 const farmProducts: Product[] = farmArticles.map(([title, subCategory, price], index) => ({
   id: 23000 + index, title, subCategory, category: 'Fresh Produce', categorySlug: subCategory === 'Chicken' ? 'chicken-meat-fish' : 'ultra-fresh',
-  brand: 'Unbranded', price, rating: 0, reviewCount: 0, image: farmImages[title] ?? '', inStock: true, freshFromFarm: subCategory !== 'Chicken',
+  // Demonstrate the existing alternate-selection flow on one fresh produce item.
+  brand: 'Unbranded', price, rating: 0, reviewCount: 0, image: farmImages[title] ?? '', inStock: title !== 'Fresh Eggplant Round / Gol Baingan', freshFromFarm: subCategory !== 'Chicken',
   variants: subCategory === 'Chicken' ? undefined : [
     { id: '1kg', label: '1 kg', price },
     { id: '250g', label: '250 g', price: Math.round(price * .25 * 100) / 100 },
