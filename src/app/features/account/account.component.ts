@@ -72,23 +72,19 @@ export class AccountComponent implements OnInit, OnDestroy {
   }
   @HostListener('document:keydown.escape')
   closeAccountMenuOnEscape(): void {
+    if (this.isAddFundsModalOpen()) this.closeAddFundsModal();
     if (!this.accountMenuOpen()) return;
     this.closeAccountMenu();
   }
   readonly activeSectionLabel = computed(() => ({
-    orders: 'Orders & Returns', returns: 'Orders & Returns', wishlist: 'Wishlist & Buy Again',
+    orders: 'Orders & Returns', returns: 'Orders & Returns', wishlist: 'Wishlist',
     wallet: 'Wallet & Loyalty', loyalty: 'Wallet & Loyalty', addresses: 'Addresses',
     cards: 'Payment Methods', settings: 'Profile & Settings'
   })[this.activeTab()]);
-  readonly shoppingView = signal<'wishlist' | 'buy-again'>('wishlist');
   readonly shoppingFilter = signal<'all' | 'in-stock' | 'discounted'>('all');
   readonly wishlistProducts = computed(() => this.productService.getProducts().filter(product => this.wishlistService.has(product.id)));
-  readonly buyAgainProducts = computed(() => {
-    const titles = this.authService.orders().flatMap(order => order.items.map(item => item.title.trim().toLowerCase()));
-    return this.productService.getProducts().filter(product => titles.some(title => product.title.toLowerCase() === title || product.title.toLowerCase().includes(title)));
-  });
   readonly shoppingProducts = computed(() => {
-    const products = this.shoppingView() === 'wishlist' ? this.wishlistProducts() : this.buyAgainProducts();
+    const products = this.wishlistProducts();
     if (this.shoppingFilter() === 'in-stock') return products.filter(product => product.inStock);
     if (this.shoppingFilter() === 'discounted') return products.filter(product => !!product.oldPrice && product.oldPrice > product.price);
     return products;
@@ -104,20 +100,16 @@ export class AccountComponent implements OnInit, OnDestroy {
   readonly activeOrdersCount = computed(() => this.authService.orders().filter(o => o.status === 'In Transit' || o.status === 'Processing').length);
   readonly activeOrders = computed(() => this.authService.orders().filter(o => o.status === 'In Transit' || o.status === 'Processing'));
   readonly liveActiveOrder = computed(() => this.authService.orders().find(o => o.status === 'In Transit' || o.status === 'Processing') ?? null);
-  readonly orderStatusOptions = computed(() => ['All', 'In Transit', 'Delivered', 'Cancelled']);
+  readonly orderStatusOptions = computed(() => ['All', 'Delivered', 'Cancelled']);
   readonly orderStatusFilter = signal<'All' | 'In Transit' | 'Processing' | 'Delivered' | 'Cancelled'>('All');
   readonly orderSearch = signal('');
-  readonly recentDeliveredOrder = computed(() => {
-    const delivered = this.authService.orders().filter(order => order.status === 'Delivered');
-    return delivered.find(o => o.id === 'RH-98234') || delivered[0];
-  });
   readonly filteredOrders = computed(() => {
     const status = this.orderStatusFilter();
     const query = this.orderSearch().trim().toLowerCase();
     return this.authService.orders().filter(order => {
       const matchesStatus = status === 'All' || order.status === status;
       const searchableText = `${order.id} ${order.date} ${order.status} ${order.items.map(item => item.title).join(' ')}`.toLowerCase();
-      return matchesStatus && (!query || searchableText.includes(query));
+      return (order.status === 'Delivered' || order.status === 'Cancelled') && matchesStatus && (!query || searchableText.includes(query));
     });
   });
 
@@ -293,7 +285,7 @@ export class AccountComponent implements OnInit, OnDestroy {
     this.seoService.setPageTitle('My Account');
     this.seoService.setMetaDescription('Manage your Rainbow account, orders, addresses, loyalty points and wallet.');
     this.routeSubscription = this.route.queryParamMap.subscribe(params => {
-      if (params.get('tab') === 'wishlist') { this.shoppingView.set('wishlist'); this.activeTab.set('wishlist'); }
+      if (params.get('tab') === 'wishlist') { this.activeTab.set('wishlist'); }
     });
   }
 
@@ -408,15 +400,15 @@ export class AccountComponent implements OnInit, OnDestroy {
   }
 
   onTopUpWallet() {
-    if (this.topUpAmount() > 0) {
+    if (Number.isFinite(this.topUpAmount()) && this.topUpAmount() >= 100) {
       const added = this.topUpAmount();
       this.authService.topUpWallet(added);
       this.recentActivities.update(acts => [
         {
           id: 'act-' + Date.now(),
           type: 'wallet' as const,
-          title: `Top Up via ${this.selectedTopUpMethod().toUpperCase()}`,
-          subtitle: `Just now · Added funds`,
+          title: `Demo top up · ${this.selectedTopUpMethod().toUpperCase()}`,
+          subtitle: `Just now · Demo funds added`,
           amountText: `+ Rs. ${added}`,
           isPositive: true,
           categoryLabel: 'Wallet' as const,
@@ -425,12 +417,13 @@ export class AccountComponent implements OnInit, OnDestroy {
         },
         ...acts
       ]);
-      void this.alerts.show({ title: 'Wallet topped up', message: `Rs. ${added} was added to your Rainbow Wallet.`, kind: 'success' });
       this.closeAddFundsModal();
+      void this.alerts.show({ title: 'Demo balance updated', message: `Rs. ${added} was added to your demo wallet. No payment was charged.`, kind: 'success' });
     }
   }
 
   openReturnModal(order: UserOrder) {
+    if (order.status !== 'Delivered' || this.orderView() !== 'past') return;
     this.returnForm = {
       orderId: order.id,
       orderDate: order.date,
@@ -548,6 +541,7 @@ export class AccountComponent implements OnInit, OnDestroy {
   }
 
   submitReturnRequest(data: { orderId: string; items: Array<UserOrder['items'][number] & { reason: string; evidenceImage?: string }> }) {
+    if (!this.authService.orders().some(order => order.id === data.orderId && order.status === 'Delivered')) return;
     this.authService.requestReturn(data.orderId, data.items.map(item => ({
       itemTitle: item.title,
       reason: item.reason,

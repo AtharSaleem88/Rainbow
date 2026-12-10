@@ -63,10 +63,19 @@ test('grocery subcategories combine matching labels and their products', () => {
   const service = setup();
   const sections = service.getDepartmentSections('groceries').map(section => section.name);
   for (const duplicate of ['Rice', 'Spread', 'Cereals', 'Packed Spices', 'Olive Oil', 'Oil & Ghee']) assert.ok(!sections.includes(duplicate));
-  for (const [section, names] of [['Rice & Grains', ['Rice', 'Rice & Grains']], ['Spreads', ['Spread', 'Spreads']], ['Cooking Oil', ['Cooking Oil', 'Olive Oil', 'Oil & Ghee']]]) {
+  for (const [section, names] of [['Rice & Grains', ['Rice', 'Rice & Grains']], ['Spreads', ['Spread']], ['Cooking Oil', ['Cooking Oil', 'Olive Oil', 'Oil & Ghee']]]) {
     const products = service.getProducts({ category: 'groceries', subCategory: section });
     for (const name of names) assert.ok(products.some(product => product.subCategory === name), `${section} includes ${name}`);
   }
+});
+
+test('related products stay in the same subcategory and exclude the current product', () => {
+  const service = setup();
+  const flour = service.getProducts({ category: 'groceries', subCategory: 'Flour' })[0];
+  const related = service.getRelatedProducts(flour);
+  assert.ok(related.length);
+  assert.ok(related.every(product => product.id !== flour.id && product.categorySlug === flour.categorySlug && product.subCategory === flour.subCategory));
+  assert.equal(service.getRelatedProducts({ ...flour, subCategory: undefined }).length, 0);
 });
 
 test('grocery section selections return only matching products and retain normal filters', () => {

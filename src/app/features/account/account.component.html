@@ -18,7 +18,7 @@
 
           <button type="button" [class.is-active]="activeTab() === 'wishlist'" (click)="setActiveTab('wishlist')">
             <i class="fal fa-heart" aria-hidden="true"></i>
-            <span>Wishlist &amp; Buy Again</span>
+            <span>Wishlist</span>
             <span class="badge badge-dark">{{ wishlistProducts().length }}</span>
           </button>
 
@@ -86,21 +86,11 @@
             Returns &amp; Refunds
           </button>
         </nav>
-        <!-- SUB-TABS: WISHLIST & BUY AGAIN -->
-        <nav *ngIf="activeTab() === 'wishlist'" class="rainbow-account-order-tabs" aria-label="Wishlist and past purchases">
-          <button type="button" [class.is-active]="shoppingView() === 'buy-again'" (click)="shoppingView.set('buy-again'); shoppingFilter.set('all')">
-            Buy Again ({{ buyAgainProducts().length }})
-          </button>
-          <button type="button" [class.is-active]="shoppingView() === 'wishlist'" (click)="shoppingView.set('wishlist'); shoppingFilter.set('all')">
-            Saved Wishlist ({{ wishlistProducts().length }})
-          </button>
-        </nav>
-
         <section *ngIf="activeTab() === 'wishlist'" class="rainbow-tab-content rainbow-wishlist-view" aria-label="Saved products">
           <div class="wishlist-toolbar">
             <div class="wishlist-filter-pills" role="group" aria-label="Filter products">
               <button type="button" [class.is-active]="shoppingFilter() === 'all'" (click)="shoppingFilter.set('all')">
-                All ({{ (shoppingView() === 'wishlist' ? wishlistProducts() : buyAgainProducts()).length }})
+                All ({{ wishlistProducts().length }})
               </button>
               <button type="button" [class.is-active]="shoppingFilter() === 'in-stock'" (click)="shoppingFilter.set('in-stock')">
                 In Stock
@@ -121,8 +111,8 @@
           <ng-template #noShoppingProducts>
             <div class="rainbow-account-empty">
               <i class="fal fa-heart" aria-hidden="true"></i>
-              <h3>{{ shoppingView() === 'wishlist' ? 'Your wishlist is empty' : 'No matching products yet' }}</h3>
-              <p>{{ shoppingView() === 'wishlist' ? 'Use the heart on a product to save it here.' : 'Available products from your orders will appear here.' }}</p>
+              <h3>Your wishlist is empty</h3>
+              <p>Use the heart on a product to save it here.</p>
               <a routerLink="/shop" class="rainbow-btn-primary">Browse products</a>
             </div>
           </ng-template>
@@ -220,28 +210,6 @@
               </div>
             </article>
 
-            <!-- Past Order Card (Displayed below on the same tab - Matches Screenshot Exactly) -->
-            <article class="sleek-order-card" *ngIf="recentDeliveredOrder() as recent">
-              <header class="sleek-order-header">
-                <div class="sleek-order-meta">
-                  <h3 class="sleek-order-id">Past Order #{{ recent.id }}</h3>
-                  <span class="sleek-status-pill status-delivered">Delivered</span>
-                </div>
-                <span class="sleek-order-date">Delivered on {{ recent.date }}</span>
-              </header>
-
-              <ng-container [ngTemplateOutlet]="accountOrderItems" [ngTemplateOutletContext]="{ order: recent }"></ng-container>
-              <ng-container [ngTemplateOutlet]="accountOrderTotals" [ngTemplateOutletContext]="{ order: recent }"></ng-container>
-
-              <footer class="sleek-order-footer">
-                <div class="sleek-order-actions">
-                  <button *ngIf="recent.status === 'Delivered'" type="button" class="btn-sleek-refund" (click)="openReturnModal(recent)"><i class="fal fa-exchange-alt" aria-hidden="true"></i> Refund</button>
-                  <button type="button" class="btn-sleek-review" (click)="openReviewModal(recent)"><i class="fal fa-star" aria-hidden="true"></i> {{ authService.getOrderReview(recent.id) ? 'View Review' : 'Review' }}</button>
-                  <button type="button" class="btn-sleek-invoice" (click)="downloadInvoice(recent)">Download Invoice</button>
-                  <button type="button" class="btn-sleek-reorder" (click)="reorder(recent)">Reorder</button>
-                </div>
-              </footer>
-            </article>
           </div>
 
           <!-- 2. PAST ORDERS TAB VIEW (Matches Reference Screenshot Exactly) -->
@@ -481,14 +449,15 @@
 
           <!-- Top-Up Modal (Add Funds) -->
           <div *ngIf="isAddFundsModalOpen()" class="rainbow-dialog-backdrop" (click)="closeAddFundsModal()">
-            <div class="rainbow-password-dialog add-funds-dialog" (click)="$event.stopPropagation()">
+            <div class="rainbow-password-dialog add-funds-dialog" role="dialog" aria-modal="true" aria-labelledby="wallet-topup-title" (click)="$event.stopPropagation()">
               <div class="rh-schedule-header">
                 <div class="rh-schedule-header-icon"><i class="fal fa-wallet"></i></div>
-                <h2>Top Up Rainbow Wallet</h2>
-                <button type="button" class="rh-schedule-close" (click)="closeAddFundsModal()"><i class="fal fa-times"></i></button>
+                <div class="rh-topup-heading"><h2 id="wallet-topup-title">Top Up Rainbow Wallet</h2></div>
+                <button type="button" class="rh-schedule-close" (click)="closeAddFundsModal()" aria-label="Close top up"><i class="fal fa-times"></i></button>
               </div>
               <div class="rainbow-password-form">
-                <p class="text-muted small mb-3">Select or enter an amount to add instant funds to your wallet</p>
+                <div class="rh-topup-current"><span>Current balance</span><strong>Rs. {{ authService.walletBalance() | number:'1.0-0' }}</strong></div>
+                <label class="rh-topup-label">Choose an amount</label>
                 <div class="rainbow-topup-amounts mb-3">
                   <button type="button" [class.is-selected]="topUpAmount() === 500" (click)="topUpAmount.set(500)">Rs. 500</button>
                   <button type="button" [class.is-selected]="topUpAmount() === 1000" (click)="topUpAmount.set(1000)">Rs. 1,000</button>
@@ -496,13 +465,14 @@
                   <button type="button" [class.is-selected]="topUpAmount() === 5000" (click)="topUpAmount.set(5000)">Rs. 5,000</button>
                 </div>
                 <div class="rainbow-form-field mb-3">
-                  <label class="small fw-semibold text-secondary mb-1">Custom Top-up Amount (Rs.)</label>
+                  <label for="wallet-topup-amount" class="rh-topup-label">Custom amount (Rs.)</label>
                   <div class="rainbow-input-wrap">
                     <i class="fal fa-money-bill-wave"></i>
-                    <input type="number" min="100" [ngModel]="topUpAmount()" (ngModelChange)="topUpAmount.set(+$event)">
+                    <input id="wallet-topup-amount" type="number" min="100" step="1" inputmode="numeric" [ngModel]="topUpAmount()" (ngModelChange)="topUpAmount.set(+$event)">
                   </div>
                 </div>
-                <label class="small fw-semibold text-secondary mb-2 d-block">Select Payment Source</label>
+                <p *ngIf="topUpAmount() < 100 || !topUpAmount()" class="rh-topup-error">Enter an amount of at least Rs. 100.</p>
+                <label class="rh-topup-label">Select payment method</label>
                 <div class="rainbow-topup-methods mb-4">
                   <button type="button" [class.is-selected]="selectedTopUpMethod() === 'jazzcash'" (click)="selectedTopUpMethod.set('jazzcash')">
                     <img src="assets/images/payments/jazzcash.png" alt=""> JazzCash
@@ -514,8 +484,9 @@
                     <img src="assets/images/payments/visa.jpg" alt=""> Card
                   </button>
                 </div>
-                <button type="button" class="rainbow-btn-primary w-100" (click)="onTopUpWallet()">
-                  Top Up Rs. {{ topUpAmount() | number:'1.0-0' }} Now
+                <p class="rh-topup-demo-note">Demo only: no payment will be charged.</p>
+                <button type="button" class="rainbow-btn-primary w-100" [disabled]="topUpAmount() < 100 || !topUpAmount()" (click)="onTopUpWallet()">
+                  Add Rs. {{ topUpAmount() || 0 | number:'1.0-0' }} to wallet
                 </button>
               </div>
             </div>

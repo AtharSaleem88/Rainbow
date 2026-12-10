@@ -52,9 +52,10 @@ const flourArticles: Array<[string, string, string, string, number]> = [
 ];
 const flourImageBarcodes = new Set(['094000111255', '111068', '111070', '9000000000704', '03004809083', '8699073300203', '2000008099028', '2000019541028', '2000017631035', '0745178766654', '094000111262', '8964002958498', '124045', '124046']);
 ['1174121315226', '1174121316223', '1174121314168', '1174121314113', '644925484295', '840162323070', '840162323162', '3111111501359', '3111111501304', '3111111502790', '8964000717752', '8964000717387', '8964000717554', '2000019540014', '8966000040335', '8966000040342', '8964002958702', '8967815245122', '1853779987121', '0710497381703', '6990733002041', '8699076600201', '1174121314205', '1174121314182'].forEach(barcode => flourImageBarcodes.add(barcode));
+const flourAlternateDemoBarcodes = new Set(['124045', '8964002958702', '1174121315226', '840162323162']);
 const flourProducts: Product[] = flourArticles.map(([barcode, subSubCategory, title, brand, price], index) => ({
   id: 20000 + index, barcode, title, brand, category: 'Groceries', categorySlug: 'grocery', subCategory: 'Flour', subSubCategory, isAd: true,
-  price, rating: 0, reviewCount: 0, image: flourImageBarcodes.has(barcode) ? `assets/images/flour-products/${barcode}.png` : '', inStock: true, additionalInfo: { Barcode: barcode }
+  price, rating: 0, reviewCount: 0, image: flourImageBarcodes.has(barcode) ? `assets/images/flour-products/${barcode}.png` : '', inStock: !flourAlternateDemoBarcodes.has(barcode), additionalInfo: { Barcode: barcode }
 })).filter(product => !!product.image && !/\bkis{1,2}an\b/i.test(product.brand));
 
 const cocaColaArticles: Array<[string, string, string, number]> = [
@@ -337,21 +338,6 @@ export class ProductService {
       reviewCount: 32,
       image: 'assets/images/Head/oilGhee.avif',
       description: 'Cold pressed extra virgin olive oil.',
-      inStock: true
-    },
-    {
-      id: 802,
-      title: 'Organic Honey Jar',
-      subtitle: '250 g',
-      subCategory: 'Spreads',
-      category: 'Sauces & Spreads',
-      categorySlug: 'sauces-spreads',
-      brand: 'Al-Shifa',
-      price: 680,
-      rating: 4.9,
-      reviewCount: 19,
-      image: 'assets/images/Classic_ecom/cheas.jpg',
-      description: '100% pure raw organic mountain honey.',
       inStock: true
     },
     {
@@ -1442,7 +1428,7 @@ export class ProductService {
       inStock: true
     }
     , ...flourProducts, ...cocaColaCatalogProducts, ...promotionalProducts, ...farmProducts, ...rainbowVarietyProducts
-  ].filter(product => product.categorySlug !== 'personal-care'));
+  ].filter(product => product.categorySlug !== 'personal-care' && product.id !== 151 && product.id !== 152));
 
   // Sales data is not available in this demo; review counts identify featured products.
   private readonly demoTopSellingIds = new Set([...this.products()]
@@ -1564,6 +1550,14 @@ export class ProductService {
     }
 
     return result;
+  }
+
+  getRelatedProducts(product: Product): Product[] {
+    const subCategory = product.subCategory?.trim().toLowerCase();
+    if (!subCategory) return [];
+    return this.getProducts().filter(candidate => candidate.id !== product.id
+      && candidate.categorySlug === product.categorySlug
+      && candidate.subCategory?.trim().toLowerCase() === subCategory);
   }
 
   getProductById(id: number): Product | undefined {

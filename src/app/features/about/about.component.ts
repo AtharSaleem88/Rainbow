@@ -33,8 +33,8 @@ export class AboutComponent implements OnInit, AfterViewInit, OnDestroy {
   ];
 
   readonly leadership: Person[] = [
-    { name: 'Sofia Rasool', role: 'Head of Accounts', image: 'assets/images/about/sofia-rasool.jpg' },
     { name: 'Junaid Ahmed', role: 'CFO', image: 'assets/images/about/junaid-ahmed.jpg' },
+    { name: 'Sofia Rasool', role: 'Head of Accounts', image: 'assets/images/about/sofia-rasool.jpg' },
     { name: 'Junaid Akhtar', role: 'CFA', image: 'assets/images/about/junaid-akhtar.jpg' },
     { name: 'Gull e Zahra', role: 'Creative Head', image: 'assets/images/about/gull-e-zahra.jpg' },
     { name: 'Mansha', role: 'Head of Pharmacy', image: 'assets/images/about/mansha.jpg' },

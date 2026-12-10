@@ -1,32 +1,33 @@
 :host {
   display: block;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  height: fit-content;
 }
 
 .rh-subcat-sprite { width: 88%; height: 88%; border-radius: 10px; background-size: 400% 400%; background-repeat: no-repeat; mix-blend-mode: multiply; }
 
 .rh-shop-subcat-sidebar {
-  position: sticky;
   width: 124px;
   flex: 0 0 124px;
-  max-height: calc(100vh - 110px);
+  max-height: calc(100dvh - 16px);
   height: fit-content;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  &::-webkit-scrollbar { display: none; }
   background: #ffffff;
   border: 1px solid #eef1f6;
   border-radius: 16px;
-  padding: 3px 4px 6px;
+  padding: 3px 4px 12px;
   box-shadow: 0 4px 16px rgba(3, 81, 189, 0.04);
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
 
   @media (max-width: 575px) {
     width: 86px;
     flex: 0 0 86px;
-    padding: 2px 2px 4px;
+    padding: 2px 2px 12px;
     border-radius: 14px;
   }
 }

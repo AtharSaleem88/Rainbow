@@ -50,9 +50,7 @@ export class ProductDetailsComponent implements OnInit {
         this.product.set(found);
         this.selectedImage.set(found.image);
         this.selectedVariantId.set(found.variants?.[0]?.id ?? null);
-        this.relatedProducts.set(
-          this.productService.getProducts({ category: found.categorySlug }).filter(p => p.id !== found.id)
-        );
+        this.relatedProducts.set(this.productService.getRelatedProducts(found));
         const inCart = this.currentCartItem;
         this.specialInstructions.set(inCart?.instruction ?? '');
         this.seoService.setPageTitle(`${found.title} — Online Grocery`);

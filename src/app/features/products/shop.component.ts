@@ -248,6 +248,7 @@ export class ShopComponent implements OnInit {
     this.selectedSubSubCategory.set('');
     if (this.dealMode() && this.selectedBrand() && !this.dealBrands.includes(this.selectedBrand())) this.selectedBrand.set('');
     this.applyFilters();
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
   onBrandChange(brand: string) {
