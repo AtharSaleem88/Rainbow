@@ -19,13 +19,11 @@
           <button type="button" [class.is-active]="activeTab() === 'wishlist'" (click)="setActiveTab('wishlist')">
             <i class="fal fa-heart" aria-hidden="true"></i>
             <span>Wishlist</span>
-            <span class="badge badge-dark">{{ wishlistProducts().length }}</span>
           </button>
 
           <button type="button" [class.is-active]="activeTab() === 'wallet' || activeTab() === 'loyalty'" (click)="setActiveTab('wallet')">
             <i class="fal fa-wallet" aria-hidden="true"></i>
             <span>Wallet &amp; Loyalty</span>
-            <span class="badge-pill-green">Rs. {{ authService.walletBalance() | number:'1.0-0' }}</span>
           </button>
 
           <button type="button" [class.is-active]="activeTab() === 'addresses'" (click)="setActiveTab('addresses')">
