@@ -44,15 +44,15 @@
           </button>
         </div>
         <div *ngIf="dealMode()" class="rh-deals-filters" [attr.aria-label]="priceDropsOnly() ? 'Filter price drops' : 'Filter monthly deals'">
-          <label>Category<select [value]="selectedCategory()" (change)="onCategorySelect($any($event.target).value)"><option value="">All categories</option><option *ngFor="let category of categories" [value]="category.slug">{{ category.name }}</option></select></label>
-          <label>Subcategory<select [value]="selectedSubCategory()" (change)="onSubCategorySelect($any($event.target).value)"><option value="">All subcategories</option><option *ngFor="let category of dealSubCategories" [value]="category">{{ category }}</option></select></label>
-          <label>Brand<select [value]="selectedBrand()" (change)="onBrandChange($any($event.target).value)"><option value="">All Brands</option><option *ngFor="let brand of dealBrands" [value]="brand">{{ brand }}</option></select></label>
+          <label>Category<select [ngModel]="selectedCategory()" (ngModelChange)="onCategorySelect($event)"><option value="">All categories</option><option *ngFor="let category of categories" [value]="category.slug">{{ category.name }}</option></select></label>
+          <label>Subcategory<select [ngModel]="selectedSubCategory()" (ngModelChange)="onSubCategorySelect($event)"><option value="">All subcategories</option><option *ngFor="let category of dealSubCategories" [value]="category">{{ category }}</option></select></label>
+          <label>Brand<select [ngModel]="selectedBrand()" (ngModelChange)="onBrandChange($event)"><option value="">All Brands</option><option *ngFor="let brand of dealBrands" [value]="brand">{{ brand }}</option></select></label>
           <button type="button" class="rh-deals-clear" (click)="clearMonthlyFilters()">Clear filters</button>
         </div>
 
         <div *ngIf="dealMode()" class="rh-deals-mobile-filters">
-          <select aria-label="Category" [value]="selectedCategory()" (change)="onCategorySelect($any($event.target).value)"><option value="">All categories</option><option *ngFor="let category of categories" [value]="category.slug">{{ category.name }}</option></select>
-          <select aria-label="Subcategory" [value]="selectedSubCategory()" (change)="onSubCategorySelect($any($event.target).value)"><option value="">All subcategories</option><option *ngFor="let category of dealSubCategories" [value]="category">{{ category }}</option></select>
+          <select aria-label="Category" [ngModel]="selectedCategory()" (ngModelChange)="onCategorySelect($event)"><option value="">All categories</option><option *ngFor="let category of categories" [value]="category.slug">{{ category.name }}</option></select>
+          <select aria-label="Subcategory" [ngModel]="selectedSubCategory()" (ngModelChange)="onSubCategorySelect($event)"><option value="">All subcategories</option><option *ngFor="let category of dealSubCategories" [value]="category">{{ category }}</option></select>
           <app-shop-filters [monthlyMode]="true" [categories]="categories" [dealProducts]="allDealProducts" [selectedCategory]="selectedCategory()" [selectedSubCategory]="selectedSubCategory()" [selectedBrand]="selectedBrand()" [minPrice]="minPrice()" [maxPrice]="maxPrice()" [selectedSort]="selectedSort()" (categoryChanged)="onCategorySelect($event)" (subCategoryChanged)="onSubCategorySelect($event)" (brandChanged)="onBrandChange($event)" (minPriceChanged)="onMinPriceChange($event)" (maxPriceChanged)="onMaxPriceChange($event)" (sortChanged)="onSortChangeValue($event)"></app-shop-filters>
         </div>
 

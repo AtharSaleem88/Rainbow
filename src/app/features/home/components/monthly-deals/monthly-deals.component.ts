@@ -13,6 +13,9 @@ export interface MonthlyDealData {
   categories: { id: string; name: string; deals: Product[] }[];
 }
 
+interface CatalogTarget { label: string; category: string; subCategory?: string; top: number; height: number; }
+interface CatalogPage { file: string; name: string; targets: CatalogTarget[]; }
+
 @Component({
   selector: 'app-monthly-deals',
   standalone: true,
@@ -28,18 +31,18 @@ export class MonthlyDealsComponent {
   monthlyOfferPage = signal(0);
   @ViewChild('monthlyProducts') monthlyProducts?: ElementRef<HTMLElement>;
   @ViewChild('catalogDialog') catalogDialog?: ElementRef<HTMLDialogElement>;
-  readonly catalogPages = [
-    { file: 'Grocery-1.jpeg', name: 'Grocery, page 1' },
-    { file: 'Grocery-2.jpeg', name: 'Grocery, page 2' },
-    { file: 'frozen.jpeg', name: 'Frozen, page 1' },
-    { file: 'frozen-2.jpeg', name: 'Frozen, page 2' },
-    { file: 'confecctonary.jpeg', name: 'Confectionery' },
-    { file: 'Household-1.jpeg', name: 'Household, page 1' },
-    { file: 'Household-2.jpeg', name: 'Household, page 2' },
-    { file: 'heathbeeauty-1.jpeg', name: 'Health and beauty, page 1' },
-    { file: 'heathbeeauty-2.jpeg', name: 'Health and beauty, page 2' },
-    { file: 'cosmetic-1.jpeg', name: 'Cosmetics' },
-    { file: 'electronics.jpeg', name: 'Electronics' }
+  readonly catalogPages: CatalogPage[] = [
+    { file: 'Grocery-1.jpeg', name: 'Grocery, page 1', targets: [{ label: 'Cooking Oil', category: 'groceries', subCategory: 'Cooking Oil', top: 0, height: 100 }] },
+    { file: 'Grocery-2.jpeg', name: 'Grocery, page 2', targets: [{ label: 'Cooking Oil', category: 'groceries', subCategory: 'Cooking Oil', top: 0, height: 75 }, { label: 'Groceries', category: 'groceries', top: 75, height: 25 }] },
+    { file: 'frozen.jpeg', name: 'Frozen, page 1', targets: [{ label: 'Frozen', category: 'frozen', top: 0, height: 100 }] },
+    { file: 'frozen-2.jpeg', name: 'Frozen, page 2', targets: [{ label: 'Frozen', category: 'frozen', top: 0, height: 100 }] },
+    { file: 'confecctonary.jpeg', name: 'Confectionery', targets: [{ label: 'Confectionery', category: 'confectionery', top: 0, height: 100 }] },
+    { file: 'Household-1.jpeg', name: 'Household, page 1', targets: [{ label: 'Detergents & Toiletries', category: 'detergents-toiletries', top: 0, height: 100 }] },
+    { file: 'Household-2.jpeg', name: 'Household, page 2', targets: [{ label: 'Detergents & Toiletries', category: 'detergents-toiletries', top: 0, height: 100 }] },
+    { file: 'heathbeeauty-1.jpeg', name: 'Health and beauty, page 1', targets: [{ label: 'Baby Products', category: 'baby-products', top: 0, height: 58 }, { label: 'Health & Beauty', category: 'health-beauty', top: 58, height: 42 }] },
+    { file: 'heathbeeauty-2.jpeg', name: 'Health and beauty, page 2', targets: [{ label: 'Health & Beauty', category: 'health-beauty', top: 0, height: 100 }] },
+    { file: 'cosmetic-1.jpeg', name: 'Cosmetics', targets: [{ label: 'Cosmetics', category: 'cosmetics', top: 0, height: 100 }] },
+    { file: 'electronics.jpeg', name: 'Electronics', targets: [{ label: 'Electronics & Appliances', category: 'electronics-appliances', top: 0, height: 100 }] }
   ];
 
   openCatalog(): void { this.catalogDialog?.nativeElement.showModal(); }

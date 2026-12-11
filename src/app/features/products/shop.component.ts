@@ -1,5 +1,6 @@
 import { Component, inject, signal, computed, OnInit, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ProductService } from '../../core/services/product.service';
 import { SeoService } from '../../core/services/seo.service';
@@ -15,6 +16,7 @@ import { Product, ProductFilter } from '../../core/models/product.model';
   standalone: true,
   imports: [
     CommonModule,
+    FormsModule,
     RouterModule,
     ProductCardComponent,
     ProductQuickViewComponent,
@@ -71,7 +73,13 @@ export class ShopComponent implements OnInit {
   get allDealProducts(): Product[] { return this.productService.getProducts().filter(p => this.isDealProduct(p)); }
   get filterBrands(): string[] { return [...new Set([...this.productService.getProducts({ category: this.selectedCategory(), subCategory: this.selectedSubCategory() }).map(product => product.brand), this.selectedBrand()].filter(Boolean))].sort(); }
   get dealBrands(): string[] { return [...new Set(this.productService.getProducts({ category: this.selectedCategory(), subCategory: this.selectedSubCategory() }).filter(p => this.isDealProduct(p)).map(p => p.brand))].sort(); }
-  get dealSubCategories(): string[] { if (this.selectedCategory() === 'grocery') return this.productService.getGrocerySections().map(section => section.name); if (this.selectedCategory() === 'personal-care') return this.productService.getPersonalCareSections().map(section => section.name); return [...new Set(this.productService.getProducts({ category: this.selectedCategory() }).filter(p => this.isDealProduct(p)).map(p => p.subCategory).filter((v): v is string => !!v))].sort(); }
+  get dealSubCategories(): string[] {
+    let categories: string[];
+    if (this.selectedCategory() === 'grocery') categories = this.productService.getGrocerySections().map(section => section.name);
+    else if (this.selectedCategory() === 'personal-care') categories = this.productService.getPersonalCareSections().map(section => section.name);
+    else categories = this.productService.getProducts({ category: this.selectedCategory() }).filter(p => this.isDealProduct(p)).map(p => p.subCategory).filter((v): v is string => !!v);
+    return [...new Set([...categories, this.selectedSubCategory()].filter(Boolean))].sort();
+  }
 
   selectedQuickViewProduct = signal<Product | null>(null);
 
@@ -162,7 +170,7 @@ export class ShopComponent implements OnInit {
       if (params['subCategory']) {
         this.selectedSubCategory.set(params['subCategory']);
       } else {
-        this.selectedSubCategory.set(this.defaultSubCategory(this.selectedCategory()));
+        this.selectedSubCategory.set(this.dealMode() ? '' : this.defaultSubCategory(this.selectedCategory()));
       }
       this.selectedSubSubCategory.set('');
       if (params['q']) {
@@ -230,7 +238,7 @@ export class ShopComponent implements OnInit {
 
   onCategorySelect(catSlug: string) {
     this.selectedCategory.set(catSlug === this.selectedCategory() ? '' : catSlug);
-    this.selectedSubCategory.set(this.defaultSubCategory(this.selectedCategory()));
+    this.selectedSubCategory.set(this.dealMode() ? '' : this.defaultSubCategory(this.selectedCategory()));
     this.selectedSubSubCategory.set('');
     if (this.dealMode() && this.selectedBrand() && !this.dealBrands.includes(this.selectedBrand())) this.selectedBrand.set('');
     this.applyFilters();

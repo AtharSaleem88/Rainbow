@@ -133,6 +133,8 @@
   box-shadow: 0 24px 70px rgba(15, 23, 42, .25);
 }
 .rh-assistant-dialog::-webkit-scrollbar { display: none; }
+.rh-assistant-dialog.rh-assistant-from-header { inset: var(--assistant-top, 100px) var(--assistant-header-right, 12px) auto auto; width: min(400px, calc(100vw - var(--assistant-header-right, 12px) - 12px)); max-height: min(520px, calc(100dvh - var(--assistant-top, 100px) - 12px)); }
+@media (max-width: 767px) { .rh-assistant-dialog.rh-assistant-from-header { right: 12px; width: calc(100vw - 24px); } }
 .rh-assistant-dialog::backdrop { background: rgba(16, 25, 48, .12); }
 .rh-assistant-close { position: absolute; z-index: 2; top: 14px; right: 16px; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: #f0f5fa; color: #30358d; font-size: 23px; cursor: pointer; }
 .rh-assistant-close:focus-visible { outline: 2px solid #30358d; outline-offset: 2px; }

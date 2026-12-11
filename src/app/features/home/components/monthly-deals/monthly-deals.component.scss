@@ -8,6 +8,12 @@
 .rh-catalog-close { width: 40px; height: 40px; border: 0; border-radius: 50%; color: #0351bd; background: #eef5fc; font-size: 1.7rem; line-height: 1; cursor: pointer; }
 .rh-catalog-pages { display: grid; gap: 12px; padding: 16px; }
 .rh-catalog-pages img { display: block; width: 100%; height: auto; box-shadow: 0 3px 14px rgba(9, 35, 77, .12); }
+.rh-catalog-page-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 2px; color: #64748b; font-size: .75rem; }
+.rh-catalog-page-links a { padding: 5px 10px; border-radius: 20px; color: #0753bd; background: #e2effe; font-weight: 600; text-decoration: none; }
+.rh-catalog-page-links a:focus-visible, .rh-catalog-hotspot:focus-visible { outline: 3px solid #0753bd; outline-offset: -3px; }
+.rh-catalog-page-image { position: relative; }
+.rh-catalog-hotspot { position: absolute; left: 0; width: 100%; cursor: pointer; }
+.rh-catalog-hotspot:hover { background: rgba(3, 81, 189, .06); }
 @media (max-width: 767px) { .rh-catalog-dialog { width: calc(100% - 20px); max-height: 90dvh; border-radius: 14px; } .rh-catalog-header { padding: 10px 14px; } .rh-catalog-pages { padding: 8px; gap: 8px; } }
 .rh-winter-deals-banner picture, .rh-winter-deals-banner img { display: block; width: 100%; }
 .rh-winter-deals-banner img { height: auto; }

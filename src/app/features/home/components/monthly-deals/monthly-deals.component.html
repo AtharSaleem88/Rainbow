@@ -13,7 +13,13 @@
         <button type="button" class="rh-catalog-close" (click)="closeCatalog()" aria-label="Close catalog">&times;</button>
       </div>
       <div class="rh-catalog-pages" aria-label="Catalog pages">
-        <img *ngFor="let page of catalogPages; let i = index" [src]="'assets/images/monthly-catalog/' + page.file" [alt]="page.name + ' catalog page'" [attr.loading]="i === 0 ? 'eager' : 'lazy'" width="1080" height="1350">
+        <div *ngFor="let page of catalogPages; let i = index" class="rh-catalog-page">
+          <div class="rh-catalog-page-links"><span>Shop:</span><a *ngFor="let target of page.targets" routerLink="/shop" [queryParams]="{ deals: 'monthly', category: target.category, subCategory: target.subCategory || null }" (click)="closeCatalog()">{{ target.label }}</a></div>
+          <div class="rh-catalog-page-image">
+            <img [src]="'assets/images/monthly-catalog/' + page.file" [alt]="page.name + ' catalog page'" [attr.loading]="i === 0 ? 'eager' : 'lazy'" width="1080" height="1350">
+            <a *ngFor="let target of page.targets" class="rh-catalog-hotspot" [style.top.%]="target.top" [style.height.%]="target.height" routerLink="/shop" [queryParams]="{ deals: 'monthly', category: target.category, subCategory: target.subCategory || null }" (click)="closeCatalog()" [attr.aria-label]="'Shop monthly deals: ' + target.label" [title]="'Shop ' + target.label + ' deals'"></a>
+          </div>
+        </div>
       </div>
     </dialog>
 

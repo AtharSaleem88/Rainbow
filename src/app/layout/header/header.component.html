@@ -222,6 +222,7 @@
 
 		<!-- 5. LOGIN & REGISTER / CART -->
 		<div class="rh-hdr-col rh-hdr-actions d-flex align-items-center gap-2">
+			<button #desktopAssistant type="button" class="rh-header-assistant" (click)="assistantLauncher.open(desktopAssistant)" aria-label="Open Rainbow AI assistant" aria-haspopup="dialog" title="Ask Rainbow AI"><img src="assets/images/logo/rainbow-cloud-hd.png" alt=""><span>ASK AI</span></button>
 			<a *ngIf="!authService.isLoggedIn()" routerLink="/login" class="rh-hdr-pill rh-hdr-account text-decoration-none">
 				<span class="rh-hdr-pill-icon"><i class="fal fa-user"></i></span>
 				<span class="rh-hdr-val ms-1">Login &amp; Register</span>
@@ -251,6 +252,7 @@
 				<a class="rh-nav-logo rh-mobile-logo" routerLink="/" aria-label="Rainbow home"><img src="assets/images/logo/rainbow-logo.svg" alt="Rainbow Cash &amp; Carry"></a>
 				<!-- Actions: Account / Login Icon + Cart Icon -->
 				<div class="rh-mobile-actions d-flex align-items-center gap-1 flex-shrink-0">
+					<button #mobileAssistant type="button" class="rh-header-assistant" (click)="assistantLauncher.open(mobileAssistant)" aria-label="Open Rainbow AI assistant" aria-haspopup="dialog" title="Ask Rainbow AI"><img src="assets/images/logo/rainbow-cloud-hd.png" alt=""><span>ASK AI</span></button>
 					<a *ngIf="!authService.isLoggedIn()" routerLink="/login" class="rh-hdr-pill rh-mobile-account text-decoration-none" aria-label="Login or register">
 						<i class="fal fa-user" aria-hidden="true"></i><span class="rh-hdr-val">Sign in</span>
 					</a>

@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { ChatAssistantComponent } from '../chat-assistant/chat-assistant.component';
+import { AssistantLauncherService } from '../../../core/services/assistant-launcher.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-floating-actions',
@@ -12,11 +14,17 @@ import { ChatAssistantComponent } from '../chat-assistant/chat-assistant.compone
   styleUrls: ['./floating-actions.component.scss']
 })
 export class FloatingActionsComponent {
-  @ViewChild('helpButton') helpButton?: ElementRef<HTMLButtonElement>;
   @ViewChild('assistantDialog') assistantDialog?: ElementRef<HTMLDialogElement>;
   readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly assistantLauncher = inject(AssistantLauncherService);
+  private assistantAnchor?: HTMLElement;
+  fromHeader = signal(false);
   showScrollTop = signal(false);
+
+  constructor() {
+    this.assistantLauncher.openRequests.pipe(takeUntilDestroyed()).subscribe(anchor => this.openAssistant(anchor));
+  }
 
   @HostListener('window:scroll')
   @HostListener('window:resize')
@@ -25,9 +33,11 @@ export class FloatingActionsComponent {
     if (this.assistantDialog?.nativeElement.open) this.positionAssistant();
   }
 
-  openAssistant(): void {
+  openAssistant(anchor: HTMLElement): void {
     const dialog = this.assistantDialog?.nativeElement;
     if (dialog && !dialog.open) {
+      this.assistantAnchor = anchor;
+      this.fromHeader.set(true);
       this.positionAssistant();
       dialog.showModal();
     }
@@ -35,9 +45,14 @@ export class FloatingActionsComponent {
 
   private positionAssistant(): void {
     const dialog = this.assistantDialog?.nativeElement;
-    const button = this.helpButton?.nativeElement;
+    const button = this.assistantAnchor;
     if (!dialog || !button) return;
     const bounds = button.getBoundingClientRect();
+    if (this.fromHeader()) {
+      dialog.style.setProperty('--assistant-top', `${Math.min(window.innerHeight - 120, bounds.bottom + 10)}px`);
+      dialog.style.setProperty('--assistant-header-right', `${Math.max(12, window.innerWidth - bounds.right)}px`);
+      return;
+    }
     dialog.style.setProperty('--assistant-bottom', `${Math.max(12, window.innerHeight - bounds.bottom)}px`);
     dialog.style.setProperty('--assistant-right', `${Math.max(12, window.innerWidth - bounds.left + 10)}px`);
   }
@@ -53,7 +68,7 @@ export class FloatingActionsComponent {
   }
 
   closeAssistant(): void { this.assistantDialog?.nativeElement.close(); }
-  onAssistantClosed(): void { this.helpButton?.nativeElement.focus(); }
+  onAssistantClosed(): void { this.assistantAnchor?.focus(); }
   viewOrders(): void {
     this.closeAssistant();
     void this.router.navigate(['/account'], { queryParams: { tab: 'orders' } });

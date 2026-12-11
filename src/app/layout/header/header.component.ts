@@ -7,6 +7,7 @@ import { ProductService } from '../../core/services/product.service';
 import { AuthService } from '../../core/services/auth.service';
 import { Product } from '../../core/models/product.model';
 import { APP_CONFIG } from '../../core/core.config';
+import { AssistantLauncherService } from '../../core/services/assistant-launcher.service';
 
 @Component({
   selector: 'app-header',
@@ -16,6 +17,7 @@ import { APP_CONFIG } from '../../core/core.config';
   styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent implements OnInit, OnDestroy {
+  readonly assistantLauncher = inject(AssistantLauncherService);
   cartService = inject(CartService);
   productService = inject(ProductService);
   authService = inject(AuthService);

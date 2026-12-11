@@ -118,6 +118,11 @@
   }
 }
 
+.rh-order-header-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px 16px; }
+.rh-past-refund-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 8px 14px; border: 1px solid #f2b7be; border-radius: 9px; color: #c93646; background: #fff5f5; font: 600 .78rem 'Poppins', sans-serif; cursor: pointer; }
+.rh-past-refund-button:focus-visible { outline: 2px solid #0753bd; outline-offset: 2px; }
+@media (max-width: 575px) { .rh-order-header-actions { width: 100%; justify-content: space-between; } }
+
 // --------------------------------------------------------------------------
 // 1. PAGE LAYOUT & SIDEBAR NAVIGATION (Screenshots 1-8)
 // --------------------------------------------------------------------------

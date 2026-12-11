@@ -928,3 +928,7 @@
 .rh-mobile-location-pill:focus-visible { outline: 2px solid #25aae1; outline-offset: 2px; }
 
 .rh-announce-phone, .rh-announce-phone:hover { color:var(--rh-primary); text-decoration:none; }
+.rh-header-assistant { display: inline-flex; align-items: center; justify-content: center; gap: 2px; flex: 0 0 auto; min-width: 48px; height: 42px; padding: 3px 10px; border: 1px solid #d9e9f8; border-radius: 999px; color: #0753bd; background: #eff8fd; font: 700 .68rem 'Poppins', sans-serif; cursor: pointer; }
+.rh-header-assistant img { width: 27px; height: 27px; object-fit: contain; }
+.rh-header-assistant:focus-visible { outline: 2px solid #0753bd; outline-offset: 2px; }
+@media (max-width: 767px) { .rh-header-assistant { min-width: 40px; height: 40px; padding: 3px 4px; } .rh-header-assistant img { width: 23px; height: 23px; } }

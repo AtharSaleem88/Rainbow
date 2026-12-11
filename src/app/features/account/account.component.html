@@ -78,7 +78,7 @@
             Active Order ({{ activeOrdersCount() }})
           </button>
           <button type="button" [class.is-active]="orderView() === 'past'" (click)="selectOrderView('past')">
-            Past Orders
+            Past Orders / Request Refund
           </button>
           <button type="button" [class.is-active]="orderView() === 'returns'" (click)="selectOrderView('returns')">
             Returns &amp; Refunds
@@ -239,7 +239,10 @@
                     <h3 class="sleek-order-id">Order #{{ order.id }}</h3>
                     <span class="sleek-status-pill" [ngClass]="'status-' + order.status.toLowerCase()">{{ order.status }}</span>
                   </div>
-                  <span class="sleek-order-date">{{ order.date }} · {{ order.items.length }} {{ order.items.length === 1 ? 'item' : 'items' }}</span>
+                  <div class="rh-order-header-actions">
+                    <span class="sleek-order-date">{{ order.date }} · {{ order.items.length }} {{ order.items.length === 1 ? 'item' : 'items' }}</span>
+                    <button *ngIf="order.status === 'Delivered'" type="button" class="rh-past-refund-button" (click)="openReturnModal(order)"><i class="fal fa-exchange-alt" aria-hidden="true"></i> Request Refund</button>
+                  </div>
                 </header>
 
                 <ng-container [ngTemplateOutlet]="accountOrderItems" [ngTemplateOutletContext]="{ order: order }"></ng-container>
@@ -247,7 +250,6 @@
 
                 <footer class="sleek-order-footer">
                   <div class="sleek-order-actions">
-                    <button *ngIf="order.status === 'Delivered'" type="button" class="btn-sleek-refund" (click)="openReturnModal(order)"><i class="fal fa-exchange-alt" aria-hidden="true"></i> Refund</button>
                     <button *ngIf="order.status === 'Delivered'" type="button" class="btn-sleek-review" (click)="openReviewModal(order)">
                       <i class="fal fa-star"></i> {{ authService.getOrderReview(order.id) ? 'View Review' : 'Review' }}
                     </button>
