@@ -33,11 +33,11 @@ export class FloatingActionsComponent {
     if (this.assistantDialog?.nativeElement.open) this.positionAssistant();
   }
 
-  openAssistant(anchor: HTMLElement): void {
+  openAssistant(anchor: HTMLElement, fromHeader = true): void {
     const dialog = this.assistantDialog?.nativeElement;
     if (dialog && !dialog.open) {
       this.assistantAnchor = anchor;
-      this.fromHeader.set(true);
+      this.fromHeader.set(fromHeader);
       this.positionAssistant();
       dialog.showModal();
     }
@@ -54,6 +54,7 @@ export class FloatingActionsComponent {
       return;
     }
     dialog.style.setProperty('--assistant-bottom', `${Math.max(12, window.innerHeight - bounds.bottom)}px`);
+    dialog.style.setProperty('--assistant-mobile-bottom', `${Math.max(12, window.innerHeight - bounds.top + 12)}px`);
     dialog.style.setProperty('--assistant-right', `${Math.max(12, window.innerWidth - bounds.left + 10)}px`);
   }
 
