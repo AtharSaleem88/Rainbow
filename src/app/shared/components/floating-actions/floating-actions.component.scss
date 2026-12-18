@@ -125,6 +125,10 @@
   &:hover, &:focus-visible { background: #d8f0fb; border-color: #a8dff4; }
 }
 .rh-help-btn img { display: block; width: 40px; height: 40px; padding: 0; object-fit: contain; }
+.rh-desktop-assistant { position: relative; margin-bottom: 20px; }
+.rh-floating-btn.rh-desktop-assistant::after { display: none; }
+.rh-desktop-assistant span { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); color: #0753bd; font: 700 10px/1.4 'Poppins', sans-serif; white-space: nowrap; }
+@media (max-width: 991px) { .rh-desktop-assistant { display: none !important; } }
 .rh-assistant-dialog {
   position: fixed; inset: auto var(--assistant-right, 80px) var(--assistant-bottom, 24px) auto; margin: 0;
   width: min(400px, calc(100vw - var(--assistant-right, 80px) - 12px)); max-width: none;

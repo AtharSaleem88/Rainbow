@@ -37,7 +37,7 @@ export class FloatingActionsComponent {
     const dialog = this.assistantDialog?.nativeElement;
     if (dialog && !dialog.open) {
       this.assistantAnchor = anchor;
-      this.fromHeader.set(true);
+      this.fromHeader.set(!anchor.classList.contains('rh-desktop-assistant'));
       this.positionAssistant();
       dialog.showModal();
     }
